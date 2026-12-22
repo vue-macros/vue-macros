@@ -22,21 +22,12 @@ npm i -D @vue-macros/eslint-config
 
 ### Flat Configuration
 
+This config requires ESLint 9 or later.
+
 ```js [eslint.config.js]
-import vueMacros from '@vue-macros/eslint-config/flat'
+import vueMacros from '@vue-macros/eslint-config'
 export default [
   vueMacros,
   // ...your other configurations
 ]
-```
-
-### Legacy Configuration
-
-```jsonc [.eslintrc]
-{
-  "extends": [
-    "@vue-macros/eslint-config",
-    // ...your other configurations
-  ],
-}
 ```
