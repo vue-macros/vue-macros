@@ -6,7 +6,7 @@
     "dev": "vitepress dev",
     "build": "vitepress build",
     "preview": "vitepress preview",
-    "clean": "rimraf dist .vitepress/cache .vitepress/dist"
+    "clean": "premove dist .vitepress/cache .vitepress/dist"
   },
   "dependencies": {
     "prettier": "catalog:",

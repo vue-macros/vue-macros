@@ -9,7 +9,7 @@
     "build:rollup": "rollup -c rollup.config.js",
     "preview": "node vite.js preview",
     "typecheck": "vue-tsc --noEmit",
-    "clean": "rimraf dist .vite-inspect"
+    "clean": "premove dist .vite-inspect"
   },
   "dependencies": {
     "@vueuse/core": "catalog:",

@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "clean": "rimraf dist .astro",
+    "clean": "premove dist .astro",
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {

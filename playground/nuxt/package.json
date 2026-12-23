@@ -6,7 +6,7 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "clean": "rimraf .nuxt .output"
+    "clean": "premove .nuxt .output"
   },
   "dependencies": {
     "@vueuse/core": "catalog:"
