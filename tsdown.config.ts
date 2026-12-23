@@ -29,16 +29,19 @@ export default defineConfig({
     ignore: { peerDependencies: ['vue'] },
   },
   report: false,
+  publint: { strict: true },
+  attw: { profile: 'esm-only', level: 'error' },
   exports: {
     devExports: 'dev',
-    packageJson: false,
-    legacy: true,
     async customExports(exports, { chunks }) {
       const { outDir } = chunks.es![0]
-      const hasRootDts = (await readdir(path.dirname(outDir))).some((file) =>
-        file.endsWith('.d.ts'),
-      )
-      exports['./*'] = hasRootDts ? ['./*', './*.d.ts'] : './*'
+      for (const file of await readdir(path.dirname(outDir))) {
+        if (!file.endsWith('.d.ts')) continue
+        exports[`./${file.slice(0, -'.d.ts'.length)}`] ??= {
+          types: `./${file}`,
+        }
+      }
+      exports['./*'] = './*'
 
       return exports
     },

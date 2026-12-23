@@ -28,7 +28,6 @@
     "format:check": "oxfmt --check",
     "mono": "monoman",
     "mono:check": "monoman --check",
-    "publint": "tsx publint.ts",
     "release": "bumpp -r",
     "typecheck": "pnpm run /^typecheck:/",
     "typecheck:lib": "vue-tsc --noEmit -p tsconfig.lib.json",
@@ -38,6 +37,7 @@
     "typecheck:playground": "pnpm run -C ./playground/vue3 typecheck"
   },
   "devDependencies": {
+    "@arethetypeswrong/core": "catalog:",
     "@babel/types": "catalog:",
     "@rspack/core": "catalog:",
     "@sxzz/eslint-config": "catalog:",
@@ -52,7 +52,6 @@
     "esbuild": "catalog:",
     "eslint": "catalog:",
     "expect-type": "catalog:",
-    "fast-glob": "catalog:",
     "jiti": "catalog:",
     "monoman": "catalog:",
     "oxc-transform": "catalog:",

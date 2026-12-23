@@ -33,11 +33,9 @@
       "dev": "./src/index.ts",
       "default": "./dist/index.js"
     },
+    "./package.json": "./package.json",
     "./*": "./*"
   },
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "files": [
     "dist"
   ],
@@ -45,6 +43,7 @@
     "access": "public",
     "exports": {
       ".": "./dist/index.js",
+      "./package.json": "./package.json",
       "./*": "./*"
     }
   },

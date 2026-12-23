@@ -42,18 +42,8 @@
       "dev": "./src/options.ts",
       "default": "./dist/options.js"
     },
+    "./package.json": "./package.json",
     "./*": "./*"
-  },
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "typesVersions": {
-    "*": {
-      "*": [
-        "./dist/*",
-        "./*"
-      ]
-    }
   },
   "files": [
     "dist"
@@ -65,6 +55,7 @@
       "./config": "./dist/config.js",
       "./define": "./dist/define.js",
       "./options": "./dist/options.js",
+      "./package.json": "./package.json",
       "./*": "./*"
     }
   },

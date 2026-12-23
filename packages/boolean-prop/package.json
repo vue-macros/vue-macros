@@ -46,18 +46,8 @@
       "dev": "./src/vite.ts",
       "default": "./dist/vite.js"
     },
+    "./package.json": "./package.json",
     "./*": "./*"
-  },
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "typesVersions": {
-    "*": {
-      "*": [
-        "./dist/*",
-        "./*"
-      ]
-    }
   },
   "files": [
     "dist"
@@ -70,6 +60,7 @@
       "./rolldown": "./dist/rolldown.js",
       "./rollup": "./dist/rollup.js",
       "./vite": "./dist/vite.js",
+      "./package.json": "./package.json",
       "./*": "./*"
     }
   },

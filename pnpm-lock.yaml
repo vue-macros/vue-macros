@@ -183,6 +183,9 @@ settings:
 
 catalogs:
   default:
+    '@arethetypeswrong/core':
+      specifier: ^0.18.5
+      version: 0.18.5
     '@astrojs/vue':
       specifier: ^7.1.7
       version: 7.1.7
@@ -312,9 +315,6 @@ catalogs:
     expect-type:
       specifier: ^1.4.0
       version: 1.4.0
-    fast-glob:
-      specifier: ^3.3.3
-      version: 3.3.3
     get-port:
       specifier: ^7.2.0
       version: 7.2.0
@@ -472,16 +472,19 @@ overrides:
   '@vitejs/plugin-vue': ^6.1.2
   '@vitejs/plugin-vue-jsx': ^5.1.8
   is-core-module: npm:@no-shims/is-core-module
-  oxc-parser: ^0.164.0
-  vite: ^8.4.5
   oxc-minify: ^0.164.0
+  oxc-parser: ^0.164.0
   oxc-transform: ^0.164.0
   unplugin-combine>rollup:peer: '>=3'
+  vite: ^8.4.5
 
 importers:
 
   .:
     devDependencies:
+      '@arethetypeswrong/core':
+        specifier: 'catalog:'
+        version: 0.18.5
       '@babel/types':
         specifier: 'catalog:'
         version: 8.1.8
@@ -524,9 +527,6 @@ importers:
       expect-type:
         specifier: 'catalog:'
         version: 1.4.0
-      fast-glob:
-        specifier: 'catalog:'
-        version: 3.3.3
       jiti:
         specifier: 'catalog:'
         version: 2.7.0
@@ -565,7 +565,7 @@ importers:
         version: 21.4.0
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.11(@vitejs/devtools@0.9.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)(unplugin-unused@0.6.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@5.2.1)(vite@8.4.5)(webpack@5.114.2(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)))(vue-tsc@3.4.4(typescript@6.0.3))
+        version: 0.23.11(@arethetypeswrong/core@0.18.5)(@vitejs/devtools@0.9.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)(unplugin-unused@0.6.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@5.2.1)(vite@8.4.5)(webpack@5.114.2(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)))(vue-tsc@3.4.4(typescript@6.0.3))
       tsx:
         specifier: 'catalog:'
         version: 4.23.16
@@ -1515,6 +1515,9 @@ packages:
     resolution: {integrity: sha512-hDPZfjU1x6jOf3hJ8f02sP+oRRS64lp6gMgODzJrchYiFwIRQBiu0HoRZ28b5RAnWJBl70SfRIHHu7CYY4/DBA==}
     engines: {node: '>=11'}
 
+  '@andrewbranch/untar.js@1.0.4':
+    resolution: {integrity: sha512-pVXSwPsLuw8IGLo2Di0EaOfsk+ntVvpkk942J/sHYIkwvtKUakEcPh7HBgZ6tuimgzKSEHgCvO4XgQ05DEbwDw==}
+
   '@antfu/install-pkg@2.1.0':
     resolution: {integrity: sha512-sdg9NxU3zR4Mnawfbc/x6GB5Wf17WYud5qOuEuxXjaKpYpMkISSJEjItGebXJ2bQ4DIcly4NYH23mtkGJjvKUw==}
 
@@ -1522,6 +1525,10 @@ packages:
     resolution: {integrity: sha512-Wi0+mq2YZLg5tPgrjrW/rVywggZ3aL0vMxy2NLUcpfg8rTgfGNFpdefN/pZAabWCn67ppLvZ/0FsDXFnvHPrhA==}
     engines: {node: '>=20.19.0'}
     hasBin: true
+
+  '@arethetypeswrong/core@0.18.5':
+    resolution: {integrity: sha512-9ytjzGwxjm9Uz7I9avfbt5vlQt6uk9uRRESzJjqrznl6WKvI6dwYTo+vJ3U02Wrq/mR3iql/PzhvHhKdJIAjDQ==}
+    engines: {node: '>=20'}
 
   '@astrojs/compiler-binding-android-arm64@0.6.0':
     resolution: {integrity: sha512-XfQpz6vYNVytUXYpb5J+dTl466cG5B6I7azuifccZT41DQwkDBoYgZW5Z1J2qmmYsU8FZR1d7RT6EGJV+5YM8w==}
@@ -2842,6 +2849,9 @@ packages:
 
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
+
+  '@loaderkit/resolve@1.0.7':
+    resolution: {integrity: sha512-+aKYfir2rtx8dJgKEDJvaMKFcLvPhV5Ph0LdRg0GntUvHpa28syhpEKQ4b3ds9JnuuhsiICDnpFfz7uLMrhaiw==}
 
   '@mapbox/node-pre-gyp@2.0.3':
     resolution: {integrity: sha512-uwPAhccfFJlsfCxMYTwOdVfOz3xqyj8xYL3zJj8f0pb30tLohnnFPhLuqp4/qoEz8sNxe4SESZedcBojRefIzg==}
@@ -5611,6 +5621,9 @@ packages:
 
   citty@0.2.2:
     resolution: {integrity: sha512-+6vJA3L98yv+IdfKGZHBNiGW5KHn22e/JwID0Strsz8h4S/csAu/OuICwxrg44k5MRiZHWIo8XXuJgQTriRP4w==}
+
+  cjs-module-lexer@1.4.3:
+    resolution: {integrity: sha512-9z8TZaGM1pfswYeXrUpzPrkx8UnWYdhJclsiYMm6x/w5+nN+8Tf/LnAgfLGQCm59qAOxU8WwHEq2vNwF6i4j+Q==}
 
   clickable-path@0.1.1:
     resolution: {integrity: sha512-ROn/mdV2pR8WFdpJjFDCSouLRg9myf95xacO1iy8G/AVO/x5y124pjF3EaoWrTBRWC3vh0DPqa/MhKyx3mMeKg==}
@@ -8446,6 +8459,11 @@ packages:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
       typescript: '>=4.8.4 <6.1.0'
 
+  typescript@5.6.1-rc:
+    resolution: {integrity: sha512-E3b2+1zEFu84jB0YQi9BORDjz9+jGbwwy1Zi3G0LUNw7a7cePUrHMRNy8aPh53nXpkFGVHSxIZo5vKTfYaFiBQ==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
   typescript@6.0.3:
     resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
     engines: {node: '>=14.17'}
@@ -8791,6 +8809,10 @@ packages:
 
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
+
+  validate-npm-package-name@5.0.1:
+    resolution: {integrity: sha512-OljLrQ9SQdOUqTaQxqL5dEfZWrXExyyWsozYlAWFawPVNuD83igl7uJD2RTkNMbniIYgt8l81eCJGIdQF7avLQ==}
+    engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
 
   verkit@0.4.1:
     resolution: {integrity: sha512-mMVzj0TXExtVdlDEq+Mzp0eyOuyznNpFobNM3uAqe3HVm/Ps2c+u17BligMkZjZCA6EiXpoon8iRTer3iu40SQ==}
@@ -9269,6 +9291,8 @@ snapshots:
       js-yaml: 5.6.1
       section-matter: 1.0.0
 
+  '@andrewbranch/untar.js@1.0.4': {}
+
   '@antfu/install-pkg@2.1.0':
     dependencies:
       package-manager-detector: 1.10.0
@@ -9280,6 +9304,17 @@ snapshots:
       package-manager-detector: 1.10.0
       tinyexec: 1.6.0
       tinyglobby: 0.2.17
+
+  '@arethetypeswrong/core@0.18.5':
+    dependencies:
+      '@andrewbranch/untar.js': 1.0.4
+      '@loaderkit/resolve': 1.0.7
+      cjs-module-lexer: 1.4.3
+      fflate: 0.8.4
+      lru-cache: 11.6.6
+      semver: 7.8.6
+      typescript: 5.6.1-rc
+      validate-npm-package-name: 5.0.1
 
   '@astrojs/compiler-binding-android-arm64@0.6.0':
     optional: true
@@ -10567,6 +10602,8 @@ snapshots:
       keyv: 5.6.0
 
   '@keyv/serialize@1.1.1': {}
+
+  '@loaderkit/resolve@1.0.7': {}
 
   '@mapbox/node-pre-gyp@2.0.3(supports-color@10.2.2)':
     dependencies:
@@ -13596,6 +13633,8 @@ snapshots:
       consola: 3.4.2
 
   citty@0.2.2: {}
+
+  cjs-module-lexer@1.4.3: {}
 
   clickable-path@0.1.1: {}
 
@@ -16925,7 +16964,7 @@ snapshots:
     dependencies:
       muggle-string: 0.4.1
 
-  tsdown@0.23.11(@vitejs/devtools@0.9.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)(unplugin-unused@0.6.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@5.2.1)(vite@8.4.5)(webpack@5.114.2(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)))(vue-tsc@3.4.4(typescript@6.0.3)):
+  tsdown@0.23.11(@arethetypeswrong/core@0.18.5)(@vitejs/devtools@0.9.2)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(publint@0.3.25)(tsx@4.23.16)(typescript@6.0.3)(unplugin-unused@0.6.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@5.2.1)(vite@8.4.5)(webpack@5.114.2(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)))(vue-tsc@3.4.4(typescript@6.0.3)):
     dependencies:
       cac: 7.1.1
       defu: 6.1.7
@@ -16942,6 +16981,7 @@ snapshots:
       unconfig-core: 7.5.0
       verkit: 0.5.0
     optionalDependencies:
+      '@arethetypeswrong/core': 0.18.5
       '@vitejs/devtools': 0.9.2(crossws@0.4.17(srvx@1.0.11))(srvx@1.0.11)(vite@8.4.5)
       publint: 0.3.25
       tsx: 4.23.16
@@ -17005,6 +17045,8 @@ snapshots:
       - '@typescript/native'
       - supports-color
       - tsrs
+
+  typescript@5.6.1-rc: {}
 
   typescript@6.0.3: {}
 
@@ -17511,6 +17553,8 @@ snapshots:
       punycode: 2.3.1
 
   util-deprecate@1.0.2: {}
+
+  validate-npm-package-name@5.0.1: {}
 
   verkit@0.4.1: {}
 

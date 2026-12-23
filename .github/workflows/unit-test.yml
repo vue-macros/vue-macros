@@ -52,10 +52,6 @@ jobs:
         run: pnpm run typecheck
         if: ${{ matrix.os == 'ubuntu-latest' }}
 
-      - name: Publint
-        run: pnpm run publint
-        if: ${{ matrix.os == 'ubuntu-latest' }}
-
       - name: Unit Test
         run: pnpm run test
 

@@ -34,11 +34,9 @@
       "dev": "./src/volar.ts",
       "default": "./dist/volar.js"
     },
+    "./package.json": "./package.json",
     "./*": "./*"
   },
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "files": [
     "dist"
   ],
@@ -47,6 +45,7 @@
     "exports": {
       ".": "./dist/index.js",
       "./volar": "./dist/volar.js",
+      "./package.json": "./package.json",
       "./*": "./*"
     }
   },

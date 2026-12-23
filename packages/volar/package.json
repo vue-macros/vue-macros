@@ -114,21 +114,17 @@
       "dev": "./src/short-vmodel.ts",
       "default": "./dist/short-vmodel.js"
     },
-    "./*": [
-      "./*",
-      "./*.d.ts"
-    ]
-  },
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "typesVersions": {
-    "*": {
-      "*": [
-        "./dist/*",
-        "./*"
-      ]
-    }
+    "./package.json": "./package.json",
+    "./macros-global": {
+      "types": "./macros-global.d.ts"
+    },
+    "./macros": {
+      "types": "./macros.d.ts"
+    },
+    "./shim": {
+      "types": "./shim.d.ts"
+    },
+    "./*": "./*"
   },
   "files": [
     "*.d.ts",
@@ -159,10 +155,17 @@
       "./setup-sfc": "./dist/setup-sfc.js",
       "./short-bind": "./dist/short-bind.js",
       "./short-vmodel": "./dist/short-vmodel.js",
-      "./*": [
-        "./*",
-        "./*.d.ts"
-      ]
+      "./package.json": "./package.json",
+      "./macros-global": {
+        "types": "./macros-global.d.ts"
+      },
+      "./macros": {
+        "types": "./macros.d.ts"
+      },
+      "./shim": {
+        "types": "./shim.d.ts"
+      },
+      "./*": "./*"
     }
   },
   "engines": {

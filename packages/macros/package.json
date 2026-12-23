@@ -63,21 +63,14 @@
       "dev": "./src/webpack.ts",
       "default": "./dist/webpack.js"
     },
-    "./*": [
-      "./*",
-      "./*.d.ts"
-    ]
-  },
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "typesVersions": {
-    "*": {
-      "*": [
-        "./dist/*",
-        "./*"
-      ]
-    }
+    "./package.json": "./package.json",
+    "./macros-global": {
+      "types": "./macros-global.d.ts"
+    },
+    "./macros": {
+      "types": "./macros.d.ts"
+    },
+    "./*": "./*"
   },
   "files": [
     "*.d.ts",
@@ -95,10 +88,14 @@
       "./vite": "./dist/vite.js",
       "./volar": "./dist/volar.js",
       "./webpack": "./dist/webpack.js",
-      "./*": [
-        "./*",
-        "./*.d.ts"
-      ]
+      "./package.json": "./package.json",
+      "./macros-global": {
+        "types": "./macros-global.d.ts"
+      },
+      "./macros": {
+        "types": "./macros.d.ts"
+      },
+      "./*": "./*"
     }
   },
   "engines": {
