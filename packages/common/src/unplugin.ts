@@ -1,5 +1,6 @@
 import {
   createFilter as createRollupFilter,
+  toArray,
   type FilterPattern,
 } from 'unplugin-utils'
 import {
@@ -13,6 +14,8 @@ import type { ResolvedOptions } from '@vitejs/plugin-vue'
 import type { CodeTransform } from 'magic-string-ast'
 import type { HmrContext } from 'vite'
 
+const REGEX_VIRTUAL_MODULE = /\0/
+
 export interface FilterOptions {
   include?: FilterPattern
   exclude?: FilterPattern
@@ -22,6 +25,22 @@ export function createFilter(
   options: FilterOptions,
 ): (id: string | unknown) => boolean {
   return createRollupFilter(options.include, options.exclude)
+}
+
+/**
+ * The hook filter equivalent of {@link createFilter}.
+ *
+ * Native hook filters don't skip virtual modules (`\0`) on their own.
+ */
+export function createHookFilter(options: FilterOptions): {
+  id: { include: (string | RegExp)[]; exclude: (string | RegExp)[] }
+} {
+  return {
+    id: {
+      include: [...toArray(options.include)],
+      exclude: [REGEX_VIRTUAL_MODULE, ...toArray(options.exclude)],
+    },
+  }
 }
 
 export interface VuePluginApi {

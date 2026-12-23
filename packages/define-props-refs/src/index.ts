@@ -1,5 +1,6 @@
 import {
   createFilter,
+  createHookFilter,
   detectVueVersion,
   FilterFileType,
   getFilterPattern,
@@ -46,8 +47,10 @@ const plugin: UnpluginInstance<Options | undefined, false> = createUnplugin(
     return {
       name,
       enforce: 'pre',
-      transformInclude: filter,
-      transform: transformDefinePropsRefs,
+      transform: {
+        filter: createHookFilter(options),
+        handler: transformDefinePropsRefs,
+      },
       vite: {
         handleHotUpdate(ctx) {
           hackViteHMR(ctx, filter, transformDefinePropsRefs)

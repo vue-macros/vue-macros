@@ -1,6 +1,7 @@
 import process from 'node:process'
 import {
   createFilter,
+  createHookFilter,
   detectVueVersion,
   REGEX_NODE_MODULES,
   REGEX_SETUP_SFC,
@@ -15,6 +16,7 @@ import {
   hotUpdateSetupComponent,
   loadSetupComponent,
   SETUP_COMPONENT_ID_REGEX,
+  SETUP_COMPONENT_SUB_MODULE,
   transformPost,
   transformSetupComponent,
   type SetupComponentContext,
@@ -72,20 +74,22 @@ const PrePlugin: UnpluginInstance<Options | undefined, false> = createUnplugin(
         }
       },
 
-      loadInclude(id) {
-        return SETUP_COMPONENT_ID_REGEX.test(id)
+      load: {
+        filter: {
+          id: {
+            include: SETUP_COMPONENT_ID_REGEX,
+          },
+        },
+        handler(id) {
+          return loadSetupComponent(id, setupComponentContext, options.root)
+        },
       },
 
-      load(id) {
-        return loadSetupComponent(id, setupComponentContext, options.root)
-      },
-
-      transformInclude(id) {
-        return filter(id)
-      },
-
-      transform(code, id) {
-        return transformSetupComponent(code, id, setupComponentContext)
+      transform: {
+        filter: createHookFilter(options),
+        handler(code, id) {
+          return transformSetupComponent(code, id, setupComponentContext)
+        },
       },
 
       vite: {
@@ -109,17 +113,27 @@ const PostPlugin: UnpluginInstance<Options | undefined, false> = createUnplugin(
       name: `${name}-post`,
       enforce: 'post',
 
-      transformInclude(id) {
-        return isSubModule(id)
-      },
-      transform(code, id) {
-        return transformPost(code, id)
+      transform: {
+        filter: {
+          id: {
+            include: SETUP_COMPONENT_SUB_MODULE,
+          },
+        },
+        handler(code, id) {
+          return transformPost(code, id)
+        },
       },
 
       rollup: {
         transform: {
           order: 'post',
+          filter: {
+            id: {
+              include: SETUP_COMPONENT_SUB_MODULE,
+            },
+          },
           handler(code, id) {
+            // not guarded by unplugin if hook filters are unsupported
             if (!isSubModule(id)) return
             return transformPost(code, id)
           },

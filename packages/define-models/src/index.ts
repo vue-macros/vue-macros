@@ -1,5 +1,5 @@
 import {
-  createFilter,
+  createHookFilter,
   detectVueVersion,
   FilterFileType,
   getFilterPattern,
@@ -16,7 +16,7 @@ import { generatePluginName } from '#macros' with { type: 'macro' }
 import {
   emitHelperCode,
   emitHelperId,
-  helperPrefix,
+  HELPER_PREFIX_REGEX,
   useVmodelHelperCode,
   useVmodelHelperId,
 } from './core/helper/index.ts'
@@ -47,29 +47,37 @@ const name = generatePluginName()
 const plugin: UnpluginInstance<Options | undefined, false> = createUnplugin(
   (userOptions = {}, { framework }) => {
     const options = resolveOptions(userOptions, framework)
-    const filter = createFilter(options)
 
     return {
       name,
       enforce: 'pre',
-
-      resolveId(id) {
-        if (normalizePath(id).startsWith(helperPrefix)) return id
+      resolveId: {
+        filter: {
+          id: HELPER_PREFIX_REGEX,
+        },
+        handler(id) {
+          return id
+        },
       },
 
-      loadInclude(id) {
-        return normalizePath(id).startsWith(helperPrefix)
+      load: {
+        filter: {
+          id: {
+            include: HELPER_PREFIX_REGEX,
+          },
+        },
+        handler(_id) {
+          const id = normalizePath(_id)
+          if (id === emitHelperId) return emitHelperCode
+          else if (id === useVmodelHelperId) return useVmodelHelperCode
+        },
       },
 
-      load(_id) {
-        const id = normalizePath(_id)
-        if (id === emitHelperId) return emitHelperCode
-        else if (id === useVmodelHelperId) return useVmodelHelperCode
-      },
-
-      transformInclude: filter,
-      transform(code, id) {
-        return transformDefineModels(code, id)
+      transform: {
+        filter: createHookFilter(options),
+        handler(code, id) {
+          return transformDefineModels(code, id)
+        },
       },
     }
   },

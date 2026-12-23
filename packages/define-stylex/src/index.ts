@@ -1,9 +1,8 @@
 import {
-  createFilter,
+  createHookFilter,
   detectVueVersion,
   FilterFileType,
   getFilterPattern,
-  normalizePath,
   type BaseOptions,
   type MarkRequired,
 } from '@vue-macros/common'
@@ -14,9 +13,9 @@ import {
 } from 'unplugin'
 import { generatePluginName } from '#macros' with { type: 'macro' }
 import {
-  helperPrefix,
+  HELPER_PREFIX_REGEX,
+  STYLEX_ATTRS_ID_REGEX,
   styleXAttrsCode,
-  styleXAttrsId,
 } from './core/helper/index.ts'
 import { transformDefineStyleX } from './core/index.ts'
 
@@ -45,20 +44,30 @@ const name = generatePluginName()
 const plugin: UnpluginInstance<Options | undefined, false> = createUnplugin(
   (userOptions = {}, { framework }) => {
     const options = resolveOptions(userOptions, framework)
-    const filter = createFilter(options)
 
     return {
       name,
       enforce: 'pre',
-      transformInclude: filter,
-      transform: transformDefineStyleX,
-      resolveId(id) {
-        if (normalizePath(id).startsWith(helperPrefix)) return id
+      transform: {
+        filter: createHookFilter(options),
+        handler: transformDefineStyleX,
       },
-      loadInclude: (id) => normalizePath(id).startsWith(helperPrefix),
-      load(_id) {
-        const id = normalizePath(_id)
-        if (id === styleXAttrsId) return styleXAttrsCode
+
+      resolveId: {
+        filter: {
+          id: HELPER_PREFIX_REGEX,
+        },
+        handler(id) {
+          return id
+        },
+      },
+      load: {
+        filter: {
+          id: STYLEX_ATTRS_ID_REGEX,
+        },
+        handler() {
+          return styleXAttrsCode
+        },
       },
     }
   },

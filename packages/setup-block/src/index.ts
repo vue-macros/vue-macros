@@ -1,5 +1,5 @@
 import {
-  createFilter,
+  createHookFilter,
   detectVueVersion,
   REGEX_SETUP_SFC,
   REGEX_VUE_SFC,
@@ -31,18 +31,16 @@ const name = generatePluginName()
 const plugin: UnpluginInstance<Options | undefined, false> = createUnplugin(
   (userOptions = {}) => {
     const options = resolveOptions(userOptions)
-    const filter = createFilter(options)
 
     return {
       name,
       enforce: 'pre',
 
-      transformInclude(id) {
-        return filter(id)
-      },
-
-      transform(code, id) {
-        return transformSetupBlock(code, id, options.defaultLang)
+      transform: {
+        filter: createHookFilter(options),
+        handler(code, id) {
+          return transformSetupBlock(code, id, options.defaultLang)
+        },
       },
     }
   },
