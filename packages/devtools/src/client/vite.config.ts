@@ -1,4 +1,3 @@
-import path from 'node:path'
 import Vue from '@vitejs/plugin-vue'
 import UnoCSS from 'unocss/vite'
 import Macros from 'unplugin-macros/vite'
@@ -9,27 +8,9 @@ const DEV_SERVER_PATH = '/__vue-macros'
 
 export default defineConfig({
   base: DEV_SERVER_PATH,
-  resolve: {
-    alias: {
-      '#macros': path.resolve(__dirname, '../../../../macros/index.ts'),
-    },
-  },
   build: {
     outDir: '../../dist/client',
     emptyOutDir: true,
   },
-  plugins: [
-    Vue(),
-    UnoCSS(),
-    Macros({
-      viteConfig: {
-        resolve: {
-          alias: {
-            '#macros': path.resolve(__dirname, '../../../../macros/index.ts'),
-          },
-        },
-      },
-    }),
-    Inspect(),
-  ],
+  plugins: [Vue(), UnoCSS(), Macros(), Inspect()],
 })

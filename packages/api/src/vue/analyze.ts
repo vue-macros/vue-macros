@@ -16,13 +16,6 @@ import {
   safeTry,
   type ResultAsync,
 } from 'neverthrow'
-import type {
-  Error,
-  ErrorResolveTS,
-  ErrorUnknownNode,
-  ErrorWithDefaults,
-} from '../error'
-import type { TSFile } from '../ts'
 import { handleTSEmitsDefinition, type Emits } from './emits'
 import {
   handleTSPropsDefinition,
@@ -30,10 +23,23 @@ import {
   type DefinePropsStatement,
   type Props,
 } from './props'
-import type { CallExpression, LVal, Node, VoidPattern } from '@babel/types'
+import type {
+  Error,
+  ErrorResolveTS,
+  ErrorUnknownNode,
+  ErrorWithDefaults,
+} from '../error'
+import type { TSFile } from '../ts'
+import type {
+  CallExpression,
+  LVal,
+  Node,
+  TSType,
+  VoidPattern,
+} from '@babel/types'
 
-export type { SFC } from '@vue-macros/common'
 export { parseSFC } from '@vue-macros/common'
+export type { SFC } from '@vue-macros/common'
 
 export interface AnalyzeResult {
   props: Props
@@ -130,7 +136,9 @@ export function analyzeSFC(
       return safeTry(async function* () {
         if (!isCallOf(defineProps, DEFINE_PROPS) || props) return ok(false)
 
-        const typeDeclRaw = defineProps.typeParameters?.params[0]
+        const typeDeclRaw = defineProps.typeArguments?.params[0] as
+          | TSType
+          | undefined
         if (typeDeclRaw) {
           props = yield* handleTSPropsDefinition({
             s,
@@ -199,7 +207,9 @@ export function analyzeSFC(
       return safeTry(async function* () {
         if (!isCallOf(defineEmits, DEFINE_EMITS) || emits) return ok(false)
 
-        const typeDeclRaw = defineEmits.typeParameters?.params[0]
+        const typeDeclRaw = defineEmits.typeArguments?.params[0] as
+          | TSType
+          | undefined
         if (typeDeclRaw) {
           emits = yield* handleTSEmitsDefinition({
             s,

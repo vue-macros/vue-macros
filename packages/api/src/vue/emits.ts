@@ -1,5 +1,6 @@
 import {
   babelParse,
+  createStringLiteral,
   isStaticExpression,
   resolveLiteral,
   resolveString,
@@ -16,9 +17,10 @@ import {
   type TSFile,
   type TSResolvedType,
 } from '../ts'
-import type { ErrorResolveTS, ErrorUnknownNode } from '../error'
+import { isTSLiteral } from '../ts/literal'
 import { DefinitionKind, type ASTDefinition } from './types'
 import { attachNodeLoc } from './utils'
+import type { ErrorResolveTS, ErrorUnknownNode } from '../error'
 import type {
   CallExpression,
   ExpressionStatement,
@@ -153,7 +155,7 @@ export function handleTSEmitsDefinition({
 
       const definitions: TSEmits['definitions'] = Object.create(null)
       for (const signature of properties.callSignatures) {
-        const evtArg = signature.type.parameters[0]
+        const evtArg = signature.type.params[0]
         if (
           !evtArg ||
           evtArg.type !== 'Identifier' ||
@@ -174,8 +176,13 @@ export function handleTSEmitsDefinition({
             : [evtType.type]
 
         for (const type of types) {
-          if (type.type !== 'TSLiteralType') continue
-          const literal = type.literal
+          if (!isTSLiteral(type)) continue
+          const literal =
+            type.type === 'TSTemplateLiteralType'
+              ? type.types.length === 0 &&
+                createStringLiteral(type.quasis[0].value.cooked!)
+              : type.literal
+          if (!literal) continue
           if (!isStaticExpression(literal)) continue
           const evt = String(
             resolveLiteral(literal as Exclude<typeof literal, UnaryExpression>),

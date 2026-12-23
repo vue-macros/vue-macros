@@ -1,6 +1,6 @@
 import { resolveLiteral, TransformError } from '@vue-macros/common'
 import { err, ok, Result, safeTry, type ResultAsync } from 'neverthrow'
-import type { ErrorUnknownNode } from '../error'
+import { isTSLiteral } from './literal'
 import { isTSNamespace, type TSNamespace } from './namespace'
 import {
   resolveMaybeTSUnion,
@@ -11,6 +11,7 @@ import {
   resolveTSReferencedType,
   type TSResolvedType,
 } from './resolve-reference'
+import type { ErrorUnknownNode } from '../error'
 import type {
   Node,
   TSCallSignatureDeclaration,
@@ -151,17 +152,17 @@ export function resolveTSProperties({
           methods: Object.create(null),
           properties: Object.create(null),
         }
-        if (!type.typeParameter.constraint) return ok(properties)
+        if (!type.constraint) return ok(properties)
 
         const constraint = yield* resolveTSReferencedType({
-          type: type.typeParameter.constraint,
+          type: type.constraint,
           scope,
         })
         if (!constraint || isTSNamespace(constraint)) return ok(properties)
 
         const types = resolveMaybeTSUnion(constraint.type)
         for (const subType of types) {
-          if (subType.type !== 'TSLiteralType') continue
+          if (!isTSLiteral(subType)) continue
 
           const literal = yield* resolveTSLiteralType({
             type: subType,

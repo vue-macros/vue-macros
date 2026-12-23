@@ -25,8 +25,8 @@ export function detectVueVersion(root?: string, defaultVersion = 3.5): number {
     return defaultVersion
   }
 
-  const { resolve } = require('node:path') as typeof import('path')
-  const { statSync } = require('node:fs') as typeof import('fs')
+  const { resolve } = require('node:path') as typeof import('node:path')
+  const { statSync } = require('node:fs') as typeof import('node:fs')
   const { getPackageInfoSync } =
     require('local-pkg') as typeof import('local-pkg')
 

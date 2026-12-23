@@ -6,7 +6,7 @@ import { defineComponent } from 'vue';
 import { expectTypeOf } from 'expect-type';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "basic",
 	props: {
 		foo: {
@@ -43,7 +43,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var basic = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var basic = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { basic as default };
 "
@@ -55,7 +55,7 @@ import { defineComponent, toDisplayString } from 'vue';
 import { expectTypeOf } from 'expect-type';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "declare",
 	props: { bar: {
 		type: Boolean,
@@ -76,9 +76,9 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return toDisplayString($setup.props);
+	return toDisplayString($setup.props);
 }
-var declare = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var declare = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { declare as default };
 "
@@ -90,7 +90,7 @@ import { defineComponent } from 'vue';
 import { expectTypeOf } from 'expect-type';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "empty",
 	setup(__props, { expose: __expose }) {
 		__expose();
@@ -110,7 +110,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var empty = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var empty = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { empty as default };
 "
@@ -122,7 +122,7 @@ import { defineComponent } from 'vue';
 import { expectTypeOf } from 'expect-type';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "empty-defaults",
 	props: { foo: {
 		type: String,
@@ -146,7 +146,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var emptyDefaults = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var emptyDefaults = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { emptyDefaults as default };
 "
@@ -157,7 +157,7 @@ exports[`fixtures > tests/fixtures/tsx.vue 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "tsx",
 	props: { foo: {
 		type: String,
@@ -175,7 +175,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var tsx = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var tsx = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { tsx as default };
 "

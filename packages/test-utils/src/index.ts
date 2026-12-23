@@ -1,3 +1,5 @@
+export * from './rollup'
+
 export {
   removeSpaces,
   RollupEscapeNullCharacterPlugin,
@@ -5,5 +7,3 @@ export {
   testFixtures,
   testFixturesSkip,
 } from '@sxzz/test-utils'
-
-export * from './rollup'

@@ -458,6 +458,13 @@ describe('analyzeSFC', () => {
       snapshot(hideAstLocation(emits!.definitions))
     })
 
+    test('template literal event name', async () => {
+      const { emits } = await compile(
+        'defineEmits<{ (evt: `foo` | (`bar`)): void }>()',
+      )
+      expect(Object.keys(emits!.definitions)).toEqual(['foo', 'bar'])
+    })
+
     test('should resolve interface extends', async () => {
       const { emits } = await compile(
         `interface Base {

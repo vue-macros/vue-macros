@@ -596,13 +596,11 @@ export function transformAST(
     | [PathSegmentAtom, Expression /* default value */]
 
   function pathToString(source: string, path: PathSegment[]): string {
-    if (path.length > 0) {
-      for (const seg of path) {
-        if (isArray(seg)) {
-          source = `(${source}${segToString(seg[0])} || ${snip(seg[1])})`
-        } else {
-          source += segToString(seg)
-        }
+    for (const seg of path) {
+      if (isArray(seg)) {
+        source = `(${source}${segToString(seg[0])} || ${snip(seg[1])})`
+      } else {
+        source += segToString(seg)
       }
     }
     return source
@@ -694,7 +692,7 @@ export function transformAST(
 
   const propBindingRefs: Record<string, true> = {}
   function registerEscapedPropBinding(id: Identifier) {
-    if (!Object.prototype.hasOwnProperty.call(propBindingRefs, id.name)) {
+    if (!Object.hasOwn(propBindingRefs, id.name)) {
       propBindingRefs[id.name] = true
       const publicKey = propsLocalToPublicMap[id.name]
       s.prependRight(

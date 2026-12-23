@@ -5,7 +5,7 @@ import {
 } from '@vue-macros/common'
 import { getText } from 'ts-macro'
 import { addProps, type VueMacrosPlugin } from './common'
-import type { Code, Sfc } from '@vue/language-core'
+import type { Code, IR } from '@vue/language-core'
 
 interface DefineProp {
   name?: string
@@ -122,7 +122,7 @@ declare function $defineProp<T>(
 
 function getDefineProp(
   ts: typeof import('typescript'),
-  sfc: Sfc,
+  sfc: IR,
   edition: string,
 ) {
   const defineProps: DefineProp[] = []

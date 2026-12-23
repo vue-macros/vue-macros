@@ -1,5 +1,5 @@
 import { getVuePluginApi, type VuePluginApi } from '@vue-macros/common'
-import { generatePluginName } from '#macros' with { type: 'macro' }
+import { generatePluginName } from '../../../macros/index.ts' with { type: 'macro' }
 import { transformBooleanProp, type Options } from './core/index'
 import type { Plugin } from 'vite'
 

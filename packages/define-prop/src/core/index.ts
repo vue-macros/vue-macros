@@ -17,9 +17,9 @@ import { johnsonEdition } from './johnson-edition'
 import { kevinEdition } from './kevin-edition'
 import type * as t from '@babel/types'
 
-export * from './utils'
-export * from './kevin-edition'
 export * from './johnson-edition'
+export * from './kevin-edition'
+export * from './utils'
 
 export const PROPS_VARIABLE_NAME: '__MACROS_props' = `${HELPER_PREFIX}props`
 export type Edition = 'kevinEdition' | 'johnsonEdition'
@@ -83,7 +83,7 @@ export async function transformDefineProp(
   const runtimeProps = await genRuntimeProps(isProduction)
   if (!runtimeProps) return
 
-  if (definePropsCall?.typeParameters) {
+  if (definePropsCall?.typeArguments) {
     throw new SyntaxError(
       `defineProp cannot be used with defineProps<T>() in the same component.`,
     )

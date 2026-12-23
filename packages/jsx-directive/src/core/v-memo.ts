@@ -3,8 +3,8 @@ import {
   importHelperFn,
   type MagicStringAST,
 } from '@vue-macros/common'
-import type { OptionsResolved } from './plugin'
 import type { JsxDirective } from '.'
+import type { OptionsResolved } from './plugin'
 
 export function transformVMemo(
   nodes: JsxDirective[],

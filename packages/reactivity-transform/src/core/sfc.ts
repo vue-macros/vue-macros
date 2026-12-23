@@ -154,7 +154,7 @@ const ${
     }
 
     const defineDecl = decl.init as CallExpression
-    if (defineDecl.typeParameters) {
+    if (defineDecl.typeArguments) {
       s.overwriteNode(
         node,
         `withDefaults(${s.sliceNode(defineDecl, {

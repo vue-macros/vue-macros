@@ -17,12 +17,9 @@ import ExportProps from './examples/export-props/index.vue'
 import ExportRender from './examples/export-render/index.vue'
 import Full from './examples/full.setup'
 import HoistStatic from './examples/hoist-static/index.vue'
-
 import JsxDirective from './examples/jsx-directive/index.vue'
 import ReactivityTransform from './examples/reactivity-transform/index.vue'
-
 import ScriptLang from './examples/script-lang/index.vue'
-
 // import NamedTemplate from './examples/named-template/index.vue'
 import SetupBlock from './examples/setup-block/index.vue'
 import { SetupComponentFoo } from './examples/setup-component'

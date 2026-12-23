@@ -72,11 +72,7 @@ const { foo } = defineProps<{ foo: string }>().withDefaults({
 <script setup lang="ts">
 import { defineProps } from 'vue-macros/macros' with { type: 'macro' }
 
-defineProps<{
-  /* ... */
-}>().withDefaults({
-  /* ... */
-})
+defineProps<{/* ... */}>().withDefaults({/* ... */})
 // ✅ 类型安全
 </script>
 ```
@@ -85,9 +81,5 @@ defineProps<{
 
 ```ts twoslash
 // @errors: 2339
-defineProps<{
-  /* ... */
-}>().withDefaults({
-  /* ... */
-})
+defineProps<{/* ... */}>().withDefaults({/* ... */})
 ```

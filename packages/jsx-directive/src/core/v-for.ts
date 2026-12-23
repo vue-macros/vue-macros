@@ -3,8 +3,8 @@ import {
   importHelperFn,
   type MagicStringAST,
 } from '@vue-macros/common'
-import type { OptionsResolved } from '..'
 import type { JsxDirective } from '.'
+import type { OptionsResolved } from '..'
 import type { Node } from '@babel/types'
 
 export function resolveVFor(

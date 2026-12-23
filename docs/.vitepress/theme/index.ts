@@ -7,7 +7,6 @@ import WarnBadge from '../components/WarnBadge.vue'
 import Layout from './Layout.vue'
 import type { EnhanceAppContext } from 'vitepress'
 import './style.css'
-
 import '@nolebase/vitepress-plugin-git-changelog/client/style.css'
 import '@shikijs/vitepress-twoslash/style.css'
 import 'uno.css'

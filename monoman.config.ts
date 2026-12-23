@@ -1,11 +1,8 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { camelCase } from 'change-case'
-import {
-  defineConfig,
-  noDuplicatedDeps,
-  noDuplicatedPnpmLockfile,
-} from 'monoman'
+import { defineConfig } from 'monoman'
+import { noDuplicatedDeps } from 'monoman/presets'
 import { docsLink, githubLink } from './macros/repo'
 import type { PackageJson } from 'pkg-types'
 
@@ -68,7 +65,7 @@ export default defineConfig([
       }
       // data.author = 'Kevin Deng <sxzz@sxzz.moe>'
       data.funding = 'https://github.com/sponsors/vue-macros'
-      data.engines = { node: '>=20.19.0' }
+      data.engines = { node: '^22.18.0 || ^24.11.0 || >=26.0.0' }
 
       data.files = ['dist']
       if (hasRootDts) data.files.push('*.d.ts')
@@ -137,22 +134,6 @@ Please refer to [README.md](${githubLink}#readme)\n`
     ],
     ignores: ['vue'],
   }),
-  ...noDuplicatedPnpmLockfile({
-    deps: [
-      'typescript',
-      /vite(?!-(plugin-(vue-devtools|inspect)|hot-client))/,
-      /vue\b(?!([/-]devtools))/,
-      /twoslash/,
-      /shiki/,
-      /babel/,
-      /esbuild/,
-      /unocss/,
-      /rolldown/,
-      /oxc(?!-project\/types)/,
-    ],
-  }),
-  ...noDuplicatedPnpmLockfile({
-    deps: ['lru-cache', 'minimatch', 'debug', 'vite-plugin-vue-devtools'],
-    allowMajor: true,
-  }),
+  // TODO: restore `noDuplicatedPnpmLockfile` once monoman can parse the
+  // multi-document lockfile written by pnpm >= 11
 ])

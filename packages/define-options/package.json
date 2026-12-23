@@ -1,8 +1,20 @@
 {
   "name": "unplugin-vue-define-options",
+  "type": "module",
   "version": "3.1.4",
   "description": "Add defineOptions macro for Vue <script setup>.",
-  "type": "module",
+  "author": "Kevin Deng <sxzz@sxzz.moe>",
+  "license": "MIT",
+  "funding": "https://github.com/sponsors/vue-macros",
+  "homepage": "https://vue-macros.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vue-macros/vue-macros.git",
+    "directory": "packages/define-options"
+  },
+  "bugs": {
+    "url": "https://github.com/vue-macros/vue-macros/issues"
+  },
   "keywords": [
     "vue-macros",
     "macros",
@@ -13,25 +25,6 @@
     "define-options",
     "unplugin"
   ],
-  "license": "MIT",
-  "homepage": "https://vue-macros.dev",
-  "bugs": {
-    "url": "https://github.com/vue-macros/vue-macros/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/vue-macros/vue-macros.git",
-    "directory": "packages/define-options"
-  },
-  "author": "Kevin Deng <sxzz@sxzz.moe>",
-  "funding": "https://github.com/sponsors/vue-macros",
-  "files": [
-    "*.d.ts",
-    "dist"
-  ],
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "dev": "./src/index.ts",
@@ -70,6 +63,9 @@
       "./*.d.ts"
     ]
   },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "typesVersions": {
     "*": {
       "*": [
@@ -78,6 +74,10 @@
       ]
     }
   },
+  "files": [
+    "*.d.ts",
+    "dist"
+  ],
   "publishConfig": {
     "access": "public",
     "exports": {
@@ -95,6 +95,9 @@
       ]
     }
   },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
   "scripts": {},
   "dependencies": {
     "@vue-macros/common": "workspace:*",
@@ -103,8 +106,5 @@
   },
   "devDependencies": {
     "vue": "catalog:"
-  },
-  "engines": {
-    "node": ">=20.19.0"
   }
 }

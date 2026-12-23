@@ -10,28 +10,34 @@ export default defineConfig({
   workspace: 'packages/*',
   entry: ['./src/*.ts', '!./**.d.ts'],
   format: 'esm',
-  target: 'node20.19',
+  target: 'node22.18',
   watch: !!process.env.DEV,
-  dts: { oxc: true },
+  dts: { generator: 'oxc' },
   clean: true,
+  deps: {
+    dts: { neverBundle: true },
+  },
   define: {
     'import.meta.DEV': JSON.stringify(!!process.env.DEV),
   },
   platform: 'neutral',
+  fixedExtension: false,
   unused: {
     level: 'error',
+    // required by the generated code, not imported by the plugins themselves
+    ignore: { peerDependencies: ['vue'] },
   },
   report: false,
   exports: {
     devExports: 'dev',
-    all: true,
-    async customExports(exports, { outDir }) {
+    packageJson: false,
+    legacy: true,
+    async customExports(exports, { chunks }) {
+      const { outDir } = chunks.es![0]
       const hasRootDts = (await readdir(path.dirname(outDir))).some((file) =>
         file.endsWith('.d.ts'),
       )
-      if (hasRootDts) {
-        exports['./*'] = ['./*', './*.d.ts']
-      }
+      exports['./*'] = hasRootDts ? ['./*', './*.d.ts'] : './*'
 
       return exports
     },
@@ -45,13 +51,6 @@ export default defineConfig({
     }),
     Macros({
       exclude: [/node_modules/, /\.d\.ts$/],
-      viteConfig: {
-        resolve: {
-          alias: {
-            '#macros': path.resolve(import.meta.filename, '../macros/index.ts'),
-          },
-        },
-      },
     }),
   ],
 })

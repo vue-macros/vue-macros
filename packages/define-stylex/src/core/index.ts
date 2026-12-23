@@ -31,7 +31,7 @@ function transformDirective(
   setupOffset: number,
 ): NodeTransform {
   return (node) => {
-    if (!(node.type === (1 satisfies NodeTypes.ELEMENT))) return
+    if (node.type !== (1 satisfies NodeTypes.ELEMENT)) return
     const i = node.props.findIndex(
       (item) =>
         item.type === (7 satisfies NodeTypes.DIRECTIVE) &&

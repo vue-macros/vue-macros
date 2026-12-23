@@ -22,6 +22,8 @@ import type {
   Node,
   ObjectPattern,
   TSInterfaceBody,
+  TSMethodSignature,
+  TSPropertySignature,
   TSType,
   TSTypeLiteral,
   VariableDeclaration,
@@ -75,7 +77,7 @@ export function transformDefineModels(
     if (type === 'props') hasDefineProps = true
     else hasDefineEmits = true
 
-    const typeDecl = node.typeParameters?.params?.[0]
+    const typeDecl = node.typeArguments?.params?.[0] as TSType | undefined
     if (!typeDecl)
       throw new SyntaxError(
         `${fnName}() expected a type parameter when used with ${DEFINE_MODELS}.`,
@@ -113,7 +115,7 @@ export function transformDefineModels(
     hasDefineModels = true
     modelDecl = node
 
-    modelTypeDecl = node.typeParameters?.params[0]
+    modelTypeDecl = node.typeArguments?.params[0] as TSType | undefined
     if (!modelTypeDecl) {
       throw new SyntaxError(`expected a type parameter for ${DEFINE_MODELS}.`)
     }
@@ -156,7 +158,7 @@ export function transformDefineModels(
         (m.type === 'TSPropertySignature' || m.type === 'TSMethodSignature') &&
         m.key.type === 'Identifier'
       ) {
-        const type = m.typeAnnotation?.typeAnnotation
+        const type = resolveMemberType(m)
         let typeAnnotation = ''
         let options: Record<string, string> | undefined
         if (type) {
@@ -165,22 +167,22 @@ export function transformDefineModels(
             type.type === 'TSTypeReference' &&
             type.typeName.type === 'Identifier' &&
             type.typeName.name === 'ModelOptions' &&
-            type.typeParameters?.type === 'TSTypeParameterInstantiation' &&
-            type.typeParameters.params[0]
+            type.typeArguments?.type === 'TSTypeParameterInstantiation' &&
+            type.typeArguments.params[0]
           ) {
             typeAnnotation += setupContent.slice(
-              type.typeParameters.params[0].start!,
-              type.typeParameters.params[0].end!,
+              type.typeArguments.params[0].start!,
+              type.typeArguments.params[0].end!,
             )
-            if (type.typeParameters.params[1]?.type === 'TSTypeLiteral') {
+            if (type.typeArguments.params[1]?.type === 'TSTypeLiteral') {
               options = Object.create(null)
-              for (const m of type.typeParameters.params[1].members) {
+              for (const m of type.typeArguments.params[1].members) {
                 if (
                   (m.type === 'TSPropertySignature' ||
                     m.type === 'TSMethodSignature') &&
                   m.key.type === 'Identifier'
                 ) {
-                  const type = m.typeAnnotation?.typeAnnotation
+                  const type = resolveMemberType(m)
                   if (type)
                     options![setupContent.slice(m.key.start!, m.key.end!)] =
                       setupContent.slice(type.start!, type.end!)
@@ -450,6 +452,16 @@ export function transformDefineModels(
     processAssignModelVariable()
 
   return generateTransform(s, id)
+}
+
+function resolveMemberType(
+  member: TSPropertySignature | TSMethodSignature,
+): TSType | undefined {
+  return (
+    member.type === 'TSMethodSignature'
+      ? member.returnType
+      : member.typeAnnotation
+  )?.typeAnnotation
 }
 
 function stringifyValue(value: string | undefined) {

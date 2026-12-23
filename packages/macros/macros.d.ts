@@ -7,7 +7,6 @@ import type { RecordToUnion, UnionToIntersection } from '@vue-macros/common'
 
 export * from '@vue-macros/define-emit/macros'
 export * from '@vue-macros/define-models/macros'
-export * from 'unplugin-vue-define-options/macros'
 export * from '@vue-macros/define-props/macros'
 export * from '@vue-macros/define-render/macros'
 export * from '@vue-macros/define-slots/macros'
@@ -16,6 +15,7 @@ export * from '@vue-macros/reactivity-transform/macros'
 export * from '@vue-macros/setup-component/macros'
 export * from '@vue-macros/short-emits/macros'
 export * from '@vue-macros/volar/macros'
+export * from 'unplugin-vue-define-options/macros'
 export { definePropsRefs }
 
 interface WithDefaultsMap {

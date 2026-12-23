@@ -2,7 +2,7 @@ import { defineNuxtModule, useNuxt } from '@nuxt/kit'
 import { REGEX_SETUP_SFC } from '@vue-macros/common'
 import { resolveOptions, type Options } from 'vue-macros'
 import VueMacros from 'vue-macros/vite'
-import { githubRepo } from '../../../macros' with { type: 'macro' }
+import { githubRepo } from '../../../macros/index.ts' with { type: 'macro' }
 import type {} from '@nuxt/devtools'
 import type { NuxtModule, ViteConfig } from '@nuxt/schema'
 import type { Plugin } from 'vite'

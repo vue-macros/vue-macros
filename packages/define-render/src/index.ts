@@ -6,8 +6,8 @@ import {
   type BaseOptions,
   type MarkRequired,
 } from '@vue-macros/common'
-import { generatePluginName } from '#macros' with { type: 'macro' }
 import { createUnplugin, type UnpluginInstance } from 'unplugin'
+import { generatePluginName } from '../../../macros/index.ts' with { type: 'macro' }
 import { transformDefineRender } from './core'
 
 export type Options = BaseOptions & {

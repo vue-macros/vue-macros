@@ -8,7 +8,6 @@ import {
   walkAST,
   type CodeTransform,
 } from '@vue-macros/common'
-import type { OptionsResolved } from '..'
 import { transformVFor } from './v-for'
 import { transformVHtml } from './v-html'
 import { transformVIf } from './v-if'
@@ -16,6 +15,7 @@ import { transformVMemo } from './v-memo'
 import { transformVModel } from './v-model'
 import { transformOnWithModifiers, transformVOn } from './v-on'
 import { isSlotTemplate, transformVSlot, type VSlotMap } from './v-slot'
+import type { OptionsResolved } from '..'
 import type { JSXAttribute, JSXElement, Node, Program } from '@babel/types'
 
 export type JsxDirective = {

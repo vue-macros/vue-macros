@@ -1,8 +1,23 @@
 {
   "name": "@vue-macros/jsx-directive",
+  "type": "module",
   "version": "3.1.4",
   "description": "jsxDirective feature from Vue Macros.",
-  "type": "module",
+  "author": "zhiyuanzmj",
+  "contributors": [
+    "Kevin Deng <sxzz@sxzz.moe>"
+  ],
+  "license": "MIT",
+  "funding": "https://github.com/sponsors/vue-macros",
+  "homepage": "https://vue-macros.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vue-macros/vue-macros.git",
+    "directory": "packages/jsx-directive"
+  },
+  "bugs": {
+    "url": "https://github.com/vue-macros/vue-macros/issues"
+  },
   "keywords": [
     "vue-macros",
     "macros",
@@ -13,27 +28,6 @@
     "jsx-directive",
     "unplugin"
   ],
-  "license": "MIT",
-  "homepage": "https://vue-macros.dev",
-  "bugs": {
-    "url": "https://github.com/vue-macros/vue-macros/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/vue-macros/vue-macros.git",
-    "directory": "packages/jsx-directive"
-  },
-  "author": "zhiyuanzmj",
-  "contributors": [
-    "Kevin Deng <sxzz@sxzz.moe>"
-  ],
-  "funding": "https://github.com/sponsors/vue-macros",
-  "files": [
-    "dist"
-  ],
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "dev": "./src/index.ts",
@@ -77,6 +71,9 @@
     },
     "./*": "./*"
   },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "typesVersions": {
     "*": {
       "*": [
@@ -85,6 +82,9 @@
       ]
     }
   },
+  "files": [
+    "dist"
+  ],
   "publishConfig": {
     "access": "public",
     "exports": {
@@ -101,13 +101,13 @@
       "./*": "./*"
     }
   },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
   "scripts": {},
   "dependencies": {
     "@vue-macros/common": "workspace:*",
     "unplugin": "catalog:",
     "vue": "catalog:"
-  },
-  "engines": {
-    "node": ">=20.19.0"
   }
 }

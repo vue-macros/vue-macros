@@ -5,7 +5,7 @@ exports[`setup-component > fixtures > tests/fixtures/basic.setup.tsx 1`] = `
 import { defineComponent, createVNode } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "basic.setup",
 	props: { foo: {
 		type: String,
@@ -26,7 +26,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var basic_setup = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var basic_setup = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { basic_setup as default };
 "
@@ -37,7 +37,7 @@ exports[`setup-component > fixtures > tests/fixtures/with-define-options.setup.t
 import { defineComponent, createVNode } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	...{ name: "App" },
 	__name: "with-define-options.setup",
 	setup(__props, { expose: __expose }) {
@@ -54,7 +54,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var withDefineOptions_setup = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var withDefineOptions_setup = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { withDefineOptions_setup as default };
 "

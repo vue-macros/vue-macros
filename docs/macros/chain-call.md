@@ -72,11 +72,7 @@ To fully support TypeScript, you need to import this macro from `vue-macros/macr
 <script setup lang="ts">
 import { defineProps } from 'vue-macros/macros' with { type: 'macro' }
 
-defineProps<{
-  /* ... */
-}>().withDefaults({
-  /* ... */
-})
+defineProps<{/* ... */}>().withDefaults({/* ... */})
 // ✅ type safe
 </script>
 ```
@@ -85,9 +81,5 @@ Works without import assertion, but tsc will report an error:
 
 ```ts twoslash
 // @errors: 2339
-defineProps<{
-  /* ... */
-}>().withDefaults({
-  /* ... */
-})
+defineProps<{/* ... */}>().withDefaults({/* ... */})
 ```

@@ -5,8 +5,8 @@
     "lib": ["ES2023", "DOM"],
     "types": ["node", "vite/client"],
     "allowImportingTsExtensions": true,
-    "isolatedDeclarations": false,
-    "noEmit": true
+    "noEmit": true,
+    "isolatedDeclarations": false
   },
   "include": [
     "packages/*/tests",

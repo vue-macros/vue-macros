@@ -33,7 +33,7 @@ export const johnsonEdition: Impl = ({ s, offset, resolveTSType }) => {
         value: value ? s.sliceNode(value, { offset }) : undefined,
         required: required ? s.sliceNode(required, { offset }) : undefined,
         rest: rest ? s.sliceNode(rest, { offset }) : undefined,
-        typeParameter: node.typeParameters?.params[0],
+        typeParameter: node.typeArguments?.params[0] as TSType | undefined,
       })
 
       return propName

@@ -1,4 +1,4 @@
-import type { VueMacrosPlugin } from './common'
+import { removeMacroAlias, type VueMacrosPlugin } from './common'
 
 const plugin: VueMacrosPlugin<'defineProp'> = (ctx, options = {}) => {
   if (!options) return []
@@ -8,6 +8,10 @@ const plugin: VueMacrosPlugin<'defineProp'> = (ctx, options = {}) => {
   return {
     name: 'vue-macros-define-props',
     version: 2.1,
+    resolveEmbeddedCode(_, sfc, embeddedFile) {
+      if (!sfc.scriptSetup?.ast) return
+      removeMacroAlias(embeddedFile.content, 'defineProps', '$defineProps')
+    },
   }
 }
 

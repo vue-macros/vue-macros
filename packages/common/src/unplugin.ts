@@ -11,8 +11,7 @@ import {
 } from './constants'
 import type { ResolvedOptions } from '@vitejs/plugin-vue'
 import type { CodeTransform } from 'magic-string-ast'
-import type { Plugin } from 'rollup'
-import type { HmrContext, Plugin as VitePlugin } from 'vite'
+import type { HmrContext } from 'vite'
 
 export interface FilterOptions {
   include?: FilterPattern
@@ -33,7 +32,7 @@ export interface VuePluginApi {
 const VUE_PLUGINS = new Set(['vite:vue', 'unplugin-vue'])
 
 export function getVuePluginApi(
-  plugins: Readonly<(Plugin | VitePlugin)[]> | undefined,
+  plugins: readonly { name: string; api?: any }[] | undefined,
 ): VuePluginApi | null {
   const vuePlugin = (plugins || []).find((p) => VUE_PLUGINS.has(p.name))
   if (!vuePlugin)

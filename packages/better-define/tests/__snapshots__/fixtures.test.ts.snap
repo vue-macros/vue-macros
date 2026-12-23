@@ -5,7 +5,7 @@ exports[`fixtures > tests/fixtures/basic.vue > isProduction = false 1`] = `
 import { defineComponent, renderSlot } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "basic",
 	props: {
 		base: {
@@ -46,9 +46,9 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return renderSlot(_ctx.$slots, "default");
+	return renderSlot(_ctx.$slots, "default");
 }
-var basic = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var basic = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { basic as default };
 "
@@ -59,7 +59,7 @@ exports[`fixtures > tests/fixtures/basic.vue > isProduction = true 1`] = `
 import { defineComponent, renderSlot } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "basic",
 	props: {
 		base: null,
@@ -82,9 +82,9 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return renderSlot(_ctx.$slots, "default");
+	return renderSlot(_ctx.$slots, "default");
 }
-var basic = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var basic = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { basic as default };
 "
@@ -95,7 +95,7 @@ exports[`fixtures > tests/fixtures/built-in.vue > isProduction = false 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "built-in",
 	props: {
 		optional: {
@@ -122,7 +122,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var builtIn = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var builtIn = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { builtIn as default };
 "
@@ -133,7 +133,7 @@ exports[`fixtures > tests/fixtures/built-in.vue > isProduction = true 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "built-in",
 	props: {
 		optional: null,
@@ -151,7 +151,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var builtIn = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var builtIn = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { builtIn as default };
 "
@@ -159,10 +159,10 @@ export { builtIn as default };
 
 exports[`fixtures > tests/fixtures/defaults-dynamic.vue > isProduction = false 1`] = `
 "// defaults-dynamic.js
-import { defineComponent, mergeDefaults, createElementBlock, openBlock } from 'vue';
+import { defineComponent, mergeDefaults, openBlock, createElementBlock } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "defaults-dynamic",
 	props: mergeDefaults({ foo: {
 		type: String,
@@ -180,9 +180,9 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div");
+	return openBlock(), createElementBlock("div");
 }
-var defaultsDynamic = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var defaultsDynamic = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { defaultsDynamic as default };
 "
@@ -190,10 +190,10 @@ export { defaultsDynamic as default };
 
 exports[`fixtures > tests/fixtures/defaults-dynamic.vue > isProduction = true 1`] = `
 "// defaults-dynamic.js
-import { defineComponent, mergeDefaults, createElementBlock, openBlock } from 'vue';
+import { defineComponent, mergeDefaults, openBlock, createElementBlock } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "defaults-dynamic",
 	props: mergeDefaults({ foo: null }, { ["f" + "oo"]: "foo" }),
 	setup(__props, { expose: __expose }) {
@@ -208,9 +208,9 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div");
+	return openBlock(), createElementBlock("div");
 }
-var defaultsDynamic = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var defaultsDynamic = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { defaultsDynamic as default };
 "
@@ -218,10 +218,10 @@ export { defaultsDynamic as default };
 
 exports[`fixtures > tests/fixtures/defaults-static.vue > isProduction = false 1`] = `
 "// defaults-static.js
-import { defineComponent, createElementBlock, openBlock } from 'vue';
+import { defineComponent, openBlock, createElementBlock } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "defaults-static",
 	props: {
 		foo: {
@@ -265,9 +265,9 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div");
+	return openBlock(), createElementBlock("div");
 }
-var defaultsStatic = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var defaultsStatic = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { defaultsStatic as default };
 "
@@ -275,10 +275,10 @@ export { defaultsStatic as default };
 
 exports[`fixtures > tests/fixtures/defaults-static.vue > isProduction = true 1`] = `
 "// defaults-static.js
-import { defineComponent, createElementBlock, openBlock } from 'vue';
+import { defineComponent, openBlock, createElementBlock } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "defaults-static",
 	props: {
 		foo: { default: "foo" },
@@ -306,9 +306,9 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div");
+	return openBlock(), createElementBlock("div");
 }
-var defaultsStatic = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var defaultsStatic = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { defaultsStatic as default };
 "
@@ -319,7 +319,7 @@ exports[`fixtures > tests/fixtures/err.vue > isProduction = false 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "err",
 	setup(__props, { expose: __expose }) {
 		__expose();
@@ -333,7 +333,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var err = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var err = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { err as default };
 "
@@ -344,7 +344,7 @@ exports[`fixtures > tests/fixtures/err.vue > isProduction = true 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "err",
 	setup(__props, { expose: __expose }) {
 		__expose();
@@ -358,7 +358,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var err = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var err = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { err as default };
 "
@@ -369,7 +369,7 @@ exports[`fixtures > tests/fixtures/fn-default.vue > isProduction = false 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "fn-default",
 	props: { fn: {
 		type: Function,
@@ -388,7 +388,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var fnDefault = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var fnDefault = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { fnDefault as default };
 "
@@ -399,7 +399,7 @@ exports[`fixtures > tests/fixtures/fn-default.vue > isProduction = true 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "fn-default",
 	props: { fn: {
 		type: Function,
@@ -417,7 +417,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var fnDefault = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var fnDefault = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { fnDefault as default };
 "
@@ -428,7 +428,7 @@ exports[`fixtures > tests/fixtures/import-from-vue.vue > isProduction = false 1`
 import { defineComponent, renderSlot } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "import-from-vue",
 	props: {
 		setupBase: {
@@ -481,9 +481,9 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return renderSlot(_ctx.$slots, "default");
+	return renderSlot(_ctx.$slots, "default");
 }
-var importFromVue = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var importFromVue = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { importFromVue as default };
 "
@@ -494,7 +494,7 @@ exports[`fixtures > tests/fixtures/import-from-vue.vue > isProduction = true 1`]
 import { defineComponent, renderSlot } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "import-from-vue",
 	props: {
 		setupBase: null,
@@ -520,9 +520,9 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return renderSlot(_ctx.$slots, "default");
+	return renderSlot(_ctx.$slots, "default");
 }
-var importFromVue = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var importFromVue = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { importFromVue as default };
 "
@@ -533,7 +533,7 @@ exports[`fixtures > tests/fixtures/intersection.vue > isProduction = false 1`] =
 import { defineComponent, renderSlot } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "intersection",
 	props: {
 		base: {
@@ -573,9 +573,9 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return renderSlot(_ctx.$slots, "default");
+	return renderSlot(_ctx.$slots, "default");
 }
-var intersection = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var intersection = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { intersection as default };
 "
@@ -586,7 +586,7 @@ exports[`fixtures > tests/fixtures/intersection.vue > isProduction = true 1`] = 
 import { defineComponent, renderSlot } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "intersection",
 	props: {
 		base: null,
@@ -608,9 +608,9 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return renderSlot(_ctx.$slots, "default");
+	return renderSlot(_ctx.$slots, "default");
 }
-var intersection = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var intersection = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { intersection as default };
 "
@@ -621,7 +621,7 @@ exports[`fixtures > tests/fixtures/issue-260.vue > isProduction = false 1`] = `
 import { defineComponent, toDisplayString } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "issue-260",
 	props: { menu: {
 		type: [Object, Array],
@@ -641,9 +641,9 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return toDisplayString($setup.props.menu);
+	return toDisplayString($setup.props.menu);
 }
-var issue260 = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var issue260 = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { issue260 as default };
 "
@@ -654,7 +654,7 @@ exports[`fixtures > tests/fixtures/issue-260.vue > isProduction = true 1`] = `
 import { defineComponent, toDisplayString } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "issue-260",
 	props: { menu: { default: () => ({ txt: "1-1" }) } },
 	setup(__props, { expose: __expose }) {
@@ -670,9 +670,9 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return toDisplayString($setup.props.menu);
+	return toDisplayString($setup.props.menu);
 }
-var issue260 = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var issue260 = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { issue260 as default };
 "
@@ -683,7 +683,7 @@ exports[`fixtures > tests/fixtures/issue-328.vue > isProduction = false 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "issue-328",
 	emits: ["foo"],
 	setup(__props, { expose: __expose }) {
@@ -697,7 +697,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var issue328 = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var issue328 = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { issue328 as default };
 "
@@ -708,7 +708,7 @@ exports[`fixtures > tests/fixtures/issue-328.vue > isProduction = true 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "issue-328",
 	emits: ["foo"],
 	setup(__props, { expose: __expose }) {
@@ -722,7 +722,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var issue328 = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var issue328 = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { issue328 as default };
 "
@@ -733,7 +733,7 @@ exports[`fixtures > tests/fixtures/issue-351.vue > isProduction = false 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "issue-351",
 	props: { modelValue: {
 		type: [String, Boolean],
@@ -750,7 +750,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var issue351 = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var issue351 = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { issue351 as default };
 "
@@ -761,7 +761,7 @@ exports[`fixtures > tests/fixtures/issue-351.vue > isProduction = true 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "issue-351",
 	props: { modelValue: { type: [String, Boolean] } },
 	setup(__props, { expose: __expose }) {
@@ -775,7 +775,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var issue351 = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var issue351 = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { issue351 as default };
 "
@@ -783,10 +783,10 @@ export { issue351 as default };
 
 exports[`fixtures > tests/fixtures/issue-362.vue > isProduction = false 1`] = `
 "// issue-362.js
-import { defineComponent, createElementBlock, openBlock, toDisplayString } from 'vue';
+import { defineComponent, openBlock, createElementBlock, toDisplayString } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "issue-362",
 	props: { trigger: { required: true } },
 	setup(__props, { expose: __expose }) {
@@ -810,15 +810,15 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock(
-    "button",
-    null,
-    toDisplayString($props.trigger),
-    1
-    /* TEXT */
-  );
+	return openBlock(), createElementBlock(
+		"button",
+		null,
+		toDisplayString($props.trigger),
+		1
+		/* TEXT */
+	);
 }
-var issue362 = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var issue362 = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { issue362 as default };
 "
@@ -826,10 +826,10 @@ export { issue362 as default };
 
 exports[`fixtures > tests/fixtures/issue-362.vue > isProduction = true 1`] = `
 "// issue-362.js
-import { defineComponent, createElementBlock, openBlock, toDisplayString } from 'vue';
+import { defineComponent, openBlock, createElementBlock, toDisplayString } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "issue-362",
 	props: { trigger: null },
 	setup(__props, { expose: __expose }) {
@@ -853,15 +853,15 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock(
-    "button",
-    null,
-    toDisplayString($props.trigger),
-    1
-    /* TEXT */
-  );
+	return openBlock(), createElementBlock(
+		"button",
+		null,
+		toDisplayString($props.trigger),
+		1
+		/* TEXT */
+	);
 }
-var issue362 = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var issue362 = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { issue362 as default };
 "
@@ -872,7 +872,7 @@ exports[`fixtures > tests/fixtures/issue-806.vue > isProduction = false 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "issue-806",
 	props: { foo: {
 		type: [Function, Object],
@@ -889,7 +889,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var issue806 = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var issue806 = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { issue806 as default };
 "
@@ -900,7 +900,7 @@ exports[`fixtures > tests/fixtures/issue-806.vue > isProduction = true 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "issue-806",
 	props: { foo: { type: Function } },
 	setup(__props, { expose: __expose }) {
@@ -914,7 +914,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var issue806 = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var issue806 = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { issue806 as default };
 "
@@ -930,7 +930,7 @@ var pkg = {
 	foo: foo
 };
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "json-resolve",
 	props: {
 		foo: {
@@ -959,7 +959,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var jsonResolve = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var jsonResolve = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { jsonResolve as default };
 "
@@ -975,7 +975,7 @@ var pkg = {
 	foo: foo
 };
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "json-resolve",
 	props: {
 		foo: null,
@@ -998,7 +998,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var jsonResolve = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var jsonResolve = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { jsonResolve as default };
 "
@@ -1009,7 +1009,7 @@ exports[`fixtures > tests/fixtures/namespace.vue > isProduction = false 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "namespace",
 	props: {
 		x: {
@@ -1036,7 +1036,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var namespace = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var namespace = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { namespace as default };
 "
@@ -1047,7 +1047,7 @@ exports[`fixtures > tests/fixtures/namespace.vue > isProduction = true 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "namespace",
 	props: {
 		x: { type: Boolean },
@@ -1065,7 +1065,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var namespace = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var namespace = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { namespace as default };
 "
@@ -1076,7 +1076,7 @@ exports[`fixtures > tests/fixtures/optional-method.vue > isProduction = false 1`
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "optional-method",
 	props: {
 		onClick: {
@@ -1099,7 +1099,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var optionalMethod = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var optionalMethod = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { optionalMethod as default };
 "
@@ -1110,7 +1110,7 @@ exports[`fixtures > tests/fixtures/optional-method.vue > isProduction = true 1`]
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "optional-method",
 	props: {
 		onClick: { type: Function },
@@ -1127,7 +1127,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var optionalMethod = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var optionalMethod = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { optionalMethod as default };
 "
@@ -1138,7 +1138,7 @@ exports[`fixtures > tests/fixtures/playground.vue > isProduction = false 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "playground",
 	props: { foo: { required: true } },
 	setup(__props, { expose: __expose }) {
@@ -1152,7 +1152,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var playground = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var playground = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { playground as default };
 "
@@ -1163,7 +1163,7 @@ exports[`fixtures > tests/fixtures/playground.vue > isProduction = true 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "playground",
 	props: { foo: null },
 	setup(__props, { expose: __expose }) {
@@ -1177,7 +1177,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var playground = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var playground = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { playground as default };
 "
@@ -1188,7 +1188,7 @@ exports[`fixtures > tests/fixtures/radix-vue.vue > isProduction = false 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "radix-vue",
 	props: {
 		asChild: {
@@ -1219,7 +1219,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var radixVue = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var radixVue = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { radixVue as default };
 "
@@ -1230,7 +1230,7 @@ exports[`fixtures > tests/fixtures/radix-vue.vue > isProduction = true 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "radix-vue",
 	props: {
 		asChild: { type: Boolean },
@@ -1248,7 +1248,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var radixVue = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var radixVue = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { radixVue as default };
 "
@@ -1259,7 +1259,7 @@ exports[`fixtures > tests/fixtures/resolve-failed.vue > isProduction = false 1`]
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "resolve-failed",
 	props: {
 		foo: { required: true },
@@ -1294,7 +1294,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var resolveFailed = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var resolveFailed = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { resolveFailed as default };
 "
@@ -1305,7 +1305,7 @@ exports[`fixtures > tests/fixtures/resolve-failed.vue > isProduction = true 1`] 
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "resolve-failed",
 	props: {
 		foo: null,
@@ -1325,7 +1325,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var resolveFailed = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var resolveFailed = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { resolveFailed as default };
 "
@@ -1333,10 +1333,10 @@ export { resolveFailed as default };
 
 exports[`fixtures > tests/fixtures/short-emits.vue > isProduction = false 1`] = `
 "// short-emits.js
-import { defineComponent, createElementBlock, openBlock } from 'vue';
+import { defineComponent, openBlock, createElementBlock } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "short-emits",
 	emits: ["click"],
 	setup(__props, { expose: __expose, emit: __emit }) {
@@ -1352,11 +1352,9 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("button", {
-    onClick: _cache[0] || (_cache[0] = ($event) => $setup.emit("click"))
-  }, "click");
+	return openBlock(), createElementBlock("button", { onClick: _cache[0] || (_cache[0] = ($event) => $setup.emit("click")) }, "click");
 }
-var shortEmits = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var shortEmits = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { shortEmits as default };
 "
@@ -1364,10 +1362,10 @@ export { shortEmits as default };
 
 exports[`fixtures > tests/fixtures/short-emits.vue > isProduction = true 1`] = `
 "// short-emits.js
-import { defineComponent, createElementBlock, openBlock } from 'vue';
+import { defineComponent, openBlock, createElementBlock } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "short-emits",
 	emits: ["click"],
 	setup(__props, { expose: __expose, emit: __emit }) {
@@ -1383,11 +1381,9 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("button", {
-    onClick: _cache[0] || (_cache[0] = ($event) => $setup.emit("click"))
-  }, "click");
+	return openBlock(), createElementBlock("button", { onClick: _cache[0] || (_cache[0] = ($event) => $setup.emit("click")) }, "click");
 }
-var shortEmits = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var shortEmits = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { shortEmits as default };
 "
@@ -1398,7 +1394,7 @@ exports[`fixtures > tests/fixtures/special-key.vue > isProduction = false 1`] = 
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "special-key",
 	props: { "key-name": {
 		type: String,
@@ -1415,7 +1411,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var specialKey = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var specialKey = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { specialKey as default };
 "
@@ -1426,7 +1422,7 @@ exports[`fixtures > tests/fixtures/special-key.vue > isProduction = true 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "special-key",
 	props: { "key-name": null },
 	setup(__props, { expose: __expose }) {
@@ -1440,7 +1436,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var specialKey = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var specialKey = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { specialKey as default };
 "
@@ -1451,7 +1447,7 @@ exports[`fixtures > tests/fixtures/template-keys.vue > isProduction = false 1`] 
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "template-keys",
 	props: {
 		"TfooSxZ0strstatic_value'": {
@@ -1502,7 +1498,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var templateKeys = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var templateKeys = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { templateKeys as default };
 "
@@ -1513,7 +1509,7 @@ exports[`fixtures > tests/fixtures/template-keys.vue > isProduction = true 1`] =
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "template-keys",
 	props: {
 		"TfooSxZ0strstatic_value'": null,
@@ -1537,7 +1533,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var templateKeys = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var templateKeys = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { templateKeys as default };
 "
@@ -1548,7 +1544,7 @@ exports[`fixtures > tests/fixtures/ts-indexed-access-type.vue > isProduction = f
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "ts-indexed-access-type",
 	props: {
 		foo: {
@@ -1596,7 +1592,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var tsIndexedAccessType = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var tsIndexedAccessType = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { tsIndexedAccessType as default };
 "
@@ -1607,7 +1603,7 @@ exports[`fixtures > tests/fixtures/ts-indexed-access-type.vue > isProduction = t
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "ts-indexed-access-type",
 	props: {
 		foo: null,
@@ -1633,7 +1629,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var tsIndexedAccessType = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var tsIndexedAccessType = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { tsIndexedAccessType as default };
 "
@@ -1644,7 +1640,7 @@ exports[`fixtures > tests/fixtures/ts-utility-types.vue > isProduction = false 1
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "ts-utility-types",
 	props: {
 		foo: {
@@ -1667,7 +1663,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var tsUtilityTypes = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var tsUtilityTypes = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { tsUtilityTypes as default };
 "
@@ -1678,7 +1674,7 @@ exports[`fixtures > tests/fixtures/ts-utility-types.vue > isProduction = true 1`
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "ts-utility-types",
 	props: {
 		foo: null,
@@ -1695,7 +1691,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var tsUtilityTypes = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var tsUtilityTypes = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { tsUtilityTypes as default };
 "
@@ -1706,7 +1702,7 @@ exports[`fixtures > tests/fixtures/undefined.vue > isProduction = false 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "undefined",
 	props: { foo: { required: true } },
 	setup(__props, { expose: __expose }) {
@@ -1720,7 +1716,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var _undefined = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var _undefined = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { _undefined as default };
 "
@@ -1731,7 +1727,7 @@ exports[`fixtures > tests/fixtures/undefined.vue > isProduction = true 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "undefined",
 	props: { foo: null },
 	setup(__props, { expose: __expose }) {
@@ -1745,7 +1741,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var _undefined = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var _undefined = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { _undefined as default };
 "
@@ -1756,7 +1752,7 @@ exports[`fixtures > tests/fixtures/union.vue > isProduction = false 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "union",
 	props: {
 		type: {
@@ -1787,7 +1783,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var union = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var union = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { union as default };
 "
@@ -1798,7 +1794,7 @@ exports[`fixtures > tests/fixtures/union.vue > isProduction = true 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "union",
 	props: {
 		type: null,
@@ -1817,7 +1813,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var union = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var union = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { union as default };
 "
@@ -1828,7 +1824,7 @@ exports[`fixtures > tests/fixtures/union-emits.vue > isProduction = false 1`] = 
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "union-emits",
 	emits: [
 		"some",
@@ -1847,7 +1843,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var unionEmits = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var unionEmits = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { unionEmits as default };
 "
@@ -1858,7 +1854,7 @@ exports[`fixtures > tests/fixtures/union-emits.vue > isProduction = true 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "union-emits",
 	emits: [
 		"some",
@@ -1877,7 +1873,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var unionEmits = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var unionEmits = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { unionEmits as default };
 "
@@ -1888,7 +1884,7 @@ exports[`fixtures > tests/fixtures/union-props.vue > isProduction = false 1`] = 
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "union-props",
 	props: {
 		foo: {
@@ -1915,7 +1911,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var unionProps = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var unionProps = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { unionProps as default };
 "
@@ -1926,7 +1922,7 @@ exports[`fixtures > tests/fixtures/union-props.vue > isProduction = true 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "union-props",
 	props: {
 		foo: null,
@@ -1944,7 +1940,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var unionProps = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var unionProps = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { unionProps as default };
 "
@@ -1955,7 +1951,7 @@ exports[`fixtures > tests/fixtures/unresolved.vue > isProduction = false 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "unresolved",
 	props: { foo: { required: true } },
 	setup(__props, { expose: __expose }) {
@@ -1969,7 +1965,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var unresolved = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var unresolved = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { unresolved as default };
 "
@@ -1980,7 +1976,7 @@ exports[`fixtures > tests/fixtures/unresolved.vue > isProduction = true 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "unresolved",
 	props: { foo: null },
 	setup(__props, { expose: __expose }) {
@@ -1994,7 +1990,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var unresolved = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var unresolved = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { unresolved as default };
 "
@@ -2005,7 +2001,7 @@ exports[`fixtures > tests/fixtures/vue-core-7553.vue > isProduction = false 1`] 
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "vue-core-7553",
 	props: {
 		size: {
@@ -2036,7 +2032,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var vueCore7553 = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var vueCore7553 = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { vueCore7553 as default };
 "
@@ -2047,7 +2043,7 @@ exports[`fixtures > tests/fixtures/vue-core-7553.vue > isProduction = true 1`] =
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "vue-core-7553",
 	props: {
 		size: null,
@@ -2066,7 +2062,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var vueCore7553 = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var vueCore7553 = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { vueCore7553 as default };
 "

@@ -2,11 +2,11 @@ import { createFilter } from '@vue-macros/common'
 import { replaceSourceRange } from 'muggle-string'
 import { getStart } from 'ts-macro'
 import type { VueMacrosPlugin } from './common'
-import type { Code, Sfc } from '@vue/language-core'
+import type { Code, IR } from '@vue/language-core'
 
 function transform(options: {
   codes: Code[]
-  sfc: Sfc
+  sfc: IR
   ts: typeof import('typescript')
 }) {
   const { codes, sfc, ts } = options

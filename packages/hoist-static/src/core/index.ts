@@ -64,7 +64,7 @@ export function transformHoistStatic(
         s.removeNode(stmt, { offset: setupOffset })
       }
     } else if (stmt.type === 'TSEnumDeclaration') {
-      const isAllConstant = stmt.members.every(
+      const isAllConstant = stmt.body.members.every(
         (member) =>
           !member.initializer ||
           isStaticExpression(member.initializer, {

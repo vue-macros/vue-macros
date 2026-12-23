@@ -1,12 +1,9 @@
 import { createFilter, DEFINE_EMIT } from '@vue-macros/common'
 import { getText } from 'ts-macro'
 import { addEmits, type VueMacrosPlugin } from './common'
-import type { Sfc } from '@vue/language-core'
+import type { IR } from '@vue/language-core'
 
-function getEmitStrings(options: {
-  ts: typeof import('typescript')
-  sfc: Sfc
-}) {
+function getEmitStrings(options: { ts: typeof import('typescript'); sfc: IR }) {
   const { ts, sfc } = options
   const ast = sfc.scriptSetup!.ast
 

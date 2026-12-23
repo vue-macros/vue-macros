@@ -7,12 +7,12 @@ import ViteVueJsx, {
 } from '@vitejs/plugin-vue-jsx'
 import type { InputPluginOption, Plugin } from 'rollup'
 
-export { Oxc as UnpluginOxc } from 'unplugin-oxc'
-export { default as RollupVue } from 'unplugin-vue/rollup'
-export const RollupVueJsx = ViteVueJsx as (options?: VueJsxOptions) => Plugin
-
 export { default as RollupJson } from '@rollup/plugin-json'
 export { nodeResolve as RollupNodeResolve } from '@rollup/plugin-node-resolve'
+export const RollupVueJsx = ViteVueJsx as (options?: VueJsxOptions) => Plugin
+
+export { Oxc as UnpluginOxc } from 'unplugin-oxc'
+export { default as RollupVue } from 'unplugin-vue/rollup'
 
 export const RollupRemoveVueFilePathPlugin = (): Plugin => {
   const REGEX = [

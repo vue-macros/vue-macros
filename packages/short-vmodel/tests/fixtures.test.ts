@@ -13,7 +13,7 @@ describe('fixtures', async () => {
     'tests/fixtures/*.{vue,[jt]s?(x)}',
     (args, id) =>
       rollupBuild(id, [
-        ShortVmodel({ prefix: '::' }),
+        ShortVmodel({ prefix: '::' }) as any,
         RollupVue(),
         UnpluginOxc.rollup(),
       ]),

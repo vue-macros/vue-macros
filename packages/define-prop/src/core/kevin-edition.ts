@@ -39,7 +39,7 @@ export const kevinEdition: Impl = ({ s, offset, resolveTSType }) => {
         definition: definition
           ? s.sliceNode(definition, { offset })
           : undefined,
-        typeParameter: node.typeParameters?.params[0],
+        typeParameter: node.typeArguments?.params[0] as TSType | undefined,
       })
 
       return propName

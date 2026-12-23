@@ -6,7 +6,7 @@ import { defineComponent, toDisplayString } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
 const bar = 1;
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "basic",
 	props: { foo: {
 		type: String,
@@ -24,9 +24,9 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return toDisplayString($props.foo);
+	return toDisplayString($props.foo);
 }
-var basic = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var basic = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { bar, basic as default };
 "
@@ -37,7 +37,7 @@ exports[`fixtures > tests/fixtures/basic.vue > isProduction = true 1`] = `
 import { defineComponent, toDisplayString } from 'vue';
 
 const bar = 1;
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "basic",
 	props: { foo: {} },
 	setup(__props) {

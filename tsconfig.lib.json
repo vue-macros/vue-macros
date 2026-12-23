@@ -5,8 +5,10 @@
     "tsBuildInfoFile": "dist/lib.tsbuildinfo",
     "customConditions": ["dev"],
     "types": ["node"],
+    "allowImportingTsExtensions": true,
     "allowJs": false,
     "declaration": true,
+    "noEmit": true,
     "isolatedDeclarations": true
   },
   "include": ["packages", "macros"],

@@ -96,24 +96,24 @@ export function inferRuntimeType(
 
             case 'Extract':
               if (
-                node.type.typeParameters &&
-                node.type.typeParameters.params[1]
+                node.type.typeArguments &&
+                node.type.typeArguments.params[1]
               ) {
                 const t = yield* resolveTSReferencedType({
                   scope: node.scope,
-                  type: node.type.typeParameters.params[1],
+                  type: node.type.typeArguments.params[1],
                 })
                 if (t) return inferRuntimeType(t)
               }
               break
             case 'Exclude':
               if (
-                node.type.typeParameters &&
-                node.type.typeParameters.params[0]
+                node.type.typeArguments &&
+                node.type.typeArguments.params[0]
               ) {
                 const t = yield* resolveTSReferencedType({
                   scope: node.scope,
-                  type: node.type.typeParameters.params[0],
+                  type: node.type.typeArguments.params[0],
                 })
                 if (t) return inferRuntimeType(t)
               }

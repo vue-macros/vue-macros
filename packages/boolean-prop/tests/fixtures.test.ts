@@ -12,7 +12,11 @@ describe('fixtures', async () => {
   await testFixtures(
     'tests/fixtures/*.{vue,[jt]s?(x)}',
     (args, id) =>
-      rollupBuild(id, [BooleanProp(), RollupVue(), UnpluginOxc.rollup()]),
+      rollupBuild(id, [
+        BooleanProp() as any,
+        RollupVue(),
+        UnpluginOxc.rollup(),
+      ]),
     {
       cwd: resolve(__dirname, '..'),
       promise: true,

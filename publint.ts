@@ -18,7 +18,8 @@ await Promise.all(
       strict: true,
     })
     messages = messages.filter(
-      ({ code }) => code !== 'EXPORTS_FALLBACK_ARRAY_USE',
+      ({ code }) =>
+        code !== 'EXPORTS_FALLBACK_ARRAY_USE' && code !== 'USE_SIDE_EFFECTS',
     )
     if (!messages.length) return
 

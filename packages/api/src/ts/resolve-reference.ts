@@ -1,6 +1,5 @@
 import { resolveIdentifier, type TransformError } from '@vue-macros/common'
 import { ok, safeTry, type ResultAsync } from 'neverthrow'
-import type { ErrorUnknownNode } from '../error'
 import { isTSDeclaration, type TSDeclaration } from './is'
 import {
   isTSNamespace,
@@ -9,6 +8,7 @@ import {
 } from './namespace'
 import { resolveTSIndexedAccessType } from './resolve'
 import { resolveTSScope, type TSScope } from './scope'
+import type { ErrorUnknownNode } from '../error'
 import type {
   Identifier,
   Node,
@@ -70,7 +70,7 @@ export function resolveTSReferencedType(
         return resolveTSIndexedAccessType({ type, scope }, stacks)
 
       case 'TSModuleDeclaration': {
-        if (type.body.type === 'TSModuleBlock') {
+        if (type.body?.type === 'TSModuleBlock') {
           const newScope: TSScope = {
             kind: 'module',
             ast: type.body,

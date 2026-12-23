@@ -1,12 +1,15 @@
 {
   "name": "monorepo-vue-macros",
+  "type": "module",
   "version": "3.1.4",
   "private": true,
-  "packageManager": "pnpm@10.17.1",
+  "packageManager": "pnpm@12.30.1",
   "description": "Monorepo for Vue Macros.",
-  "type": "module",
   "author": "Kevin Deng <sxzz@sxzz.moe>",
   "funding": "https://github.com/sponsors/vue-macros",
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
   "scripts": {
     "build": "pnpm run --filter=\"./packages/*\" --parallel build && tsdown",
     "dev": "DEV=true tsdown",
@@ -21,8 +24,8 @@
     "test:ecosystem": "pnpm test run && pnpm typecheck",
     "lint": "eslint --max-warnings 0 --cache .",
     "cspell:check": "cspell \"**\" --no-progress",
-    "format": "prettier --write --cache .",
-    "format:check": "prettier --check --cache .",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "mono": "monoman",
     "mono:check": "monoman --check",
     "publint": "tsx publint.ts",
@@ -38,7 +41,6 @@
     "@babel/types": "catalog:",
     "@rspack/core": "catalog:",
     "@sxzz/eslint-config": "catalog:",
-    "@sxzz/prettier-config": "catalog:",
     "@types/node": "catalog:",
     "@unocss/eslint-plugin": "catalog:",
     "@vitest/coverage-v8": "catalog:",
@@ -54,8 +56,8 @@
     "jiti": "catalog:",
     "monoman": "catalog:",
     "oxc-transform": "catalog:",
+    "oxfmt": "catalog:",
     "pkg-types": "catalog:",
-    "prettier": "catalog:",
     "publint": "catalog:",
     "radix-vue": "catalog:",
     "rimraf": "catalog:",
@@ -78,9 +80,5 @@
     "vue-macros": "workspace:*",
     "vue-tsc": "catalog:",
     "webpack": "catalog:"
-  },
-  "engines": {
-    "node": ">=20.19.0"
-  },
-  "prettier": "@sxzz/prettier-config"
+  }
 }

@@ -19,13 +19,13 @@ import {
   type NodeTypes,
   type RootNode,
 } from '@vue/compiler-dom'
-import type { CustomBlocks, TemplateContent } from '..'
 import {
   MAIN_TEMPLATE,
   QUERY_NAMED_TEMPLATE,
   QUERY_TEMPLATE_MAIN,
 } from './constants'
 import { getChildrenLocation, parseVueRequest } from './utils'
+import type { CustomBlocks, TemplateContent } from '..'
 import type { CallExpression, Identifier, Node, Program } from '@babel/types'
 
 export * from './constants'

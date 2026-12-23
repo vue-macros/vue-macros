@@ -10,11 +10,9 @@
     "customConditions": ["dev"],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "paths": {
-      "#macros": ["../../macros/index.ts"]
-    },
     "resolveJsonModule": true,
     "types": ["vue/jsx"],
+    "allowImportingTsExtensions": true,
     "allowJs": true,
     "strict": true,
     "noEmit": true,

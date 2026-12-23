@@ -1,3 +1,11 @@
+minimumReleaseAge: 0
+minimumReleaseAgeExcludePrune: true
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 10080 # 7 days
+trustPolicyExcludePrune: true
+autoInstallPeers: false
+
+shellEmulator: true
 packages:
   - packages/*
   - playground/*
@@ -9,140 +17,125 @@ overrides:
   '@vitejs/plugin-vue': 'catalog:'
   '@vitejs/plugin-vue-jsx': 'catalog:'
   is-core-module: npm:@no-shims/is-core-module
-  oxc-parser: 'catalog:'
-  smartwrap: npm:@no-shims/smartwrap
-  vite: 'catalog:'
   oxc-minify: 'catalog:'
+  oxc-parser: 'catalog:'
   oxc-transform: 'catalog:'
-  unplugin-vue-router>@vue-macros/common: latest
-  '@babel/parser': 'catalog:'
-  '@babel/traverse': 'catalog:'
+  unplugin-combine>rollup:peer: '>=3'
 
-defines:
-  - &babel ^7.28.4
-  - &nolebase ^2.18.2
-  - &shiki ^3.13.0
-  - &unocss ^66.5.2
-  - &vitest ^3.2.4
-  - &vlt 3.0.8
-  - &vue ^3.5.22
-  - &rolldown ^1.0.0-beta.40
-  - &oxc ^0.92.0
-  - &nuxt ^4.1.2
-  - &stylex-extend ^0.7.1
+  vite: 'catalog:'
+allowBuilds:
+  esbuild: false
+  sharp: false
+  vue-demi: false
 
 catalog:
-  '@babel/parser': *babel
-  '@babel/traverse': *babel
-  '@babel/types': *babel
+  '@babel/parser': ^8.1.8
+  '@babel/types': ^8.1.8
 
-  '@vue/language-core': *vlt
-  vue-tsc: *vlt
+  '@vue/language-core': ^3.4.4
+  vue-tsc: ^3.4.4
 
-  '@vitest/coverage-v8': *vitest
-  '@vitest/ui': *vitest
-  vitest: *vitest
+  '@vitest/coverage-v8': ^5.1.2
+  '@vitest/ui': ^5.1.2
+  vitest: ^5.1.2
 
-  '@unocss/eslint-plugin': *unocss
-  '@unocss/nuxt': *unocss
-  '@unocss/reset': *unocss
-  unocss: *unocss
+  '@unocss/eslint-plugin': ^66.14.0
+  '@unocss/nuxt': ^66.14.0
+  '@unocss/reset': ^66.14.0
+  unocss: ^66.14.0
 
-  '@vue/compiler-core': *vue
-  '@vue/compiler-dom': *vue
-  '@vue/compiler-sfc': *vue
-  '@vue/shared': *vue
-  vue: *vue
+  '@vue/compiler-core': ^3.5.48
+  '@vue/compiler-dom': ^3.5.48
+  '@vue/compiler-sfc': ^3.5.48
+  '@vue/shared': ^3.5.48
+  vue: ^3.5.48
 
-  '@shikijs/vitepress-twoslash': *shiki
-  shiki: *shiki
+  '@shikijs/vitepress-twoslash': ^4.8.2
+  shiki: ^4.8.2
 
-  '@nolebase/vitepress-plugin-enhanced-mark': *nolebase
-  '@nolebase/vitepress-plugin-enhanced-readabilities': *nolebase
-  '@nolebase/vitepress-plugin-git-changelog': *nolebase
-  '@nolebase/vitepress-plugin-highlight-targeted-heading': *nolebase
+  '@nolebase/vitepress-plugin-enhanced-mark': ^2.21.1
+  '@nolebase/vitepress-plugin-enhanced-readabilities': ^2.21.1
+  '@nolebase/vitepress-plugin-git-changelog': ^2.21.1
+  '@nolebase/vitepress-plugin-highlight-targeted-heading': ^2.21.1
 
-  oxc-minify: *oxc
-  oxc-parser: *oxc
-  oxc-resolver: ^11.8.3
-  oxc-transform: *oxc
+  oxc-minify: ^0.164.0
+  oxc-parser: ^0.164.0
+  oxc-resolver: ^11.25.0
+  oxc-transform: ^0.164.0
 
-  '@astrojs/vue': ^5.1.1
-  '@iconify-json/logos': ^1.2.9
-  '@iconify-json/ri': ^1.2.5
-  '@nuxt/devtools': ^2.6.5
-  '@nuxt/kit': *nuxt
-  '@nuxt/schema': *nuxt
-  '@rolldown/pluginutils': *rolldown
-  '@rollup/plugin-commonjs': ^28.0.6
-  '@rollup/plugin-json': ^6.1.0
-  '@rollup/plugin-node-resolve': ^16.0.1
-  '@rspack/core': ^1.5.7
-  '@stylex-extend/core': *stylex-extend
-  '@stylex-extend/vite': *stylex-extend
-  '@stylexjs/stylex': ^0.15.4
-  '@sxzz/eslint-config': ^7.2.3
-  '@sxzz/prettier-config': ^2.2.4
-  '@sxzz/test-utils': ^0.5.11
-  '@types/node': ^24.5.2
-  '@vitejs/plugin-vue': ^6.0.1
-  '@vitejs/plugin-vue-jsx': ^5.1.1
-  '@vueuse/core': ^13.9.0
-  ast-kit: ^2.1.2
-  ast-walker-scope: ^0.8.2
-  astro: ^5.13.11
-  bumpp: ^10.2.3
+  '@astrojs/vue': ^7.1.7
+  '@iconify-json/logos': ^1.2.21
+  '@iconify-json/ri': ^1.2.10
+  '@nuxt/devtools': ^4.4.0
+  '@nuxt/kit': ^4.7.1
+  '@nuxt/schema': ^4.7.1
+  '@rolldown/pluginutils': ^1.1.2
+  '@rollup/plugin-commonjs': ^29.1.2
+  '@rollup/plugin-json': ^6.2.0
+  '@rollup/plugin-node-resolve': ^16.1.0
+  '@rspack/core': ^2.3.7
+  '@stylex-extend/core': ^0.7.1
+  '@stylex-extend/vite': ^0.7.1
+  '@stylexjs/stylex': ^0.19.2
+  '@sxzz/eslint-config': ^9.1.0
+  '@sxzz/test-utils': ^0.5.20
+  '@types/node': ^26.6.12
+  '@vitejs/plugin-vue': ^6.1.2
+  '@vitejs/plugin-vue-jsx': ^5.1.8
+  '@vueuse/core': ^15.1.0
+  ast-kit: ^3.0.1
+  ast-walker-scope: ^0.10.0
+  astro: ^7.5.3
+  bumpp: ^12.3.0
   change-case: ^5.4.4
-  cspell: ^9.2.1
-  esbuild: ^0.25.10
-  eslint: ^9.36.0
-  expect-type: ^1.2.2
+  cspell: ^10.7.0
+  esbuild: ^0.28.2
+  eslint: ^10.17.0
+  expect-type: ^1.4.0
   fast-glob: ^3.3.3
-  get-port: ^7.1.0
-  jiti: ^2.6.0
-  local-pkg: ^1.1.2
-  magic-string: ^0.30.19
-  magic-string-ast: ^1.0.2
-  monoman: ^0.7.2
+  get-port: ^7.2.0
+  jiti: ^2.7.0
+  local-pkg: ^2.0.0
+  magic-string: ^1.5.3
+  magic-string-ast: ^2.1.1
+  monoman: ^0.8.2
+  # must match the version used by @vue/language-core and ts-macro
   muggle-string: ^0.4.1
   neverthrow: ^8.2.0
-  nuxt: *nuxt
-  pkg-types: ^2.3.0
-  prettier: ^3.6.2
-  publint: ^0.3.13
-  quansync: ^0.2.11
-  quasar: ^2.18.5
+  nuxt: ^4.7.1
+  oxfmt: ^0.84.0
+  pkg-types: ^2.4.0
+  prettier: ^3.10.3
+  publint: ^0.3.25
+  quansync: ^1.0.0
+  quasar: ^2.37.0
   radix-vue: ^1.9.17
-  rimraf: ^6.0.1
-  rolldown: *rolldown
-  rollup: ^4.52.2
-  rollup-plugin-dts: ^6.2.3
+  rimraf: ^6.1.6
+  rolldown: ^1.5.1
+  rollup: ^5.2.1
+  rollup-plugin-dts: ^6.5.1
   sirv: ^3.0.2
-  taze: ^19.7.0
-  ts-macro: ^0.3.6
-  tsdown: ^0.15.4
-  tsx: ^4.20.5
-  type-fest: ^5.0.1
-  typescript: ^5.9.2
-  unconfig: ^7.3.3
-  unplugin: ^2.3.10
-  unplugin-combine: ^2.1.2
-  unplugin-macros: ^0.18.2
-  unplugin-oxc: ^0.5.2
-  unplugin-quansync: ^0.4.4
-  unplugin-raw: ^0.6.3
-  unplugin-unused: ^0.5.3
-  unplugin-utils: ^0.3.0
-  unplugin-vue: ^7.0.1
-  vite: ^7.1.7
-  vite-hyper-config: ^0.7.1
-  vite-plugin-inspect: ^11.3.3
-  vite-plugin-vue-devtools: ^8.0.2
-  vitepress: ^2.0.0-alpha.12
-  vitepress-plugin-group-icons: ^1.6.3
-  vitepress-plugin-llms: ^1.7.5
-  webpack: ^5.101.3
-
-peerDependencyRules:
-  ignoreMissing:
-    - search-insights
+  taze: ^21.4.0
+  ts-macro: ^0.3.7
+  tsdown: ^0.23.11
+  tsx: ^4.23.16
+  type-fest: ^6.0.3
+  typescript: ^6.0.3
+  unconfig: ^7.5.0
+  unplugin: ^3.8.0
+  unplugin-combine: ^2.4.0
+  unplugin-macros: ^0.23.4
+  unplugin-oxc: ^0.6.2
+  unplugin-quansync: ^0.6.2
+  unplugin-raw: ^0.8.0
+  unplugin-unused: ^0.6.0
+  unplugin-utils: ^0.3.2
+  unplugin-vue: ^8.0.1
+  vite: ^8.4.5
+  vite-hyper-config: ^0.9.0
+  vite-plugin-inspect: ^12.1.0
+  vite-plugin-vue-devtools: ^8.2.1
+  vitepress: ^2.0.0-alpha.21
+  vitepress-plugin-group-icons: ^1.8.2
+  vitepress-plugin-llms: ^1.15.0
+  webpack: ^5.114.2
