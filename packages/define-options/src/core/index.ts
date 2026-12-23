@@ -9,10 +9,10 @@ import {
   type CodeTransform,
 } from '@vue-macros/common'
 import { walkAST } from 'ast-walker-scope'
-import { filterMacro, hasPropsOrEmits as hasDisallowedProp } from './utils'
+import { filterMacro, hasPropsOrEmits as hasDisallowedProp } from './utils.ts'
 import type { ExportDefaultDeclaration, Program, Statement } from '@babel/types'
 
-export * from './utils'
+export * from './utils.ts'
 
 export function transformDefineOptions(
   code: string,

@@ -3,6 +3,7 @@ import {
   HELPER_PREFIX,
   MagicStringAST,
   parseSFC,
+  resolveString,
   type CodeTransform,
 } from '@vue-macros/common'
 import { extractIdentifiers } from '@vue/compiler-sfc'
@@ -59,24 +60,25 @@ export function transformExportExpose(
                 ? specifier.exported.name
                 : specifier.exported.value
 
+            const localName = resolveString(specifier.local)
             if (stmt.source) {
               // rename variable
               local = MACROS_VAR_PREFIX + String(i++)
-              if (specifier.local.name === exported) {
+              if (localName === exported) {
                 s.overwriteNode(
                   specifier.local,
-                  `${specifier.local.name} as ${local}`,
+                  `${s.sliceNode(specifier.local, { offset })} as ${local}`,
                   { offset },
                 )
               } else {
                 s.overwriteNode(specifier.exported, local, { offset })
               }
             } else {
-              local = specifier.local.name
+              local = localName
             }
           } else if (specifier.type === 'ExportNamespaceSpecifier') {
             local = MACROS_VAR_PREFIX + String(i++)
-            exported = specifier.exported.name
+            exported = resolveString(specifier.exported)
 
             s.overwriteNode(specifier.exported, local, { offset })
           } else continue

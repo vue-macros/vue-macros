@@ -1,4 +1,4 @@
-import type { JsxDirective, TransformOptions } from './index'
+import type { JsxDirective, TransformOptions } from './index.ts'
 
 export function transformRef(
   nodes: JsxDirective[],

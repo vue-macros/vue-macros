@@ -20,4 +20,4 @@
 declare type DefineGeneric<
   E = unknown,
   D = E,
-> = import('./macros').DefineGeneric<E, D>
+> = import('./macros.d.ts').DefineGeneric<E, D>

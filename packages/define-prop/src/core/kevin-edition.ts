@@ -1,6 +1,6 @@
 import { genRuntimePropDefinition } from '@vue-macros/api'
 import { DEFINE_PROP, escapeKey } from '@vue-macros/common'
-import { stringifyArray, type Impl } from './utils'
+import { stringifyArray, type Impl } from './utils.ts'
 import type { TSType } from '@babel/types'
 
 export const kevinEdition: Impl = ({ s, offset, resolveTSType }) => {
@@ -39,7 +39,7 @@ export const kevinEdition: Impl = ({ s, offset, resolveTSType }) => {
         definition: definition
           ? s.sliceNode(definition, { offset })
           : undefined,
-        typeParameter: node.typeParameters?.params[0],
+        typeParameter: node.typeArguments?.params[0] as TSType | undefined,
       })
 
       return propName

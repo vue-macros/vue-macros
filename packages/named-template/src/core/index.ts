@@ -19,17 +19,17 @@ import {
   type NodeTypes,
   type RootNode,
 } from '@vue/compiler-dom'
-import type { CustomBlocks, TemplateContent } from '..'
 import {
   MAIN_TEMPLATE,
   QUERY_NAMED_TEMPLATE,
   QUERY_TEMPLATE_MAIN,
-} from './constants'
-import { getChildrenLocation, parseVueRequest } from './utils'
+} from './constants.ts'
+import { getChildrenLocation, parseVueRequest } from './utils.ts'
+import type { CustomBlocks, TemplateContent } from '../index.ts'
 import type { CallExpression, Identifier, Node, Program } from '@babel/types'
 
-export * from './constants'
-export * from './utils'
+export * from './constants.ts'
+export * from './utils.ts'
 
 export function transformTemplateIs(s: MagicStringAST): NodeTransform {
   return (node) => {

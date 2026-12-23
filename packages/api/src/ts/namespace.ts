@@ -1,13 +1,13 @@
-import { TransformError } from '@vue-macros/common'
+import { resolveString, TransformError } from '@vue-macros/common'
 import { err, ok, safeTry, type ResultAsync } from 'neverthrow'
-import type { ErrorUnknownNode } from '../error'
-import { isTSDeclaration } from './is'
-import { resolveDts } from './resolve-file'
+import { isTSDeclaration } from './is.ts'
+import { resolveDts } from './resolve-file.ts'
 import {
   resolveTSReferencedType,
   type TSResolvedType,
-} from './resolve-reference'
-import { getTSFile, resolveTSScope, type TSScope } from './scope'
+} from './resolve-reference.ts'
+import { getTSFile, resolveTSScope, type TSScope } from './scope.ts'
+import type { ErrorUnknownNode } from '../error.ts'
 
 export const namespaceSymbol: unique symbol = Symbol('namespace')
 export type TSNamespace = {
@@ -89,7 +89,7 @@ export function resolveTSNamespace(
             }
             case 'ExportSpecifier': {
               // export { x } from 'xxx'
-              exported = sourceExports![specifier.local.name]
+              exported = sourceExports![resolveString(specifier.local)]
 
               break
             }

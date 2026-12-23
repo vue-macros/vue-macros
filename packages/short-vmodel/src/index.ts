@@ -1,9 +1,9 @@
 import { getVuePluginApi, type VuePluginApi } from '@vue-macros/common'
 import { generatePluginName } from '#macros' with { type: 'macro' }
-import { transformShortVmodel, type Options } from './core/index'
+import { transformShortVmodel, type Options } from './core/index.ts'
 import type { Plugin } from 'vite'
 
-export * from './api'
+export * from './api.ts'
 
 const name = generatePluginName()
 

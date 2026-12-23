@@ -62,7 +62,7 @@ exports[`fixtures > tests/fixtures/basic.vue 1`] = `
 import { defineComponent, ref } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "basic",
 	setup(__props, { expose: __expose }) {
 		__expose();
@@ -85,7 +85,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var basic = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var basic = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { basic as default };
 "
@@ -96,7 +96,7 @@ exports[`fixtures > tests/fixtures/default-value.vue 1`] = `
 import { defineComponent } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "default-value",
 	props: {
 		fn: {
@@ -134,7 +134,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var defaultValue = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var defaultValue = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { defaultValue as default };
 "
@@ -146,7 +146,7 @@ import { defineComponent } from 'vue';
 import { createPropsRestProxy } from '/vue-macros/reactivity-transform/helper';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "destructure-props",
 	props: {
 		foo: {
@@ -182,7 +182,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var destructureProps = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var destructureProps = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { destructureProps as default };
 "
@@ -193,7 +193,7 @@ exports[`fixtures > tests/fixtures/issue-608.vue 1`] = `
 import { defineComponent, ref, isRef } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "issue-608",
 	setup(__props, { expose: __expose }) {
 		__expose();
@@ -221,7 +221,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var issue608 = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var issue608 = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { issue608 as default };
 "
@@ -244,7 +244,7 @@ exports[`fixtures > tests/fixtures/runtime-default.vue 1`] = `
 import { defineComponent, mergeDefaults } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "runtime-default",
 	props: mergeDefaults(["foo"], { foo: "str" }),
 	setup(__props, { expose: __expose }) {
@@ -259,7 +259,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var runtimeDefault = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var runtimeDefault = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { runtimeDefault as default };
 "
@@ -267,12 +267,12 @@ export { runtimeDefault as default };
 
 exports[`fixtures > tests/fixtures/script-and-setup.vue 1`] = `
 "// script-and-setup.js
-import { ref, defineComponent, createElementBlock, openBlock, toDisplayString } from 'vue';
+import { ref, defineComponent, openBlock, createElementBlock, toDisplayString } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
 let foo = ref("msg");
 foo.value = "world";
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "script-and-setup",
 	setup(__props, { expose: __expose }) {
 		__expose();
@@ -294,15 +294,15 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock(
-    "div",
-    null,
-    toDisplayString($setup.foo),
-    1
-    /* TEXT */
-  );
+	return openBlock(), createElementBlock(
+		"div",
+		null,
+		toDisplayString($setup.foo),
+		1
+		/* TEXT */
+	);
 }
-var scriptAndSetup = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var scriptAndSetup = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { scriptAndSetup as default };
 "
@@ -313,7 +313,7 @@ exports[`fixtures > tests/fixtures/trailing-comma.vue 1`] = `
 import { defineComponent, ref } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "trailing-comma",
 	setup(__props, { expose: __expose }) {
 		__expose();
@@ -336,7 +336,7 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 	}
 });
 
-var trailingComma = /* @__PURE__ */ _export_sfc(_sfc_main, [__FILE__]);
+var trailingComma = /*#__PURE__*/ _export_sfc(_sfc_main, [__FILE__]);
 
 export { trailingComma as default };
 "

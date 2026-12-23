@@ -1,5 +1,5 @@
-import { docsLink, githubLink } from '../../../macros/repo'
-import { createTranslate } from '../i18n/utils'
+import { docsLink, githubLink } from '../../../macros/repo.ts'
+import { createTranslate } from '../i18n/utils.ts'
 import type { DefaultTheme, HeadConfig, LocaleConfig } from 'vitepress'
 
 export function getLocaleConfig(lang: string) {

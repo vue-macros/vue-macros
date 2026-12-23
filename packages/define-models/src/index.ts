@@ -7,20 +7,20 @@ import {
   type BaseOptions,
   type MarkRequired,
 } from '@vue-macros/common'
-import { generatePluginName } from '#macros' with { type: 'macro' }
 import {
   createUnplugin,
   type UnpluginContextMeta,
   type UnpluginInstance,
 } from 'unplugin'
-import { transformDefineModels } from './core'
+import { generatePluginName } from '#macros' with { type: 'macro' }
 import {
   emitHelperCode,
   emitHelperId,
   helperPrefix,
   useVmodelHelperCode,
   useVmodelHelperId,
-} from './core/helper'
+} from './core/helper/index.ts'
+import { transformDefineModels } from './core/index.ts'
 
 export interface Options extends BaseOptions {}
 

@@ -3,8 +3,8 @@ import {
   importHelperFn,
   type MagicStringAST,
 } from '@vue-macros/common'
-import type { OptionsResolved } from './plugin'
-import type { JsxDirective } from '.'
+import type { JsxDirective } from './index.ts'
+import type { OptionsResolved } from './plugin.ts'
 
 export function transformVOn(nodes: JsxDirective[], s: MagicStringAST): void {
   if (nodes.length > 0)

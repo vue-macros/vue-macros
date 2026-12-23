@@ -1,6 +1,6 @@
 import { compileTemplate } from '@vue/compiler-sfc'
 import { describe, expect, test } from 'vitest'
-import { transformShortVmodel, type Prefix } from '../src'
+import { transformShortVmodel, type Prefix } from '../src/index.ts'
 
 function compile(code: string, prefix?: Prefix) {
   return compileTemplate({

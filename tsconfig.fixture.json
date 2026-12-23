@@ -1,8 +1,6 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "incremental": true,
-    "tsBuildInfoFile": "dist/fixture.tsbuildinfo",
     "lib": ["ES2023", "DOM"]
   },
   "references": [

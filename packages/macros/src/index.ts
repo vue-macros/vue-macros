@@ -1,11 +1,12 @@
 /* eslint perfectionist/sort-imports: ["error", {
-  customGroups: {
-    "value": {
-      "vue-macros": ["@vue-macros/.*", "unplugin-vue-define-options"]
+  customGroups: [
+    {
+      groupName: "vue-macros",
+      elementNamePattern: ["^@vue-macros/.*", "^unplugin-vue-define-options"],
     },
-  },
+  ],
   groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index', 'vue-macros'],
-  internalPattern: ['#.*'],
+  internalPattern: ['^#.*'],
   newlinesBetween: 'ignore',
 }] */
 
@@ -15,8 +16,8 @@ import {
   type UnpluginCombineInstance,
 } from 'unplugin-combine'
 import { generatePluginName } from '#macros' with { type: 'macro' }
-import { excludeDepOptimize } from './core/exclude-macros'
-import { resolvePlugin } from './core/plugin'
+import { excludeDepOptimize } from './core/exclude-macros.ts'
+import { resolvePlugin } from './core/plugin.ts'
 
 import VueBetterDefine from '@vue-macros/better-define'
 import VueBooleanProp from '@vue-macros/boolean-prop'

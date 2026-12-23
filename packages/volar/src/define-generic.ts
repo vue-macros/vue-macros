@@ -1,12 +1,11 @@
 import { createFilter } from '@vue-macros/common'
 import { replace, replaceSourceRange } from 'muggle-string'
-import { getText } from 'ts-macro'
-import type { VueMacrosPlugin } from './common'
-import type { Code, Sfc } from '@vue/language-core'
+import { getText, type VueMacrosPlugin } from './common.ts'
+import type { Code, IR } from '@vue/language-core'
 
 function getDefineGenerics(
   ts: typeof import('typescript'),
-  sfc: Sfc,
+  sfc: IR,
   codes: Code[],
 ) {
   const result: string[] = []

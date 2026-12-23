@@ -3,6 +3,8 @@
   "compilerOptions": {
     "customConditions": ["dev"],
     "types": ["vue/jsx"],
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
     "skipLibCheck": false
   },
   "include": ["**/macros*.d.ts"]

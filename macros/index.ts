@@ -1,10 +1,9 @@
 import path from 'node:path'
+import { defineMacro } from 'unplugin-macros'
 
-import { defineMacro } from 'unplugin-macros/api'
+export * from './repo.ts'
 
-export * from './repo'
-
-const root = path.resolve(__dirname, '..')
+const root = path.resolve(import.meta.dirname, '..')
 
 function getPkgName(filePath: string) {
   const relative = path.relative(root, filePath)

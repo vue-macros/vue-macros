@@ -6,13 +6,13 @@ import {
   type BaseOptions,
   type MarkRequired,
 } from '@vue-macros/common'
-import { generatePluginName } from '#macros' with { type: 'macro' }
 import {
   createUnplugin,
   type UnpluginContextMeta,
   type UnpluginInstance,
 } from 'unplugin'
-import { transformDefineProps } from './core'
+import { generatePluginName } from '#macros' with { type: 'macro' }
+import { transformDefineProps } from './core/index.ts'
 
 export type Options = BaseOptions
 export type OptionsResolved = MarkRequired<Options, 'include' | 'version'>

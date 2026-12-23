@@ -1,12 +1,17 @@
 import { createFilter } from '@vue-macros/common'
-import { allCodeFeatures, type Code, type Sfc } from '@vue/language-core'
+import { allCodeFeatures, type Code, type IR } from '@vue/language-core'
 import { replace, replaceSourceRange } from 'muggle-string'
-import { getStart, getText } from 'ts-macro'
-import { addCode, type VueMacrosPlugin } from './common'
+import {
+  addCode,
+  getStart,
+  getText,
+  REGEX_DEFINE_COMPONENT,
+  type VueMacrosPlugin,
+} from './common.ts'
 
 function transform(options: {
   codes: Code[]
-  sfc: Sfc
+  sfc: IR
   ts: typeof import('typescript')
 }) {
   const { codes, sfc, ts } = options
@@ -60,7 +65,7 @@ function transform(options: {
             start,
             end,
             `;(({`,
-            ...Array.from(exportMap.entries()).flatMap(([name, value]) =>
+            ...Array.from(exportMap).flatMap(([name, value]) =>
               name[0] === value[0] ? [value, ','] : [name, ':', value, ','],
             ),
             `})=>{${Array.from(exportMap.values()).map(([name]) => name)}`,
@@ -135,16 +140,16 @@ function transform(options: {
 
     replace(
       codes,
-      /(?<=expose\(exposed: import\(\S+\)\.ShallowUnwrapRef<)/,
-      'typeof __VLS_exportExposed & ',
+      /(?<=\n\texpose: \(exposed: )/,
+      `import('vue').ShallowUnwrapRef<typeof __VLS_exportExposed> & `,
     )
   } else {
     replace(
       codes,
-      /(?<=export\sdefault \(await import\(\S+\)\)\.defineComponent\(\{[\s\S])/,
+      new RegExp(REGEX_DEFINE_COMPONENT.source),
       `setup: () => ({\n`,
       ...exposedStrings,
-      `})\n`,
+      `}),\n`,
     )
   }
 }

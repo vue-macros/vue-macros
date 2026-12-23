@@ -1,12 +1,12 @@
 import { isHTMLTag, isSVGTag } from '@vue/shared'
-import { addCode } from '../common'
-import { getDirectiveArgs } from './common'
+import { addCode } from '../common.ts'
+import { getDirectiveArgs } from './common.ts'
 import {
   getOpeningElement,
   getTagName,
   type JsxDirective,
   type TransformOptions,
-} from './index'
+} from './index.ts'
 
 export type CtxMap = Map<
   JsxDirective['node'],

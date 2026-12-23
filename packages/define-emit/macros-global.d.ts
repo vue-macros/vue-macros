@@ -1,1 +1,1 @@
-declare const defineEmit: typeof import('./macros').defineEmit
+declare const defineEmit: typeof import('./macros.d.ts').defineEmit

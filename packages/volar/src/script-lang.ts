@@ -1,6 +1,6 @@
 import { createFilter } from '@vue-macros/common'
 import { parse } from '@vue/language-core'
-import type { VueMacrosPlugin } from './common'
+import type { VueMacrosPlugin } from './common.ts'
 
 const plugin: VueMacrosPlugin<'scriptLang'> = (_, options = {}) => {
   if (!options) return []

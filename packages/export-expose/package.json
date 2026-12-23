@@ -1,8 +1,20 @@
 {
   "name": "@vue-macros/export-expose",
+  "type": "module",
   "version": "3.1.4",
   "description": "exportExpose feature from Vue Macros.",
-  "type": "module",
+  "author": "Kevin Deng <sxzz@sxzz.moe>",
+  "license": "MIT",
+  "funding": "https://github.com/sponsors/vue-macros",
+  "homepage": "https://vue-macros.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vue-macros/vue-macros.git",
+    "directory": "packages/export-expose"
+  },
+  "bugs": {
+    "url": "https://github.com/vue-macros/vue-macros/issues"
+  },
   "keywords": [
     "vue-macros",
     "macros",
@@ -13,24 +25,7 @@
     "export-expose",
     "unplugin"
   ],
-  "license": "MIT",
-  "homepage": "https://vue-macros.dev",
-  "bugs": {
-    "url": "https://github.com/vue-macros/vue-macros/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/vue-macros/vue-macros.git",
-    "directory": "packages/export-expose"
-  },
-  "author": "Kevin Deng <sxzz@sxzz.moe>",
-  "funding": "https://github.com/sponsors/vue-macros",
-  "files": [
-    "dist"
-  ],
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "sideEffects": false,
   "exports": {
     ".": {
       "dev": "./src/index.ts",
@@ -64,16 +59,12 @@
       "dev": "./src/webpack.ts",
       "default": "./dist/webpack.js"
     },
+    "./package.json": "./package.json",
     "./*": "./*"
   },
-  "typesVersions": {
-    "*": {
-      "*": [
-        "./dist/*",
-        "./*"
-      ]
-    }
-  },
+  "files": [
+    "dist"
+  ],
   "publishConfig": {
     "access": "public",
     "exports": {
@@ -85,8 +76,12 @@
       "./rspack": "./dist/rspack.js",
       "./vite": "./dist/vite.js",
       "./webpack": "./dist/webpack.js",
+      "./package.json": "./package.json",
       "./*": "./*"
     }
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
   "scripts": {},
   "peerDependencies": {
@@ -99,8 +94,5 @@
   },
   "devDependencies": {
     "vue": "catalog:"
-  },
-  "engines": {
-    "node": ">=20.19.0"
   }
 }

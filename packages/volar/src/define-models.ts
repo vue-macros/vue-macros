@@ -3,13 +3,12 @@ import {
   DEFINE_MODELS,
   DEFINE_MODELS_DOLLAR,
 } from '@vue-macros/common'
-import { getText } from 'ts-macro'
-import { addEmits, addProps, type VueMacrosPlugin } from './common'
-import type { Code, Sfc } from '@vue/language-core'
+import { addEmits, addProps, getText, type VueMacrosPlugin } from './common.ts'
+import type { Code, IR } from '@vue/language-core'
 
 function transformDefineModels(options: {
   codes: Code[]
-  sfc: Sfc
+  sfc: IR
   typeArg: import('typescript').TypeNode
   version: number
   ts: typeof import('typescript')
@@ -17,8 +16,8 @@ function transformDefineModels(options: {
   const { codes, typeArg, version, ts, sfc } = options
   const ast = sfc.scriptSetup!.ast
 
-  const propStrings: Code[] = []
-  const emitStrings: Code[] = []
+  const propStrings: string[] = []
+  const emitStrings: string[] = []
 
   if (ts.isTypeLiteralNode(typeArg) && typeArg.members) {
     for (const member of typeArg.members) {
@@ -36,7 +35,7 @@ function transformDefineModels(options: {
   addEmits(codes, emitStrings, version)
 }
 
-function getTypeArg(ts: typeof import('typescript'), sfc: Sfc) {
+function getTypeArg(ts: typeof import('typescript'), sfc: IR) {
   function getCallArg(node: import('typescript').Node) {
     if (
       !ts.isCallExpression(node) ||

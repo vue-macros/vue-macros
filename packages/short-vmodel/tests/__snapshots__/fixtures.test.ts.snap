@@ -2,10 +2,10 @@
 
 exports[`fixtures > tests/fixtures/basic.vue 1`] = `
 "// basic.js
-import { defineComponent, ref, resolveComponent, createElementBlock, openBlock, Fragment, createCommentVNode, createVNode } from 'vue';
+import { defineComponent, ref, resolveComponent, openBlock, createElementBlock, Fragment, createCommentVNode, createVNode } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "basic",
 	setup(__props, { expose: __expose }) {
 		__expose();
@@ -20,26 +20,26 @@ var _sfc_main = /* @__PURE__ */ defineComponent({
 });
 
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_A = resolveComponent("A");
-  return openBlock(), createElementBlock(
-    Fragment,
-    null,
-    [
-      createCommentVNode(" prettier-ignore "),
-      createVNode(_component_A, {
-        modelValue: $setup.val,
-        "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $setup.val = $event)
-      }, null, 8, ["modelValue"]),
-      createVNode(_component_A, {
-        foo: $setup.val,
-        "onUpdate:foo": _cache[1] || (_cache[1] = ($event) => $setup.val = $event)
-      }, null, 8, ["foo"])
-    ],
-    64
-    /* STABLE_FRAGMENT */
-  );
+	const _component_A = resolveComponent("A");
+	return openBlock(), createElementBlock(
+		Fragment,
+		null,
+		[
+			createCommentVNode(" prettier-ignore "),
+			createVNode(_component_A, {
+				modelValue: $setup.val,
+				"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $setup.val = $event)
+			}, null, 8, ["modelValue"]),
+			createVNode(_component_A, {
+				foo: $setup.val,
+				"onUpdate:foo": _cache[1] || (_cache[1] = ($event) => $setup.val = $event)
+			}, null, 8, ["foo"])
+		],
+		64
+		/* STABLE_FRAGMENT */
+	);
 }
-var basic = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
+var basic = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", _sfc_render], __FILE__]);
 
 export { basic as default };
 "

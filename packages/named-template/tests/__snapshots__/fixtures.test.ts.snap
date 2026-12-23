@@ -2,11 +2,11 @@
 
 exports[`fixtures > tests/fixtures/basic.vue 1`] = `
 "// basic.js
-import { defineComponent, createElementBlock, openBlock, Fragment, createElementVNode, toDisplayString, createTextVNode, createBlock } from 'vue';
+import { defineComponent, openBlock, createElementBlock, Fragment, createElementVNode, toDisplayString, createTextVNode, createBlock } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
 const foo = "foo";
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "basic",
 	setup(__props, { expose: __expose }) {
 		__expose();
@@ -51,7 +51,7 @@ function render(...args) {
 }
 
 if (typeof block0 === "function") block0(_sfc_main);
-var basic = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", render], __FILE__]);
+var basic = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", render], __FILE__]);
 
 export { basic as default };
 "
@@ -59,10 +59,10 @@ export { basic as default };
 
 exports[`fixtures > tests/fixtures/dash-name.vue 1`] = `
 "// dash-name.js
-import { defineComponent, createElementBlock, openBlock, renderSlot, createTextVNode, createBlock, Fragment } from 'vue';
+import { defineComponent, openBlock, createElementBlock, renderSlot, createTextVNode, createBlock, Fragment } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "dash-name",
 	setup(__props, { expose: __expose }) {
 		__expose();
@@ -98,7 +98,7 @@ function render(...args) {
 }
 
 if (typeof block0 === "function") block0(_sfc_main);
-var dashName = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", render], __FILE__]);
+var dashName = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", render], __FILE__]);
 
 export { dashName as default };
 "
@@ -106,11 +106,11 @@ export { dashName as default };
 
 exports[`fixtures > tests/fixtures/multi.vue 1`] = `
 "// multi.js
-import { defineComponent, createElementBlock, openBlock, createTextVNode, Fragment, createBlock, createCommentVNode, createElementVNode } from 'vue';
+import { defineComponent, openBlock, createElementBlock, createTextVNode, Fragment, createBlock, createCommentVNode, createElementVNode } from 'vue';
 import _export_sfc from '[NULL]/plugin-vue/export-helper';
 
 const pager = "top";
-var _sfc_main = /* @__PURE__ */ defineComponent({
+var _sfc_main = /*@__PURE__*/ defineComponent({
 	__name: "multi",
 	setup(__props, { expose: __expose }) {
 		__expose();
@@ -156,7 +156,7 @@ function render(...args) {
 }
 
 if (typeof block0 === "function") block0(_sfc_main);
-var multi = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", render], __FILE__]);
+var multi = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", render], __FILE__]);
 
 export { multi as default };
 "

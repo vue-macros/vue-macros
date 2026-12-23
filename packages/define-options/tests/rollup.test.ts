@@ -5,7 +5,7 @@ import {
   testFixtures,
 } from '@vue-macros/test-utils'
 import { describe } from 'vitest'
-import VueDefineOptions from '../src/rollup'
+import VueDefineOptions from '../src/rollup.ts'
 
 describe('fixtures', async () => {
   await testFixtures(

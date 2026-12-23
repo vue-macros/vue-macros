@@ -1,6 +1,6 @@
 import { removeSpaces } from '@vue-macros/test-utils'
 import { describe, expect, it } from 'vitest'
-import { PROPS_VARIABLE_NAME, transformDefineProp } from '../src/core'
+import { PROPS_VARIABLE_NAME, transformDefineProp } from '../src/core/index.ts'
 
 describe("defineProp (Kevin's proposal)", () => {
   it('should transform simple prop', async () => {

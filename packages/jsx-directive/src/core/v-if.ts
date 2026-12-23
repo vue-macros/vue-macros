@@ -1,5 +1,5 @@
-import type { OptionsResolved } from '..'
-import type { JsxDirective } from '.'
+import type { OptionsResolved } from '../index.ts'
+import type { JsxDirective } from './index.ts'
 import type { MagicStringAST } from '@vue-macros/common'
 
 export function transformVIf(

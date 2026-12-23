@@ -7,8 +7,8 @@ import {
   UnpluginOxc,
 } from '@vue-macros/test-utils'
 import { describe } from 'vitest'
-import { transformChainCall } from '../src/core'
-import VueChainCall from '../src/rollup'
+import { transformChainCall } from '../src/core/index.ts'
+import VueChainCall from '../src/rollup.ts'
 
 describe('fixtures', async () => {
   await testFixtures(

@@ -6,9 +6,9 @@ import {
   type BaseOptions,
   type MarkRequired,
 } from '@vue-macros/common'
-import { generatePluginName } from '#macros' with { type: 'macro' }
 import { createUnplugin, type UnpluginInstance } from 'unplugin'
-import { transformScriptLang } from './core'
+import { generatePluginName } from '#macros' with { type: 'macro' }
+import { transformScriptLang } from './core/index.ts'
 
 export interface Options extends BaseOptions {
   /**

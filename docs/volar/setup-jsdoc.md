@@ -12,6 +12,7 @@ Define the component's JSDoc in the script setup block.
 
 ````vue twoslash
 <script setup lang="tsx">
+// ---cut-start---
 /**
  * @example
  * ```vue
@@ -19,7 +20,7 @@ Define the component's JSDoc in the script setup block.
  * ```
  */
 const Comp = () => <div />
-// ---cut---
+// ---cut-end---
 // @noErrors
 import Comp from './Comp.vue'
 //     ^?

@@ -1,5 +1,5 @@
-export * from '@vue-macros/common'
+export * from './error.ts'
 
-export * from './error'
-export * from './vue'
-export * from './ts'
+export * from './ts/index.ts'
+export * from './vue/index.ts'
+export * from '@vue-macros/common'

@@ -1,4 +1,4 @@
-import type { TSFile, TSModule } from '../ts'
+import type { TSFile, TSModule } from '../ts/index.ts'
 import type { Node } from '@babel/types'
 
 export enum DefinitionKind {

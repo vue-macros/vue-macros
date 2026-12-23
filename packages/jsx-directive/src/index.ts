@@ -1,5 +1,5 @@
 import { createUnplugin, type UnpluginInstance } from 'unplugin'
-import { plugin, type Options, type OptionsResolved } from './core/plugin'
+import { plugin, type Options, type OptionsResolved } from './core/plugin.ts'
 
 export type { Options, OptionsResolved }
 

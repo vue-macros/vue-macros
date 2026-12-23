@@ -9,7 +9,7 @@ const t = useTranslate()
 </script>
 
 <template>
-  <div mt2 flex="~ gap2 wrap">
+  <div class="mt2 flex flex-wrap gap2">
     <small>
       {{ t('Stability: ') }}
       <code v-if="level === 'official'" class="!text-green-600">

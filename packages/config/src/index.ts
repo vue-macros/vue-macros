@@ -1,3 +1,3 @@
-export * from './config'
-export * from './define'
-export * from './options'
+export * from './config.ts'
+export * from './define.ts'
+export * from './options.ts'

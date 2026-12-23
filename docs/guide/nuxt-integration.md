@@ -1,4 +1,4 @@
-# <div i-logos:nuxt-icon inline-block /> Nuxt Integration <PackageVersion name="@vue-macros/nuxt" />
+# <div class="i-logos:nuxt-icon inline-block" /> Nuxt Integration <PackageVersion name="@vue-macros/nuxt" />
 
 ### Installation
 

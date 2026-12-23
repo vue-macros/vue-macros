@@ -9,7 +9,7 @@ import {
   type MarkRequired,
 } from '@vue-macros/common'
 import { generatePluginName } from '#macros' with { type: 'macro' }
-import { transformJsxDirective } from '.'
+import { transformJsxDirective } from './index.ts'
 import type { UnpluginContextMeta, UnpluginFactory } from 'unplugin'
 
 export type Options = BaseOptions & {

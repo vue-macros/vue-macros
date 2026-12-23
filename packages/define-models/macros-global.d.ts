@@ -1,6 +1,6 @@
-declare const defineModels: typeof import('./macros').defineModels
-declare const $defineModels: typeof import('./macros').$defineModels
+declare const defineModels: typeof import('./macros.d.ts').defineModels
+declare const $defineModels: typeof import('./macros.d.ts').$defineModels
 declare type ModelOptions<
   T,
-  O extends import('./macros').UseModelOptions<T> = {},
-> = import('./macros').ModelOptions<T, O>
+  O extends import('./macros.d.ts').UseModelOptions<T> = {},
+> = import('./macros.d.ts').ModelOptions<T, O>

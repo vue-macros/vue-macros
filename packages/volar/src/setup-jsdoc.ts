@@ -1,7 +1,7 @@
 import { createFilter } from '@vue-macros/common'
 import { replace } from 'muggle-string'
-import type { VueMacrosPlugin } from './common'
-import type { Code, Sfc } from '@vue/language-core'
+import type { VueMacrosPlugin } from './common.ts'
+import type { Code, IR } from '@vue/language-core'
 import type ts from 'typescript'
 
 type HasJSDoc = ts.HasJSDoc & { jsDoc: ts.JSDoc[] }
@@ -25,7 +25,7 @@ function transform({
   ts,
 }: {
   codes: Code[]
-  sfc: Sfc
+  sfc: IR
   ts: typeof import('typescript')
 }) {
   let jsDoc

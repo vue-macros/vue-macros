@@ -28,16 +28,16 @@ export function transformShortEmits(
 
   walkAST<Node>(ast, {
     enter(node) {
-      if (isCallOf(node, DEFINE_EMITS) && node.typeParameters?.params?.[0]) {
-        let param = node.typeParameters?.params?.[0]
+      if (isCallOf(node, DEFINE_EMITS) && node.typeArguments?.params?.[0]) {
+        let param = node.typeArguments.params[0] as TSType
 
         if (
           param.type === 'TSTypeReference' &&
           param.typeName.type === 'Identifier' &&
           ['SE', 'ShortEmits'].includes(param.typeName.name) &&
-          param.typeParameters?.params[0]
+          param.typeArguments?.params[0]
         ) {
-          const inner = param.typeParameters?.params[0]
+          const inner = param.typeArguments?.params[0]
 
           // remove SE<...>
           s.remove(offset + param.start!, offset + inner.start!)
@@ -81,7 +81,7 @@ export function transformShortEmits(
               break
             case 'TSFunctionType':
               params = stringifyParams(
-                member.typeAnnotation.typeAnnotation.parameters,
+                member.typeAnnotation.typeAnnotation.params,
               )
               break
           }
@@ -89,7 +89,7 @@ export function transformShortEmits(
         }
 
         case 'TSMethodSignature': {
-          params = stringifyParams(member.parameters)
+          params = stringifyParams(member.params)
           break
         }
       }

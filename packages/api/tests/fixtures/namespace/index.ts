@@ -1,7 +1,7 @@
 import * as foo from './foo'
 import { NestedNS } from './nested'
 
-module NS {
+namespace NS {
   export type Bar = string
 }
 

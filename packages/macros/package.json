@@ -1,8 +1,20 @@
 {
   "name": "vue-macros",
+  "type": "module",
   "version": "3.1.4",
   "description": "Explore more macros and syntax sugar to Vue.",
-  "type": "module",
+  "author": "Kevin Deng <sxzz@sxzz.moe>",
+  "license": "MIT",
+  "funding": "https://github.com/sponsors/vue-macros",
+  "homepage": "https://vue-macros.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vue-macros/vue-macros.git",
+    "directory": "packages/macros"
+  },
+  "bugs": {
+    "url": "https://github.com/vue-macros/vue-macros/issues"
+  },
   "keywords": [
     "vue-macros",
     "macros",
@@ -13,25 +25,7 @@
     "macros",
     "unplugin"
   ],
-  "license": "MIT",
-  "homepage": "https://vue-macros.dev",
-  "bugs": {
-    "url": "https://github.com/vue-macros/vue-macros/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/vue-macros/vue-macros.git",
-    "directory": "packages/macros"
-  },
-  "author": "Kevin Deng <sxzz@sxzz.moe>",
-  "funding": "https://github.com/sponsors/vue-macros",
-  "files": [
-    "*.d.ts",
-    "dist"
-  ],
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "sideEffects": false,
   "exports": {
     ".": {
       "dev": "./src/index.ts",
@@ -69,19 +63,19 @@
       "dev": "./src/webpack.ts",
       "default": "./dist/webpack.js"
     },
-    "./*": [
-      "./*",
-      "./*.d.ts"
-    ]
+    "./package.json": "./package.json",
+    "./macros-global": {
+      "types": "./macros-global.d.ts"
+    },
+    "./macros": {
+      "types": "./macros.d.ts"
+    },
+    "./*": "./*"
   },
-  "typesVersions": {
-    "*": {
-      "*": [
-        "./dist/*",
-        "./*"
-      ]
-    }
-  },
+  "files": [
+    "*.d.ts",
+    "dist"
+  ],
   "publishConfig": {
     "access": "public",
     "exports": {
@@ -94,11 +88,18 @@
       "./vite": "./dist/vite.js",
       "./volar": "./dist/volar.js",
       "./webpack": "./dist/webpack.js",
-      "./*": [
-        "./*",
-        "./*.d.ts"
-      ]
+      "./package.json": "./package.json",
+      "./macros-global": {
+        "types": "./macros-global.d.ts"
+      },
+      "./macros": {
+        "types": "./macros.d.ts"
+      },
+      "./*": "./*"
     }
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
   "scripts": {},
   "peerDependencies": {
@@ -140,8 +141,5 @@
   },
   "devDependencies": {
     "vue": "catalog:"
-  },
-  "engines": {
-    "node": ">=20.19.0"
   }
 }

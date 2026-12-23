@@ -1,6 +1,6 @@
 import { testFixtures } from '@vue-macros/test-utils'
 import { describe } from 'vitest'
-import { transformDefineStyleX } from '../src/core'
+import { transformDefineStyleX } from '../src/core/index.ts'
 
 describe('fixtures', async () => {
   await testFixtures(

@@ -1,1 +1,1 @@
-declare const $defineProps: typeof import('./macros').$defineProps
+declare const $defineProps: typeof import('./macros.d.ts').$defineProps

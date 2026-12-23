@@ -9,8 +9,8 @@ import {
   type BaseOptions,
   type MarkRequired,
 } from '@vue-macros/common'
-import { generatePluginName } from '#macros' with { type: 'macro' }
 import { createUnplugin, type UnpluginInstance } from 'unplugin'
+import { generatePluginName } from '#macros' with { type: 'macro' }
 import {
   hotUpdateSetupComponent,
   loadSetupComponent,
@@ -18,11 +18,11 @@ import {
   transformPost,
   transformSetupComponent,
   type SetupComponentContext,
-} from './core'
-import { getMainModule, isSubModule } from './core/sub-module'
+} from './core/index.ts'
+import { getMainModule, isSubModule } from './core/sub-module.ts'
 import type { PluginContext } from 'rollup'
 
-export type { SetupComponentContext } from './core'
+export type { SetupComponentContext } from './core/index.ts'
 
 export interface Options extends BaseOptions {
   root?: string

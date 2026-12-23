@@ -1,8 +1,20 @@
 {
   "name": "@vue-macros/volar",
+  "type": "module",
   "version": "3.1.4",
   "description": "Volar plugin for Vue Macros.",
-  "type": "module",
+  "author": "Kevin Deng <sxzz@sxzz.moe>",
+  "license": "MIT",
+  "funding": "https://github.com/sponsors/vue-macros",
+  "homepage": "https://vue-macros.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vue-macros/vue-macros.git",
+    "directory": "packages/volar"
+  },
+  "bugs": {
+    "url": "https://github.com/vue-macros/vue-macros/issues"
+  },
   "keywords": [
     "vue-macros",
     "macros",
@@ -12,25 +24,7 @@
     "script-setup",
     "volar"
   ],
-  "license": "MIT",
-  "homepage": "https://vue-macros.dev",
-  "bugs": {
-    "url": "https://github.com/vue-macros/vue-macros/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/vue-macros/vue-macros.git",
-    "directory": "packages/volar"
-  },
-  "author": "Kevin Deng <sxzz@sxzz.moe>",
-  "funding": "https://github.com/sponsors/vue-macros",
-  "files": [
-    "*.d.ts",
-    "dist"
-  ],
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "sideEffects": false,
   "exports": {
     ".": {
       "dev": "./src/index.ts",
@@ -120,19 +114,22 @@
       "dev": "./src/short-vmodel.ts",
       "default": "./dist/short-vmodel.js"
     },
-    "./*": [
-      "./*",
-      "./*.d.ts"
-    ]
+    "./package.json": "./package.json",
+    "./macros-global": {
+      "types": "./macros-global.d.ts"
+    },
+    "./macros": {
+      "types": "./macros.d.ts"
+    },
+    "./shim": {
+      "types": "./shim.d.ts"
+    },
+    "./*": "./*"
   },
-  "typesVersions": {
-    "*": {
-      "*": [
-        "./dist/*",
-        "./*"
-      ]
-    }
-  },
+  "files": [
+    "*.d.ts",
+    "dist"
+  ],
   "publishConfig": {
     "access": "public",
     "exports": {
@@ -158,11 +155,21 @@
       "./setup-sfc": "./dist/setup-sfc.js",
       "./short-bind": "./dist/short-bind.js",
       "./short-vmodel": "./dist/short-vmodel.js",
-      "./*": [
-        "./*",
-        "./*.d.ts"
-      ]
+      "./package.json": "./package.json",
+      "./macros-global": {
+        "types": "./macros-global.d.ts"
+      },
+      "./macros": {
+        "types": "./macros.d.ts"
+      },
+      "./shim": {
+        "types": "./shim.d.ts"
+      },
+      "./*": "./*"
     }
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
   "scripts": {},
   "peerDependencies": {
@@ -188,8 +195,5 @@
     "@vue/compiler-dom": "catalog:",
     "typescript": "catalog:",
     "vue-tsc": "catalog:"
-  },
-  "engines": {
-    "node": ">=20.19.0"
   }
 }

@@ -1,6 +1,6 @@
 import { compileTemplate } from '@vue/compiler-sfc'
 import { describe, expect, test } from 'vitest'
-import { transformBooleanProp } from '../src'
+import { transformBooleanProp } from '../src/index.ts'
 
 function compile(code: string, negativePrefix?: string) {
   return compileTemplate({

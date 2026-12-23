@@ -5,14 +5,14 @@ import {
   type BaseOptions,
   type MarkRequired,
 } from '@vue-macros/common'
-import { generatePluginName } from '#macros' with { type: 'macro' }
 import { createUnplugin, type UnpluginInstance } from 'unplugin'
-import { parseVueRequest, postTransform, preTransform } from './core'
+import { generatePluginName } from '#macros' with { type: 'macro' }
 import {
   MAIN_TEMPLATE,
   QUERY_NAMED_TEMPLATE,
   QUERY_TEMPLATE,
-} from './core/constants'
+} from './core/constants.ts'
+import { parseVueRequest, postTransform, preTransform } from './core/index.ts'
 
 export type Options = BaseOptions
 export type OptionsResolved = MarkRequired<Options, 'include' | 'version'>

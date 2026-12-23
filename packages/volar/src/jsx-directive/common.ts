@@ -1,4 +1,4 @@
-import type { TransformOptions } from './index'
+import type { TransformOptions } from './index.ts'
 import type { Code } from 'ts-macro'
 
 export function getDirectiveArgs(

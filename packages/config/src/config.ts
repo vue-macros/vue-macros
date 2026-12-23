@@ -1,6 +1,6 @@
 import { quansync, type QuansyncFn } from 'quansync/macro'
 import { loadConfig as _loadConfig } from 'unconfig'
-import type { Options } from './options'
+import type { Options } from './options.ts'
 
 export const loadConfig: QuansyncFn<Options, [cwd: string]> = quansync(
   async (cwd: string) => {

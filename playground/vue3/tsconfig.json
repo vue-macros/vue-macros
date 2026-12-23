@@ -1,7 +1,5 @@
 {
   "compilerOptions": {
-    "incremental": true,
-    "tsBuildInfoFile": "dist/.tsbuildinfo",
     "target": "ESNext",
     "jsx": "preserve",
     "jsxImportSource": "vue",
@@ -15,6 +13,7 @@
     },
     "resolveJsonModule": true,
     "types": ["vue/jsx"],
+    "allowImportingTsExtensions": true,
     "allowJs": true,
     "strict": true,
     "noEmit": true,

@@ -4,7 +4,7 @@ import {
   REGEX_SETUP_SFC,
 } from '@vue-macros/common'
 import { parse } from '@vue/language-core'
-import { patchSFC, type VueMacrosPlugin } from './common'
+import { patchSFC, type VueMacrosPlugin } from './common.ts'
 
 const plugin: VueMacrosPlugin<'setupSFC'> = (_, options = {}) => {
   if (!options) return []

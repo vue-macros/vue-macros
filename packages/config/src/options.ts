@@ -1,19 +1,20 @@
 /* eslint perfectionist/sort-imports: ["error", {
-  customGroups: {
-    "value": {
-      "vue-macros": ["@vue-macros/.*", "unplugin-vue-define-options"]
+  customGroups: [
+    {
+      groupName: "vue-macros",
+      elementNamePattern: ["^@vue-macros/.*", "^unplugin-vue-define-options"],
     },
-  },
+  ],
   groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index', 'vue-macros'],
-  internalPattern: ['#.*'],
+  internalPattern: ['^#.*'],
   newlinesBetween: 'ignore',
 }] */
-/* eslint perfectionist/sort-interfaces: ["error", { ignorePattern: ["OptionsCommon"] }] */
+/* eslint perfectionist/sort-interfaces: "error" */
 /* eslint perfectionist/sort-objects: ["error", { partitionByNewLine: true }] */
 
 import process from 'node:process'
 import { quansync, type QuansyncFn } from 'quansync/macro'
-import { loadConfig } from './config'
+import { loadConfig } from './config.ts'
 
 import type { Options as OptionsBetterDefine } from '@vue-macros/better-define'
 import type { Options as OptionsBooleanProp } from '@vue-macros/boolean-prop'
@@ -47,6 +48,7 @@ import type { Options as OptionsShortEmits } from '@vue-macros/short-emits'
 import type { Options as OptionsShortVmodel } from '@vue-macros/short-vmodel'
 import type { Options as OptionsDefineOptions } from 'unplugin-vue-define-options'
 
+/* eslint-disable perfectionist/sort-interfaces */
 export interface OptionsCommon extends Omit<BaseOptions, keyof FilterOptions> {
   root?: string
   plugins?: {
@@ -59,6 +61,7 @@ export interface OptionsCommon extends Omit<BaseOptions, keyof FilterOptions> {
     isClient?: boolean
   }
 }
+/* eslint-enable perfectionist/sort-interfaces */
 
 export interface FeatureOptionsMap {
   /**

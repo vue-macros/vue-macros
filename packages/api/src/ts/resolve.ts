@@ -6,20 +6,21 @@ import {
   type TransformError,
 } from '@vue-macros/common'
 import { ok, okAsync, safeTry, type ResultAsync } from 'neverthrow'
-import type { ErrorUnknownNode } from '../error'
-import { isTSNamespace } from './namespace'
+import { isTSLiteral } from './literal.ts'
+import { isTSNamespace } from './namespace.ts'
 import {
   checkForTSProperties,
   getTSPropertiesKeys,
   resolveTSProperties,
   type TSProperties,
-} from './property'
+} from './property.ts'
 import {
   isSupportedForTSReferencedType,
   resolveTSReferencedType,
   type TSResolvedType,
-} from './resolve-reference'
-import type { TSScope } from './scope'
+} from './resolve-reference.ts'
+import type { ErrorUnknownNode } from '../error.ts'
+import type { TSScope } from './scope.ts'
 import type {
   BigIntLiteral,
   BooleanLiteral,
@@ -34,6 +35,7 @@ import type {
   TSLiteralType,
   TSMethodSignature,
   TSPropertySignature,
+  TSTemplateLiteralType,
   TSType,
   TSTypeElement,
   TSTypeOperator,
@@ -43,11 +45,13 @@ import type {
 export function resolveTSTemplateLiteral({
   type,
   scope,
-}: TSResolvedType<TemplateLiteral>): ResultAsync<
+}: TSResolvedType<TemplateLiteral | TSTemplateLiteralType>): ResultAsync<
   StringLiteral[],
   TransformError<ErrorUnknownNode>
 > {
-  return resolveKeys('', type.quasis, type.expressions).map((keys) =>
+  const expressions =
+    type.type === 'TSTemplateLiteralType' ? type.types : type.expressions
+  return resolveKeys('', type.quasis, expressions).map((keys) =>
     keys.map((k) => createStringLiteral(k)),
   )
 
@@ -77,7 +81,7 @@ export function resolveTSTemplateLiteral({
 
         const types = resolveMaybeTSUnion(resolved.type)
         for (const type of types) {
-          if (type.type !== 'TSLiteralType') continue
+          if (!isTSLiteral(type)) continue
 
           const literal = yield* resolveTSLiteralType({ type, scope })
           if (!literal) continue
@@ -99,7 +103,7 @@ export function resolveTSTemplateLiteral({
 export function resolveTSLiteralType({
   type,
   scope,
-}: TSResolvedType<TSLiteralType>): ResultAsync<
+}: TSResolvedType<TSLiteralType | TSTemplateLiteralType>): ResultAsync<
   | StringLiteral[]
   | NumericLiteral
   | StringLiteral
@@ -108,6 +112,9 @@ export function resolveTSLiteralType({
   | undefined,
   TransformError<ErrorUnknownNode>
 > {
+  if (type.type === 'TSTemplateLiteralType') {
+    return resolveTSTemplateLiteral({ type, scope })
+  }
   if (type.literal.type === 'UnaryExpression') return okAsync(undefined)
   if (type.literal.type === 'TemplateLiteral') {
     return resolveTSTemplateLiteral({ type: type.literal, scope })
@@ -151,7 +158,7 @@ export function resolveTypeElements(
         if (properties.properties[key]) continue
 
         if (!properties.methods[key]) properties.methods[key] = []
-        if (element.typeAnnotation) {
+        if (element.returnType) {
           properties.methods[key].push({ scope, type: element })
         }
         break
@@ -208,9 +215,9 @@ export function resolveTSIndexedAccessType(
         objectType.type === 'TSTypeReference' &&
         objectType.typeName.type === 'Identifier' &&
         objectType.typeName.name === 'Array' &&
-        objectType.typeParameters
+        objectType.typeArguments
       ) {
-        types = objectType.typeParameters.params
+        types = objectType.typeArguments.params
       } else {
         return ok()
       }
@@ -237,7 +244,7 @@ export function resolveTSIndexedAccessType(
     for (const index of indexTypes) {
       let keys: string[]
 
-      if (index.type === 'TSLiteralType') {
+      if (isTSLiteral(index)) {
         const literal = yield* resolveTSLiteralType({
           type: index,
           scope: object.scope,
@@ -269,12 +276,10 @@ export function resolveTSIndexedAccessType(
         if (methods) {
           optional ||= methods.some((m) => !!m.type.optional)
           indexes.push(
-            ...methods.map(
-              ({ type }): TSFunctionType => ({
-                ...type,
-                type: 'TSFunctionType',
-              }),
-            ),
+            ...methods.map(({ type }): TSFunctionType => ({
+              ...type,
+              type: 'TSFunctionType',
+            })),
           )
         }
       }

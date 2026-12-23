@@ -9,7 +9,7 @@ import {
   walkAST,
   type CodeTransform,
 } from '@vue-macros/common'
-import type { OptionsResolved } from '..'
+import type { OptionsResolved } from '../index.ts'
 import type * as t from '@babel/types'
 
 export function transformDefineRender(

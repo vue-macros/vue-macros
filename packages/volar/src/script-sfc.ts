@@ -1,6 +1,6 @@
 import { createFilter, REGEX_NODE_MODULES } from '@vue-macros/common'
 import { parse } from '@vue/language-core'
-import { patchSFC, type VueMacrosPlugin } from './common'
+import { patchSFC, type VueMacrosPlugin } from './common.ts'
 
 const plugin: VueMacrosPlugin<'scriptSFC'> = (_, options = {}) => {
   if (!options) return []

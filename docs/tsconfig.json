@@ -1,23 +1,22 @@
 {
   "compilerOptions": {
-    "incremental": true,
-    "tsBuildInfoFile": "dist/.tsbuildinfo",
     "target": "esnext",
     "jsx": "preserve",
     "lib": ["DOM", "ESNext"],
-    "baseUrl": ".",
     "customConditions": ["dev"],
     "module": "esnext",
     "moduleResolution": "bundler",
     "paths": {
-      "~/*": ["src/*"],
-      "#macros": ["../macros/index.ts"]
+      "#macros": ["../macros/index.ts"],
+      "~/*": ["./src/*"]
     },
     "resolveJsonModule": true,
     "types": ["vite/client", "vitepress"],
+    "allowImportingTsExtensions": true,
     "strict": true,
     "strictNullChecks": true,
     "noUnusedLocals": true,
+    "noEmit": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true

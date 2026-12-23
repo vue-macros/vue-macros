@@ -1,4 +1,4 @@
-import type { JsxDirective, TransformOptions } from '.'
+import type { JsxDirective, TransformOptions } from './index.ts'
 
 export function transformVSlots(
   nodes: JsxDirective[],

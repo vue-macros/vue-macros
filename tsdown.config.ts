@@ -5,33 +5,43 @@ import { defineConfig } from 'tsdown/config'
 import Macros from 'unplugin-macros/rolldown'
 import Quansync from 'unplugin-quansync/rolldown'
 import Raw from 'unplugin-raw/rolldown'
+import { macroRunner } from './macros/runner.ts'
 
 export default defineConfig({
   workspace: 'packages/*',
   entry: ['./src/*.ts', '!./**.d.ts'],
   format: 'esm',
-  target: 'node20.19',
+  target: 'node22.18',
   watch: !!process.env.DEV,
-  dts: { oxc: true },
+  dts: { generator: 'oxc' },
   clean: true,
+  deps: {
+    dts: { neverBundle: true },
+  },
   define: {
     'import.meta.DEV': JSON.stringify(!!process.env.DEV),
   },
   platform: 'neutral',
+  fixedExtension: false,
   unused: {
     level: 'error',
+    // required by the generated code, not imported by the plugins themselves
+    ignore: { peerDependencies: ['vue'] },
   },
   report: false,
+  publint: { strict: true },
+  attw: { profile: 'esm-only', level: 'error' },
   exports: {
     devExports: 'dev',
-    all: true,
-    async customExports(exports, { outDir }) {
-      const hasRootDts = (await readdir(path.dirname(outDir))).some((file) =>
-        file.endsWith('.d.ts'),
-      )
-      if (hasRootDts) {
-        exports['./*'] = ['./*', './*.d.ts']
+    async customExports(exports, { chunks }) {
+      const { outDir } = chunks.es![0]
+      for (const file of await readdir(path.dirname(outDir))) {
+        if (!file.endsWith('.d.ts')) continue
+        exports[`./${file.slice(0, -'.d.ts'.length)}`] ??= {
+          types: `./${file}`,
+        }
       }
+      exports['./*'] = './*'
 
       return exports
     },
@@ -44,14 +54,7 @@ export default defineConfig({
       },
     }),
     Macros({
-      exclude: [/node_modules/, /\.d\.ts$/],
-      viteConfig: {
-        resolve: {
-          alias: {
-            '#macros': path.resolve(import.meta.filename, '../macros/index.ts'),
-          },
-        },
-      },
+      runner: macroRunner(),
     }),
   ],
 })

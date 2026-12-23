@@ -1,7 +1,7 @@
 import { createFilter, DEFINE_SLOTS } from '@vue-macros/common'
 import { replaceSourceRange } from 'muggle-string'
-import type { VueMacrosPlugin } from './common'
-import type { Code, Sfc } from '@vue/language-core'
+import type { VueMacrosPlugin } from './common.ts'
+import type { Code, IR } from '@vue/language-core'
 
 function transform({
   codes,
@@ -32,7 +32,7 @@ function transform({
   }
 }
 
-function getTypeArg(ts: typeof import('typescript'), sfc: Sfc) {
+function getTypeArg(ts: typeof import('typescript'), sfc: IR) {
   function getCallArg(node: import('typescript').Node) {
     if (
       !ts.isCallExpression(node) ||

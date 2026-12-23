@@ -1,7 +1,11 @@
 import { createFilter, DEFINE_OPTIONS } from '@vue-macros/common'
-import { allCodeFeatures, type Code, type Sfc } from '@vue/language-core'
-import { replaceAll } from 'muggle-string'
-import { REGEX_DEFINE_COMPONENT, type VueMacrosPlugin } from './common'
+import { allCodeFeatures, type Code, type IR } from '@vue/language-core'
+import { replace, replaceAll } from 'muggle-string'
+import {
+  addTemplateContext,
+  REGEX_DEFINE_COMPONENT,
+  type VueMacrosPlugin,
+} from './common.ts'
 
 function transformDefineOptions({
   codes,
@@ -9,15 +13,23 @@ function transformDefineOptions({
   arg,
 }: {
   codes: Code[]
-  sfc: Sfc
+  sfc: IR
   arg: import('typescript').Node
 }) {
   const source = sfc.scriptSetup!.content.slice(arg.pos, arg.end)
   const seg: Code = [source, 'scriptSetup', arg!.pos, allCodeFeatures]
   replaceAll(codes, REGEX_DEFINE_COMPONENT, '...', seg, ',\n')
+
+  // Options like `extends` and `mixins` also affect the template.
+  addTemplateContext(codes, `InstanceType<typeof __VLS_defineOptions>`)
+  replace(
+    codes,
+    /(?<=\n)(?=const __VLS_ctx = )/,
+    `const __VLS_defineOptions = (await import('vue')).defineComponent(${source});\n`,
+  )
 }
 
-function getArg(ts: typeof import('typescript'), sfc: Sfc) {
+function getArg(ts: typeof import('typescript'), sfc: IR) {
   function getCallArg(node: import('typescript').Node) {
     if (
       !ts.isCallExpression(node) ||

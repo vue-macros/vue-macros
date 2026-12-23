@@ -9,14 +9,14 @@ import {
   type BaseOptions,
   type MarkRequired,
 } from '@vue-macros/common'
-import { generatePluginName } from '#macros' with { type: 'macro' }
 import {
   createUnplugin,
   type UnpluginContextMeta,
   type UnpluginInstance,
 } from 'unplugin'
-import { shouldTransform, transform, transformVueSFC } from './core'
-import { helperCode, helperId } from './core/helper'
+import { generatePluginName } from '#macros' with { type: 'macro' }
+import { helperCode, helperId } from './core/helper/index.ts'
+import { shouldTransform, transform, transformVueSFC } from './core/index.ts'
 
 export type Options = BaseOptions
 export type OptionsResolved = MarkRequired<Options, 'include' | 'version'>

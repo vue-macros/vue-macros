@@ -20,10 +20,10 @@ import {
   type TSProperties,
   type TSResolvedType,
   type TSScope,
-} from '../ts'
-import type { ErrorResolveTS, ErrorUnknownNode } from '../error'
-import { DefinitionKind, type ASTDefinition } from './types'
-import { attachNodeLoc, inferRuntimeType } from './utils'
+} from '../ts/index.ts'
+import { DefinitionKind, type ASTDefinition } from './types.ts'
+import { attachNodeLoc, inferRuntimeType } from './utils.ts'
+import type { ErrorResolveTS, ErrorUnknownNode } from '../error.ts'
 import type {
   CallExpression,
   Expression,
@@ -56,7 +56,7 @@ type BuiltInTypesHandler = Record<
 const builtInTypesHandlers: BuiltInTypesHandler = {
   Partial: {
     handleType(resolved) {
-      return resolved.typeParameters?.params[0]
+      return resolved.typeArguments?.params[0]
     },
     handleTSProperties(properties) {
       for (const prop of Object.values(properties.properties)) {
@@ -67,7 +67,7 @@ const builtInTypesHandlers: BuiltInTypesHandler = {
   },
   Required: {
     handleType(resolved) {
-      return resolved.typeParameters?.params[0]
+      return resolved.typeArguments?.params[0]
     },
     handleTSProperties(properties) {
       for (const prop of Object.values(properties.properties)) {
@@ -78,7 +78,7 @@ const builtInTypesHandlers: BuiltInTypesHandler = {
   },
   Readonly: {
     handleType(resolved) {
-      return resolved.typeParameters?.params[0]
+      return resolved.typeArguments?.params[0]
     },
   },
   // TODO: pick, omit
@@ -519,19 +519,15 @@ export function handleTSPropsDefinition({
         definitionsAst.type !== 'TSTypeLiteral' &&
         definitionsAst.type !== 'TSMappedType'
       ) {
-        return definitionsAst.type === 'TSTypeReference'
-          ? err(
-              new TransformError(
-                `Cannot resolve TS type: ${resolveIdentifier(
+        return err(
+          new TransformError(
+            definitionsAst.type === 'TSTypeReference'
+              ? `Cannot resolve TS type: ${resolveIdentifier(
                   definitionsAst.typeName,
-                ).join('.')}`,
-              ),
-            )
-          : err(
-              new TransformError(
-                `Cannot resolve TS definition: ${definitionsAst.type}`,
-              ),
-            )
+                ).join('.')}`
+              : `Cannot resolve TS definition: ${definitionsAst.type}`,
+          ),
+        )
       }
 
       let properties = yield* resolveTSProperties({
@@ -575,7 +571,7 @@ function buildNewProp(
   const signature = `${name}${optional ? '?' : ''}: ${value}`
 
   const valueAst = (babelParse(`type T = (${value})`, 'ts').body[0] as any)
-    .typeAnnotation.typeAnnotation
+    .typeAnnotation
 
   const signatureAst = (
     babelParse(`interface T {${signature}}`, 'ts').body[0] as any

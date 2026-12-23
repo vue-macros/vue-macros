@@ -1,10 +1,10 @@
-import { getDirectiveArgs, getModifierPropName } from './common'
+import { getDirectiveArgs, getModifierPropName } from './common.ts'
 import {
   getOpeningElement,
   getTagName,
   type JsxDirective,
   type TransformOptions,
-} from './index'
+} from './index.ts'
 import type { Code } from 'ts-macro'
 
 export const isNativeFormElement = (tag: string): boolean => {

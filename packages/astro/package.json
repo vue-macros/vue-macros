@@ -1,8 +1,23 @@
 {
   "name": "@vue-macros/astro",
+  "type": "module",
   "version": "3.1.4",
   "description": "Astro integration of Vue Macros.",
-  "type": "module",
+  "author": "Kevin Deng <sxzz@sxzz.moe>",
+  "contributors": [
+    "alexzhang1030 <alexzhang1030@foxmail.com>"
+  ],
+  "license": "MIT",
+  "funding": "https://github.com/sponsors/vue-macros",
+  "homepage": "https://vue-macros.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vue-macros/vue-macros.git",
+    "directory": "packages/astro"
+  },
+  "bugs": {
+    "url": "https://github.com/vue-macros/vue-macros/issues"
+  },
   "keywords": [
     "vue-macros",
     "macros",
@@ -12,44 +27,32 @@
     "script-setup",
     "astro"
   ],
-  "license": "MIT",
-  "homepage": "https://vue-macros.dev",
-  "bugs": {
-    "url": "https://github.com/vue-macros/vue-macros/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/vue-macros/vue-macros.git",
-    "directory": "packages/astro"
-  },
-  "author": "Kevin Deng <sxzz@sxzz.moe>",
-  "contributors": [
-    "alexzhang1030 <alexzhang1030@foxmail.com>"
-  ],
-  "funding": "https://github.com/sponsors/vue-macros",
-  "files": [
-    "dist"
-  ],
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "sideEffects": false,
   "exports": {
     ".": {
       "dev": "./src/index.ts",
       "default": "./dist/index.js"
     },
+    "./package.json": "./package.json",
     "./*": "./*"
   },
+  "files": [
+    "dist"
+  ],
   "publishConfig": {
     "access": "public",
     "exports": {
       ".": "./dist/index.js",
+      "./package.json": "./package.json",
       "./*": "./*"
     }
   },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
   "scripts": {},
   "peerDependencies": {
-    "astro": "^2.0.0 || ^3.0.0 || ^4.0.0"
+    "astro": "^2.0.0 || ^3.0.0 || ^4.0.0 || ^7.0.0"
   },
   "dependencies": {
     "vue-macros": "workspace:*"
@@ -57,8 +60,5 @@
   "devDependencies": {
     "@vitejs/plugin-vue": "catalog:",
     "astro": "catalog:"
-  },
-  "engines": {
-    "node": ">=20.19.0"
   }
 }

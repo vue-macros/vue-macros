@@ -1,4 +1,4 @@
-import type { JsxDirective, TransformOptions } from './index'
+import type { JsxDirective, TransformOptions } from './index.ts'
 import type { Code } from 'ts-macro'
 
 export function resolveVFor(

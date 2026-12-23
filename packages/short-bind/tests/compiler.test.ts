@@ -3,7 +3,7 @@ import {
   type SFCTemplateCompileResults,
 } from '@vue/compiler-sfc'
 import { describe, expect, test } from 'vitest'
-import { transformShortBind } from '../src/core'
+import { transformShortBind } from '../src/core/index.ts'
 
 function compile(code: string) {
   return compileTemplate({

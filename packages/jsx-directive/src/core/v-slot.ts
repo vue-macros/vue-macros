@@ -1,5 +1,5 @@
-import type { OptionsResolved } from '..'
-import { resolveVFor } from './v-for'
+import { resolveVFor } from './v-for.ts'
+import type { OptionsResolved } from '../index.ts'
 import type { JSXAttribute, JSXElement, Node } from '@babel/types'
 import type { MagicStringAST } from '@vue-macros/common'
 
