@@ -12,6 +12,7 @@
 
 ````vue twoslash
 <script setup lang="tsx">
+// ---cut-start---
 /**
  * @example
  * ```vue
@@ -19,7 +20,7 @@
  * ```
  */
 const Comp = () => <div />
-// ---cut---
+// ---cut-end---
 // @noErrors
 import Comp from './Comp.vue'
 //     ^?
