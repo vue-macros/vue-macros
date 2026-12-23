@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import VueDefinePropsRefs from '../src/vite'
+import VueDefinePropsRefs from '../src/vite.ts'
 import type { HmrContext, Plugin } from 'vite'
 
 type Context = Pick<HmrContext, 'file' | 'read'>
