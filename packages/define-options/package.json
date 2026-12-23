@@ -97,7 +97,11 @@
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
   "scripts": {},
+  "peerDependencies": {
+    "vue": "^3.2.25"
+  },
   "dependencies": {
+    "@babel/types": "catalog:",
     "@vue-macros/common": "workspace:*",
     "ast-walker-scope": "catalog:",
     "unplugin": "catalog:"

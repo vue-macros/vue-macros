@@ -16,7 +16,7 @@ export default defineConfig({
   dts: { generator: 'oxc' },
   clean: true,
   deps: {
-    dts: { neverBundle: true },
+    onlyBundle: [],
   },
   define: {
     'import.meta.DEV': JSON.stringify(!!process.env.DEV),
@@ -26,11 +26,13 @@ export default defineConfig({
   unused: {
     level: 'error',
     // required by the generated code, not imported by the plugins themselves
-    ignore: { peerDependencies: ['vue'] },
+    ignore: {
+      peerDependencies: ['vue'],
+    },
   },
   report: false,
   publint: { strict: true },
-  attw: { profile: 'esm-only', level: 'error' },
+  attw: { level: 'error' },
   exports: {
     devExports: 'dev',
     async customExports(exports, { chunks }) {

@@ -97,12 +97,22 @@
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
   "scripts": {},
+  "peerDependencies": {
+    "@stylexjs/stylex": ">=0.5.0",
+    "vue": "^3.2.25"
+  },
+  "peerDependenciesMeta": {
+    "@stylexjs/stylex": {
+      "optional": true
+    }
+  },
   "dependencies": {
     "@vue-macros/common": "workspace:*",
     "@vue/compiler-dom": "catalog:",
     "unplugin": "catalog:"
   },
   "devDependencies": {
-    "@stylexjs/stylex": "catalog:"
+    "@stylexjs/stylex": "catalog:",
+    "vue": "catalog:"
   }
 }

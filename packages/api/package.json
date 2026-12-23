@@ -48,7 +48,16 @@
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
   "scripts": {},
+  "peerDependencies": {
+    "vite": "^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
   "dependencies": {
+    "@babel/types": "catalog:",
     "@vue-macros/common": "workspace:*",
     "neverthrow": "catalog:",
     "oxc-resolver": "catalog:"

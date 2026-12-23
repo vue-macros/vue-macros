@@ -49,14 +49,23 @@
   },
   "scripts": {},
   "peerDependencies": {
+    "@vitejs/plugin-vue": "^4.0.0 || ^5.0.0 || ^6.0.0",
+    "vite": "^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0",
     "vue": "^3.2.25"
   },
   "peerDependenciesMeta": {
+    "@vitejs/plugin-vue": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    },
     "vue": {
       "optional": true
     }
   },
   "dependencies": {
+    "@babel/types": "catalog:",
     "@vue/compiler-sfc": "catalog:",
     "ast-kit": "catalog:",
     "magic-string-ast": "catalog:",

@@ -64,11 +64,6 @@
   },
   "scripts": {},
   "dependencies": {
-    "@vue-macros/common": "workspace:*",
-    "quansync": "catalog:",
-    "unconfig": "catalog:"
-  },
-  "devDependencies": {
     "@vue-macros/better-define": "workspace:*",
     "@vue-macros/boolean-prop": "workspace:*",
     "@vue-macros/chain-call": "workspace:*",
@@ -95,6 +90,8 @@
     "@vue-macros/short-bind": "workspace:*",
     "@vue-macros/short-emits": "workspace:*",
     "@vue-macros/short-vmodel": "workspace:*",
+    "quansync": "catalog:",
+    "unconfig": "catalog:",
     "unplugin-vue-define-options": "workspace:*"
   }
 }

@@ -642,6 +642,9 @@ importers:
 
   packages/api:
     dependencies:
+      '@babel/types':
+        specifier: 'catalog:'
+        version: 8.1.8
       '@vue-macros/common':
         specifier: workspace:*
         version: link:../common
@@ -698,9 +701,16 @@ importers:
       unplugin:
         specifier: 'catalog:'
         version: 3.8.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@5.2.1)(vite@8.4.5)(webpack@5.114.2(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0))
+    devDependencies:
+      vue:
+        specifier: 'catalog:'
+        version: 3.5.48(typescript@6.0.3)
 
   packages/common:
     dependencies:
+      '@babel/types':
+        specifier: 'catalog:'
+        version: 8.1.8
       '@vue/compiler-sfc':
         specifier: 'catalog:'
         version: 3.5.48
@@ -720,16 +730,6 @@ importers:
 
   packages/config:
     dependencies:
-      '@vue-macros/common':
-        specifier: workspace:*
-        version: link:../common
-      quansync:
-        specifier: 'catalog:'
-        version: 1.0.0
-      unconfig:
-        specifier: 'catalog:'
-        version: 7.5.0
-    devDependencies:
       '@vue-macros/better-define':
         specifier: workspace:*
         version: link:../better-define
@@ -739,6 +739,9 @@ importers:
       '@vue-macros/chain-call':
         specifier: workspace:*
         version: link:../chain-call
+      '@vue-macros/common':
+        specifier: workspace:*
+        version: link:../common
       '@vue-macros/define-emit':
         specifier: workspace:*
         version: link:../define-emit
@@ -805,6 +808,12 @@ importers:
       '@vue-macros/short-vmodel':
         specifier: workspace:*
         version: link:../short-vmodel
+      quansync:
+        specifier: 'catalog:'
+        version: 1.0.0
+      unconfig:
+        specifier: 'catalog:'
+        version: 7.5.0
       unplugin-vue-define-options:
         specifier: workspace:*
         version: link:../define-options
@@ -843,6 +852,9 @@ importers:
 
   packages/define-options:
     dependencies:
+      '@babel/types':
+        specifier: 'catalog:'
+        version: 8.1.8
       '@vue-macros/common':
         specifier: workspace:*
         version: link:../common
@@ -859,6 +871,9 @@ importers:
 
   packages/define-prop:
     dependencies:
+      '@babel/types':
+        specifier: 'catalog:'
+        version: 8.1.8
       '@vue-macros/api':
         specifier: workspace:*
         version: link:../api
@@ -943,6 +958,9 @@ importers:
       '@stylexjs/stylex':
         specifier: 'catalog:'
         version: 0.19.2
+      vue:
+        specifier: 'catalog:'
+        version: 3.5.48(typescript@6.0.3)
 
   packages/devtools:
     dependencies:
@@ -1031,6 +1049,9 @@ importers:
 
   packages/jsx-directive:
     dependencies:
+      '@babel/types':
+        specifier: 'catalog:'
+        version: 8.1.8
       '@vue-macros/common':
         specifier: workspace:*
         version: link:../common
@@ -1143,6 +1164,9 @@ importers:
 
   packages/named-template:
     dependencies:
+      '@babel/types':
+        specifier: 'catalog:'
+        version: 8.1.8
       '@vue-macros/common':
         specifier: workspace:*
         version: link:../common
@@ -1181,6 +1205,9 @@ importers:
       '@babel/parser':
         specifier: 'catalog:'
         version: 8.1.9
+      '@babel/types':
+        specifier: 'catalog:'
+        version: 8.1.8
       '@vue-macros/common':
         specifier: workspace:*
         version: link:../common
@@ -1224,6 +1251,9 @@ importers:
 
   packages/setup-component:
     dependencies:
+      '@babel/types':
+        specifier: 'catalog:'
+        version: 8.1.8
       '@vue-macros/common':
         specifier: workspace:*
         version: link:../common

@@ -97,8 +97,14 @@
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
   "scripts": {},
+  "peerDependencies": {
+    "vue": "^3.2.25"
+  },
   "dependencies": {
     "@vue-macros/common": "workspace:*",
     "unplugin": "catalog:"
+  },
+  "devDependencies": {
+    "vue": "catalog:"
   }
 }

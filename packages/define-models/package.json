@@ -98,7 +98,8 @@
   },
   "scripts": {},
   "peerDependencies": {
-    "@vueuse/core": ">=9.0.0"
+    "@vueuse/core": ">=9.0.0",
+    "vue": "^3.2.25"
   },
   "peerDependenciesMeta": {
     "@vueuse/core": {
