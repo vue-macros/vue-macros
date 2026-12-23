@@ -44,4 +44,19 @@ These exports have moved:
 
 These exports have been removed without a replacement: `REPO_ISSUE_URL`, `REGEX_VUE_SUB_SETUP` and `Overwrite`.
 
-`detectVueVersion` no longer handles Vue 2 specially.
+## Vue Version Is Now a String
+
+`detectVueVersion` from `@vue-macros/common` now returns the full version as a string, such as `'3.5.48'`, instead of a number.
+A number cannot tell Vue 3.10 from Vue 3.1.
+Its second parameter, the default version, is now a string as well.
+
+The `version` option now accepts a string, and numbers still work. A string is recommended:
+
+```ts
+export default defineConfig({
+  version: '3.5',
+})
+```
+
+If you compare versions in your own code, use `isVueVersionBelow(version, '3.4')` from `@vue-macros/common`.
+Comparing the string with a number, such as `detectVueVersion() >= 3.3`, does not throw in JavaScript, but is `false` for any full version like `'3.5.48'`.

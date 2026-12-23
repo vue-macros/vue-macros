@@ -1,3 +1,4 @@
+import { isVueVersionBelow } from '@vue-macros/common'
 import {
   createSimpleExpression,
   processExpression,
@@ -7,13 +8,13 @@ import {
 } from '@vue/compiler-core'
 
 export interface Options {
-  version?: number
+  version?: string | number
 }
 
 export function transformShortBind(options: Options = {}): NodeTransform {
-  const version = options.version || 3.3
+  const version = options.version || '3.3'
   const reg = new RegExp(
-    `^(::${version < 3.4 ? '?' : ''}|\\$|\\*)(?=[A-Z_])`,
+    `^(::${isVueVersionBelow(version, '3.4') ? '?' : ''}|\\$|\\*)(?=[A-Z_])`,
     'i',
   )
 

@@ -41,4 +41,18 @@ v3 已移除对 Vue 2 的支持，但部分包的 `peerDependencies` 仍允许 V
 
 以下导出已移除，没有替代：`REPO_ISSUE_URL`、`REGEX_VUE_SUB_SETUP` 和 `Overwrite`。
 
-`detectVueVersion` 不再对 Vue 2 做特殊处理。
+## Vue 版本改为字符串
+
+`@vue-macros/common` 的 `detectVueVersion` 现在返回完整的版本字符串，例如 `'3.5.48'`，不再返回数字。
+数字无法区分 Vue 3.10 和 Vue 3.1。第二个参数（默认版本）也改为字符串。
+
+`version` 选项现在支持字符串，数字仍然可用，建议使用字符串：
+
+```ts
+export default defineConfig({
+  version: '3.5',
+})
+```
+
+如果您在自己的代码中比较版本，请使用 `@vue-macros/common` 的 `isVueVersionBelow(version, '3.4')`。
+在 JavaScript 中，直接将该字符串与数字比较（例如 `detectVueVersion() >= 3.3`）不会报错，但对于 `'3.5.48'` 这样的完整版本，结果始终为 `false`。

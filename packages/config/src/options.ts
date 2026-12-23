@@ -21,6 +21,7 @@ import type { Options as OptionsBooleanProp } from '@vue-macros/boolean-prop'
 import type { Options as OptionsChainCall } from '@vue-macros/chain-call'
 import {
   detectVueVersion,
+  isVueVersionBelow,
   type BaseOptions,
   type FilterOptions,
 } from '@vue-macros/common'
@@ -257,12 +258,12 @@ export const resolveOptions: QuansyncFn<
     defineEmit: resolveSubOptions('defineEmit'),
     defineGeneric: resolveSubOptions('defineGeneric'),
     defineModels: resolveSubOptions('defineModels'),
-    defineOptions: resolveSubOptions('defineOptions', 3.3),
+    defineOptions: resolveSubOptions('defineOptions', '3.3'),
     defineProp: resolveSubOptions('defineProp'),
     defineProps: resolveSubOptions('defineProps'),
     definePropsRefs: resolveSubOptions('definePropsRefs'),
     defineRender: resolveSubOptions('defineRender'),
-    defineSlots: resolveSubOptions('defineSlots', 3.3),
+    defineSlots: resolveSubOptions('defineSlots', '3.3'),
     defineStyleX: resolveSubOptions('defineStyleX', false),
     exportExpose: resolveSubOptions('exportExpose', false),
     exportProps: resolveSubOptions('exportProps', false),
@@ -278,17 +279,19 @@ export const resolveOptions: QuansyncFn<
     setupComponent: resolveSubOptions('setupComponent'),
     setupJsdoc: resolveSubOptions('setupJsdoc'),
     setupSFC: resolveSubOptions('setupSFC', false),
-    shortBind: resolveSubOptions('shortBind', 3.4),
-    shortEmits: resolveSubOptions('shortEmits', 3.3),
+    shortBind: resolveSubOptions('shortBind', '3.4'),
+    shortEmits: resolveSubOptions('shortEmits', '3.3'),
     shortVmodel: resolveSubOptions('shortVmodel'),
   }
 
   function resolveSubOptions<K extends FeatureName>(
     name: K,
-    belowVersion: boolean | number = true,
+    belowVersion: boolean | string = true,
   ): FeatureOptionsMap[K] | false {
     const defaultEnabled =
-      typeof belowVersion === 'boolean' ? belowVersion : version! < belowVersion
+      typeof belowVersion === 'boolean'
+        ? belowVersion
+        : isVueVersionBelow(version!, belowVersion)
     const options: OptionalSubOptions<FeatureOptionsMap[K]> =
       subOptions[name] ?? defaultEnabled
     if (!options) return false

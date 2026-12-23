@@ -2,6 +2,7 @@ import {
   babelParse,
   generateTransform,
   getLang,
+  isVueVersionBelow,
   MagicStringAST,
   parseSFC,
   REGEX_SETUP_SFC,
@@ -213,7 +214,8 @@ function transform(
   transformVSlot(vSlotMap, s, options)
   vIfMap.forEach((nodes) => transformVIf(nodes, s, options))
   transformVFor(vForNodes, s, options)
-  if (!version || version >= 3.2) transformVMemo(vMemoNodes, s, options)
+  if (!version || !isVueVersionBelow(version, '3.2'))
+    transformVMemo(vMemoNodes, s, options)
   transformVHtml(vHtmlNodes, s)
   transformVOn(vOnNodes, s)
   transformOnWithModifiers(onWithModifiers, s, options)
