@@ -4,6 +4,7 @@ import {
   detectVueVersion,
   FilterFileType,
   getFilterPattern,
+  hackViteHMR,
   type BaseOptions,
   type MarkRequired,
 } from '@vue-macros/common'
@@ -46,10 +47,14 @@ const plugin: UnpluginInstance<Options | undefined, false> = createUnplugin(
     return {
       name,
       enforce: 'pre',
-      transformInclude: filter,
       transform: {
         filter: createHookFilter(options),
         handler: transformDefinePropsRefs,
+      },
+      vite: {
+        handleHotUpdate(ctx) {
+          hackViteHMR(ctx, filter, transformDefinePropsRefs)
+        },
       },
     }
   },
