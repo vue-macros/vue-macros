@@ -21,7 +21,7 @@ features:
     details: 探索更多的宏和语法糖到 Vue 中。
   - icon: 💚
     title: 开箱即用，强兼容性
-    details: 开箱即用地支持 Vue 2.7 和 Vue 3。
+    details: 开箱即用地支持 Vue 3。
   - icon: 🦾
     title: 类型安全
     details: 完整的 TypeScript 和 Volar 支持。

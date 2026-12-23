@@ -10,7 +10,6 @@
 | :-----------------------: | :----------------: |
 |           Vue 3           | :white_check_mark: |
 |          Nuxt 3           | :white_check_mark: |
-|           Vue 2           | :white_check_mark: |
 | TypeScript / Volar Plugin | :white_check_mark: |
 
 ## 基本用法

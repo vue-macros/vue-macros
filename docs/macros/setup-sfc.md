@@ -12,7 +12,6 @@ If you're using `setupSFC`, then `defineRender` cannot be disabled.
 | :----------------: | :----------------: |
 |       Vue 3        | :white_check_mark: |
 |       Nuxt 3       | :white_check_mark: |
-|       Vue 2        | :white_check_mark: |
 | TypeScript / Volar | :white_check_mark: |
 
 ## Setup

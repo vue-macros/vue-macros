@@ -29,11 +29,11 @@ export default defineConfig({
   root: '/your-project-path',
 
   /**
-   * Vue version, 2 or 3.
+   * Vue version, e.g. `3.5`.
    *
    * optional, detecting automatically.
    */
-  version: 3,
+  version: 3.5,
 
   /** Defaults to true */
   defineModels: {

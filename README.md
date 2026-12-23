@@ -15,7 +15,7 @@
 ## Features
 
 - ✨ Explore more macros and syntax sugar to Vue.
-- 💚 Supports both Vue 2.7 and Vue 3 out-of-the-box.
+- 💚 Supports Vue 3 out-of-the-box.
 - 🦾 Full TypeScript / Volar support.
 - ⚡️ Supports most bundlers powered by [unplugin](https://github.com/unjs/unplugin).
   - Vite, Nuxt

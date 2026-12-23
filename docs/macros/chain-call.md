@@ -8,7 +8,6 @@ Extends `defineProps`, support call `withDefaults` as a chain.
 | :----------: | :----------------: |
 |    Vue 3     | :white_check_mark: |
 |    Nuxt 3    |     :question:     |
-|    Vue 2     |     :question:     |
 |  TypeScript  | :white_check_mark: |
 | Volar Plugin |        :x:         |
 

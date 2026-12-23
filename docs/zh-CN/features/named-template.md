@@ -19,7 +19,6 @@
 |       Vue 3        | :white_check_mark: |
 |      Vue 3.3       |        :x:         |
 |       Nuxt 3       |        :x:         |
-|       Vue 2        |        :x:         |
 | TypeScript / Volar |        :x:         |
 
 ## 基本用法

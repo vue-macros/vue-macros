@@ -16,7 +16,6 @@ With `defineSetupComponent`, `<script setup>` code can be put in **pure JS/TS(X)
 | :--------: | :----------------: |
 |   Vue 3    | :white_check_mark: |
 |   Nuxt 3   |        :x:         |
-|   Vue 2    |        :x:         |
 | TypeScript |        :x:         |
 
 See also [Vue Vine](https://vue-vine.dev/) - another style for Vue functional component.

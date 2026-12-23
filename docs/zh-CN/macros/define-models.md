@@ -8,23 +8,7 @@
 | :----------: | :----------------: |
 |    Vue 3     | :white_check_mark: |
 |    Nuxt 3    | :white_check_mark: |
-|    Vue 2     | :white_check_mark: |
 | Volar Plugin | :white_check_mark: |
-
-## 选项
-
-```ts
-VueMacros({
-  defineModels: {
-    /**
-     * Unified 模式，仅在 Vue 2 下有效
-     *
-     * 将 `modelValue` 转换为 `value`
-     */
-    unified: false,
-  },
-})
-```
 
 ## 基本用法
 
@@ -114,17 +98,10 @@ emit('update:count', count + 1)
 
 ## Volar 配置
 
-```jsonc {4,6-9} [tsconfig.json]
+```jsonc {3} [tsconfig.json]
 {
   "vueCompilerOptions": {
-    "target": 3, // 或 2.7 用于 Vue 2
     "plugins": ["vue-macros/volar"],
-    "vueMacros": {
-      "defineModels": {
-        // 仅在 target 是 2.7 时有效
-        "unified": true,
-      },
-    },
   },
 }
 ```

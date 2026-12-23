@@ -12,7 +12,6 @@ If you have any questions about this feature, you can comment on [RFC Discussion
 | :----------: | :----------------: |
 |    Vue 3     | :white_check_mark: |
 |    Nuxt 3    | :white_check_mark: |
-|    Vue 2     |        :x:         |
 | Volar Plugin | :white_check_mark: |
 
 ## Options

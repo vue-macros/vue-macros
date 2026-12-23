@@ -11,7 +11,7 @@ If you support this feature, feel free to hit like 👍 or comment on [RFC Discu
 ## Features
 
 - ✨ With this macro, you can use Options API in Vue `<script setup>`.
-- 💚 Supports both Vue 2.7 and Vue 3 out-of-the-box.
+- 💚 Supports Vue 3 out-of-the-box.
 - 🦾 Full TypeScript support.
 - ⚡️ Supports most bundlers powered by [unplugin](https://github.com/unjs/unplugin).
   - Vite, Nuxt

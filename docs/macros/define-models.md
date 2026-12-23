@@ -8,23 +8,7 @@ Declaring and mutate `v-model` props as the same as normal variable using the `d
 | :----------: | :----------------: |
 |    Vue 3     | :white_check_mark: |
 |    Nuxt 3    | :white_check_mark: |
-|    Vue 2     | :white_check_mark: |
 | Volar Plugin | :white_check_mark: |
-
-## Options
-
-```ts
-VueMacros({
-  defineModels: {
-    /**
-     * Unified mode, only works for Vue 2
-     *
-     * Converts `modelValue` to `value`
-     */
-    unified: false,
-  },
-})
-```
 
 ## Basic Usage
 
@@ -114,17 +98,10 @@ emit('update:count', count + 1)
 
 ## Volar Configuration
 
-```jsonc {4,6-9} [tsconfig.json]
+```jsonc {3} [tsconfig.json]
 {
   "vueCompilerOptions": {
-    "target": 3, // or 2.7 for Vue 2
     "plugins": ["vue-macros/volar"],
-    "vueMacros": {
-      "defineModels": {
-        // Only works when target is 2.7.
-        "unified": true,
-      },
-    },
   },
 }
 ```

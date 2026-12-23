@@ -12,7 +12,6 @@ For Vue >= 3.4, this feature will be turned off by default.
 | :----------: | :----------------: |
 |    Vue 3     | :white_check_mark: |
 |    Nuxt 3    | :white_check_mark: |
-|    Vue 2     |        :x:         |
 | Volar Plugin | :white_check_mark: |
 
 ## Usage

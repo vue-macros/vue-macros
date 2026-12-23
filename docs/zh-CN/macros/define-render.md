@@ -8,7 +8,6 @@
 | :--------: | :----------------: |
 |   Vue 3    | :white_check_mark: |
 |   Nuxt 3   | :white_check_mark: |
-|   Vue 2    | :white_check_mark: |
 | TypeScript | :white_check_mark: |
 
 在 [RFC 讨论](https://github.com/vuejs/rfcs/discussions/585) 中，我们需要更多的反馈！

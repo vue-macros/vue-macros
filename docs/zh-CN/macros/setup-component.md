@@ -16,7 +16,6 @@
 | :--------: | :----------------: |
 |   Vue 3    | :white_check_mark: |
 |   Nuxt 3   |        :x:         |
-|   Vue 2    |        :x:         |
 | TypeScript |        :x:         |
 
 另请参见 [Vue Vine](https://vue-vine.dev/) - Vue 函数组件的另一种风格。

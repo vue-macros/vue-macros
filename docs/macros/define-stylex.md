@@ -9,7 +9,6 @@ Define and consume [StyleX](https://stylexjs.com/) styles in `<script setup>`.
 |       Vue 3        | :white_check_mark: |
 |       Nuxt 3       | :white_check_mark: |
 | TypeScript / Volar | :white_check_mark: |
-|       Vue 2        | :white_check_mark: |
 
 ## Setup
 

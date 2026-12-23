@@ -30,11 +30,11 @@ export default defineConfig({
   root: '/your-project-path',
 
   /**
-   * Vue 版本，2, 3, 3.3 等。
+   * Vue 版本，例如 `3.5`。
    *
    * 可选，自动检测版本
    */
-  version: 3,
+  version: 3.5,
 
   /** 默认 true  */
   defineModels: {
