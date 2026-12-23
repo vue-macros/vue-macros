@@ -1,5 +1,6 @@
 import {
   createFilter,
+  createHookFilter,
   detectVueVersion,
   REGEX_SETUP_SFC_SUB,
   type BaseOptions,
@@ -33,13 +34,18 @@ const plugin: UnpluginInstance<Options | undefined, false> = createUnplugin(
       name,
       enforce: 'pre',
 
-      transformInclude: filter,
-      transform: transformSetupSFC,
+      transform: {
+        filter: createHookFilter(options),
+        handler: transformSetupSFC,
+      },
 
       vite: {
         config() {
+          // Vite 8 is powered by Rolldown, so `oxc` should be used instead of `esbuild`
+          const isRolldownPowered = 'rolldownVersion' in this.meta
+
           return {
-            esbuild: {
+            [isRolldownPowered ? 'oxc' : 'esbuild']: {
               exclude: options.include as any,
               include: options.exclude as any,
             },

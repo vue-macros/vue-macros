@@ -1,6 +1,6 @@
 import process from 'node:process'
 import {
-  createFilter,
+  createHookFilter,
   detectVueVersion,
   FilterFileType,
   getFilterPattern,
@@ -43,14 +43,15 @@ const name = generatePluginName()
 const plugin: UnpluginInstance<Options | undefined, false> = createUnplugin(
   (userOptions = {}, { framework }) => {
     const options = resolveOptions(userOptions, framework)
-    const filter = createFilter(options)
 
     return {
       name,
       enforce: 'pre',
 
-      transformInclude: filter,
-      transform: transformDefineEmit,
+      transform: {
+        filter: createHookFilter(options),
+        handler: transformDefineEmit,
+      },
 
       vite: {
         configResolved(config) {

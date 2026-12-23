@@ -1,5 +1,6 @@
 import {
   createFilter,
+  createHookFilter,
   detectVueVersion,
   hackViteHMR,
   REGEX_VUE_SFC,
@@ -37,12 +38,11 @@ const plugin: UnpluginInstance<Options | undefined, false> = createUnplugin(
       name,
       enforce: 'pre',
 
-      transformInclude(id) {
-        return filter(id)
-      },
-
-      transform(code, id) {
-        return transformScriptLang(code, id, options)
+      transform: {
+        filter: createHookFilter(options),
+        handler(code, id) {
+          return transformScriptLang(code, id, options)
+        },
       },
 
       vite: {

@@ -1,11 +1,10 @@
 import process from 'node:process'
 import { resolveDtsHMR } from '@vue-macros/api'
 import {
-  createFilter,
+  createHookFilter,
   detectVueVersion,
   FilterFileType,
   getFilterPattern,
-  normalizePath,
   type BaseOptions,
   type MarkRequired,
 } from '@vue-macros/common'
@@ -15,7 +14,7 @@ import {
   type UnpluginInstance,
 } from 'unplugin'
 import { generatePluginName } from '#macros' with { type: 'macro' }
-import { helperCode, helperId } from './core/helper/index.ts'
+import { HELPER_ID_REGEX, helperCode } from './core/helper/index.ts'
 import { transformDefineProp, type Edition } from './core/index.ts'
 
 export interface Options extends BaseOptions {
@@ -50,32 +49,41 @@ const name = generatePluginName()
 const plugin: UnpluginInstance<Options | undefined, false> = createUnplugin(
   (userOptions = {}, { framework }) => {
     const options = resolveOptions(userOptions, framework)
-    const filter = createFilter(options)
 
     return {
       name,
       enforce: 'pre',
 
-      resolveId(id) {
-        if (id === normalizePath(helperId)) return id
+      resolveId: {
+        filter: {
+          id: HELPER_ID_REGEX,
+        },
+        handler(id) {
+          return id
+        },
       },
 
-      loadInclude(id) {
-        return normalizePath(id) === helperId
+      load: {
+        filter: {
+          id: {
+            include: HELPER_ID_REGEX,
+          },
+        },
+        handler() {
+          return helperCode
+        },
       },
 
-      load(id) {
-        if (normalizePath(id) === helperId) return helperCode
-      },
-
-      transformInclude: filter,
-      transform(code, id) {
-        return transformDefineProp(
-          code,
-          id,
-          options.edition,
-          options.isProduction,
-        )
+      transform: {
+        filter: createHookFilter(options),
+        handler(code, id) {
+          return transformDefineProp(
+            code,
+            id,
+            options.edition,
+            options.isProduction,
+          )
+        },
       },
 
       vite: {
