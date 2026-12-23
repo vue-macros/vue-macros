@@ -1,7 +1,10 @@
 import path from 'node:path'
+import { REGEX_VUE_SFC } from '@vue-macros/common'
 import { tsFileCache } from './scope.ts'
 import type { ResolverFactory } from 'oxc-resolver'
 import type { ModuleNode, Plugin } from 'vite'
+
+const REGEX_TS_FILE = /\.[cm]?tsx?$/
 
 let typesResolver: ResolverFactory
 
@@ -28,20 +31,8 @@ export async function resolveDts(
   const cached = resolveCache.get(importer)?.get(id)
   if (cached) return cached
 
-  if (!typesResolver) {
-    const { ResolverFactory } = await import('oxc-resolver')
-    typesResolver = new ResolverFactory({
-      mainFields: ['types'],
-      conditionNames: ['types', 'import'],
-      extensions: ['.d.ts', '.ts'],
-    })
-  }
-
-  const { error, path: resolved } = await typesResolver.async(
-    path.dirname(importer),
-    id,
-  )
-  if (error || !resolved) return
+  const resolved = await resolveDtsPath(id, importer)
+  if (!resolved) return
 
   collectReferencedFile(importer, resolved)
   if (resolveCache.has(importer)) {
@@ -50,6 +41,30 @@ export async function resolveDts(
     resolveCache.set(importer, new Map([[id, resolved]]))
   }
   return resolved
+}
+
+async function resolveDtsPath(
+  id: string,
+  importer: string,
+): Promise<string | undefined> {
+  if (!typesResolver) {
+    const { ResolverFactory } = await import('oxc-resolver')
+    typesResolver = new ResolverFactory({
+      // Without `require`, dual packages resolve to their ESM types.
+      conditionNames: ['types', 'typings', 'import'],
+      tsconfig: 'auto',
+    })
+  }
+
+  const { path: dtsPath } = await typesResolver.resolveDtsAsync(importer, id)
+  // Untyped packages resolve to their JS files, which have no types to offer.
+  if (dtsPath && REGEX_TS_FILE.test(dtsPath)) return path.normalize(dtsPath)
+
+  // TypeScript's algorithm doesn't know SFCs without a declaration file.
+  if (REGEX_VUE_SFC.test(id)) {
+    const { path: sfcPath } = await typesResolver.resolveFileAsync(importer, id)
+    if (sfcPath) return path.normalize(sfcPath)
+  }
 }
 
 export const resolveDtsHMR: NonNullable<Plugin['handleHotUpdate']> = ({
