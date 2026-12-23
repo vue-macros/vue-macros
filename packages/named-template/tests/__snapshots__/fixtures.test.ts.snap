@@ -25,7 +25,6 @@ function render$1(_ctx, _cache, $props, $setup, $data, $options) {
     createElementVNode("span", null, toDisplayString($setup.foo))
   ], 64 /* STABLE_FRAGMENT */))
 }
-const multiRoot$1 = undefined;
 
 var block0 = {
 render: (...args) => {
@@ -50,7 +49,6 @@ function render(...args) {
 		/* STABLE_FRAGMENT */
 	);
 }
-const multiRoot = undefined;
 
 if (typeof block0 === "function") block0(_sfc_main);
 var basic = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", render], __FILE__]);
@@ -85,7 +83,6 @@ function render$1(_ctx, _cache, $props, $setup, $data, $options) {
     renderSlot(_ctx.$slots, "default")
   ]))
 }
-const multiRoot$1 = undefined;
 
 var block0 = {
 render: (...args) => {
@@ -99,7 +96,6 @@ function render(...args) {
  let [_ctx, _cache, $props, $setup, $data, $options] = args;
 	return openBlock(), createElementBlock("div", _hoisted_1, [(openBlock(), createBlock(Fragment, null, [block0.render(...args)]))]);
 }
-const multiRoot = undefined;
 
 if (typeof block0 === "function") block0(_sfc_main);
 var dashName = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", render], __FILE__]);
@@ -130,7 +126,6 @@ var _sfc_main = /*@__PURE__*/ defineComponent({
 function render$1(_ctx, _cache, $props, $setup, $data, $options) {
   return (openBlock(), createElementBlock("span", null, "This is pager"))
 }
-const multiRoot$1 = undefined;
 
 var block0 = {
 render: (...args) => {
@@ -159,7 +154,6 @@ function render(...args) {
 		/* STABLE_FRAGMENT */
 	);
 }
-const multiRoot = undefined;
 
 if (typeof block0 === "function") block0(_sfc_main);
 var multi = /*#__PURE__*/ _export_sfc(_sfc_main, [["render", render], __FILE__]);

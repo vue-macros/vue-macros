@@ -190,7 +190,7 @@ catalogs:
       specifier: ^7.1.7
       version: 7.1.7
     '@babel/parser':
-      specifier: ^8.1.8
+      specifier: ^8.1.9
       version: 8.1.9
     '@babel/types':
       specifier: ^8.1.8
@@ -433,8 +433,8 @@ catalogs:
       specifier: ^0.3.2
       version: 0.3.2
     unplugin-vue:
-      specifier: ^8.0.1
-      version: 8.0.1
+      specifier: ^8.1.0
+      version: 8.1.0
     vite-hyper-config:
       specifier: ^0.9.0
       version: 0.9.0
@@ -1350,7 +1350,7 @@ importers:
         version: 0.6.2(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@5.2.1)(vite@8.4.5)(webpack@5.114.2(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0))
       unplugin-vue:
         specifier: 'catalog:'
-        version: 8.0.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@types/node@26.6.12)(@vitejs/devtools@0.9.2)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(rolldown@1.5.1)(rollup@5.2.1)(terser@5.51.4)(tsx@4.23.16)(vue@3.5.48(typescript@6.0.3))(webpack@5.114.2(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0))(yaml@2.9.1)
+        version: 8.1.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@types/node@26.6.12)(@vitejs/devtools@0.9.2)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(rolldown@1.5.1)(rollup@5.2.1)(terser@5.51.4)(tsx@4.23.16)(vue@3.5.48(typescript@6.0.3))(webpack@5.114.2(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0))(yaml@2.9.1)
     devDependencies:
       vite:
         specifier: ^8.4.5
@@ -1492,7 +1492,7 @@ importers:
         version: 0.6.2(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@5.2.1)(vite@8.4.5)(webpack@5.114.2(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0))
       unplugin-vue:
         specifier: 'catalog:'
-        version: 8.0.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@types/node@26.6.12)(@vitejs/devtools@0.9.2)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(rolldown@1.5.1)(rollup@5.2.1)(terser@5.51.4)(tsx@4.23.16)(vue@3.5.48(typescript@6.0.3))(webpack@5.114.2(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0))(yaml@2.9.1)
+        version: 8.1.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@types/node@26.6.12)(@vitejs/devtools@0.9.2)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(rolldown@1.5.1)(rollup@5.2.1)(terser@5.51.4)(tsx@4.23.16)(vue@3.5.48(typescript@6.0.3))(webpack@5.114.2(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0))(yaml@2.9.1)
       vite:
         specifier: ^8.4.5
         version: 8.4.5(@types/node@26.6.12)(@vitejs/devtools@0.9.2)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -8670,11 +8670,11 @@ packages:
     resolution: {integrity: sha512-xVToRh2CTmLk2HnEG7ac4rl1MJTT3RFkpS8B++/SnB0kXvuaavD+n3m/vrzyWQOdJNSZQACnbz01pnppbwV5BA==}
     engines: {node: '>=20.19.0'}
 
-  unplugin-vue@8.0.1:
-    resolution: {integrity: sha512-STAbBUUxGJPX3+nWODheE4TCA5pEsOoZoxTpvxd6Kskk/a4tS60xoBD2i5qW+BQokdhbJiU2vTA+SYr1Kxrxug==}
+  unplugin-vue@8.1.0:
+    resolution: {integrity: sha512-j8Vj6VLAGp6UyRH8+O5bmLTzj9vITu6rtnbj9bO8TP2IJvDHNT+r1YY0FcEnhm2FUUPwnNI9VbG/xiTdr5AEow==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
-      vue: ^3.2.25
+      vue: ^3.2.25 || ^3.6.0-rc.15
 
   unplugin@2.3.11:
     resolution: {integrity: sha512-5uKD0nqiYVzlmCRs01Fhs2BdkEgBS3SAVP6ndrBsuK42iC2+JHyxM05Rm9G8+5mkmRtzMZGY8Ct5+mliZxU/Ww==}
@@ -17421,7 +17421,7 @@ snapshots:
       pathe: 2.0.3
       picomatch: 4.0.7
 
-  unplugin-vue@8.0.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@types/node@26.6.12)(@vitejs/devtools@0.9.2)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(rolldown@1.5.1)(rollup@5.2.1)(terser@5.51.4)(tsx@4.23.16)(vue@3.5.48(typescript@6.0.3))(webpack@5.114.2(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0))(yaml@2.9.1):
+  unplugin-vue@8.1.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@types/node@26.6.12)(@vitejs/devtools@0.9.2)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(rolldown@1.5.1)(rollup@5.2.1)(terser@5.51.4)(tsx@4.23.16)(vue@3.5.48(typescript@6.0.3))(webpack@5.114.2(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0))(yaml@2.9.1):
     dependencies:
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
