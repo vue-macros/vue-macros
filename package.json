@@ -31,6 +31,7 @@
     "release": "bumpp -r",
     "typecheck": "pnpm run /^typecheck:/",
     "typecheck:lib": "vue-tsc --noEmit -p tsconfig.lib.json",
+    "typecheck:node": "vue-tsc --noEmit -p tsconfig.node.json",
     "typecheck:test": "vue-tsc --noEmit -p tsconfig.test.json",
     "typecheck:docs": "vue-tsc --noEmit -p ./docs/tsconfig.json",
     "typecheck:fixture": "vue-tsc --noEmit -p tsconfig.fixture.json",
