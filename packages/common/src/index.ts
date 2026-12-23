@@ -2,7 +2,6 @@ export * from './ast.ts'
 export * from './constants.ts'
 export * from './dep.ts'
 
-export * from './error.ts'
 export * from './options.ts'
 export * from './types.ts'
 export * from './unplugin.ts'

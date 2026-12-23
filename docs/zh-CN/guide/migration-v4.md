@@ -27,3 +27,18 @@
 ## 从 peerDependencies 中移除 Vue 2
 
 v3 已移除对 Vue 2 的支持，但部分包的 `peerDependencies` 仍允许 Vue 2.7。现在仅允许 Vue 3。
+
+## `@vue-macros/common` 移除的导出
+
+仅当您直接从 `@vue-macros/common` 导入时才会受影响。
+
+以下导出已移至其他包：
+
+| 导出                                                                                   | 新的导入位置                     |
+| -------------------------------------------------------------------------------------- | -------------------------------- |
+| `TransformError`、`getFileCodeAndLang`、`isStaticObjectKey`、`resolveObjectExpression` | `@vue-macros/api`                |
+| `RecordToUnion`、`UnionToIntersection`                                                 | `@vue-macros/short-emits/macros` |
+
+以下导出已移除，没有替代：`REPO_ISSUE_URL`、`REGEX_VUE_SUB_SETUP` 和 `Overwrite`。
+
+`detectVueVersion` 不再对 Vue 2 做特殊处理。

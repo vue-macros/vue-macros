@@ -1,5 +1,6 @@
-import { resolveLiteral, TransformError } from '@vue-macros/common'
+import { resolveLiteral } from '@vue-macros/common'
 import { err, ok, Result, safeTry, type ResultAsync } from 'neverthrow'
+import { TransformError, type ErrorUnknownNode } from '../error.ts'
 import { isTSLiteral } from './literal.ts'
 import { isTSNamespace, type TSNamespace } from './namespace.ts'
 import {
@@ -11,7 +12,6 @@ import {
   resolveTSLiteralType,
   resolveTypeElements,
 } from './resolve.ts'
-import type { ErrorUnknownNode } from '../error.ts'
 import type {
   Node,
   TSCallSignatureDeclaration,

@@ -1,3 +1,4 @@
+import { isLiteralType, resolveObjectKey } from '@vue-macros/common'
 import { ok, safeTry, type ResultAsync } from 'neverthrow'
 import {
   isTSNamespace,
@@ -6,9 +7,13 @@ import {
   type TSNamespace,
   type TSResolvedType,
 } from '../ts/index.ts'
-import type { ErrorUnknownNode } from '../error.ts'
-import type { Node } from '@babel/types'
-import type { TransformError } from '@vue-macros/common'
+import type { ErrorUnknownNode, TransformError } from '../error.ts'
+import type {
+  Node,
+  ObjectExpression,
+  ObjectMethod,
+  ObjectProperty,
+} from '@babel/types'
 
 export const UNKNOWN_TYPE = 'Unknown'
 
@@ -186,4 +191,39 @@ export function genRuntimePropDefinition(
   pairs.push(...properties)
 
   return pairs.length > 0 ? `{ ${pairs.join(', ')} }` : 'null'
+}
+
+export function isStaticObjectKey(node: ObjectExpression): boolean {
+  return node.properties.every((prop) => {
+    if (prop.type === 'SpreadElement') {
+      return (
+        prop.argument.type === 'ObjectExpression' &&
+        isStaticObjectKey(prop.argument)
+      )
+    }
+    return !prop.computed || isLiteralType(prop.key)
+  })
+}
+
+/**
+ * @param node must be a static expression, SpreadElement is not supported
+ */
+export function resolveObjectExpression(
+  node: ObjectExpression,
+): Record<string | number, ObjectMethod | ObjectProperty> | undefined {
+  const maps: Record<string | number, ObjectMethod | ObjectProperty> =
+    Object.create(null)
+  for (const property of node.properties) {
+    if (property.type === 'SpreadElement') {
+      if (property.argument.type !== 'ObjectExpression')
+        // not supported
+        return undefined
+      Object.assign(maps, resolveObjectExpression(property.argument)!)
+    } else {
+      const key = resolveObjectKey(property)
+      maps[key] = property
+    }
+  }
+
+  return maps
 }

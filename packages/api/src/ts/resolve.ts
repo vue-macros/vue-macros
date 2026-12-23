@@ -3,7 +3,6 @@ import {
   createTSUnionType,
   resolveLiteral,
   resolveObjectKey,
-  type TransformError,
 } from '@vue-macros/common'
 import { ok, okAsync, safeTry, type ResultAsync } from 'neverthrow'
 import { isTSLiteral } from './literal.ts'
@@ -19,7 +18,7 @@ import {
   resolveTSReferencedType,
   type TSResolvedType,
 } from './resolve-reference.ts'
-import type { ErrorUnknownNode } from '../error.ts'
+import type { ErrorUnknownNode, TransformError } from '../error.ts'
 import type { TSScope } from './scope.ts'
 import type {
   BigIntLiteral,

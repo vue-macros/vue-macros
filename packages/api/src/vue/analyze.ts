@@ -3,7 +3,6 @@ import {
   DEFINE_EMITS,
   DEFINE_PROPS,
   isCallOf,
-  TransformError,
   WITH_DEFAULTS,
   type MagicStringAST,
   type SFC,
@@ -16,6 +15,13 @@ import {
   safeTry,
   type ResultAsync,
 } from 'neverthrow'
+import {
+  TransformError,
+  type Error,
+  type ErrorResolveTS,
+  type ErrorUnknownNode,
+  type ErrorWithDefaults,
+} from '../error.ts'
 import { handleTSEmitsDefinition, type Emits } from './emits.ts'
 import {
   handleTSPropsDefinition,
@@ -23,12 +29,6 @@ import {
   type DefinePropsStatement,
   type Props,
 } from './props.ts'
-import type {
-  Error,
-  ErrorResolveTS,
-  ErrorUnknownNode,
-  ErrorWithDefaults,
-} from '../error.ts'
 import type { TSFile } from '../ts/index.ts'
 import type {
   CallExpression,

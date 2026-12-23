@@ -315,9 +315,6 @@ catalogs:
     jiti:
       specifier: ^2.7.0
       version: 2.7.0
-    local-pkg:
-      specifier: ^2.0.0
-      version: 2.0.0
     magic-string:
       specifier: ^1.5.3
       version: 1.5.3
@@ -710,9 +707,6 @@ importers:
       ast-kit:
         specifier: 'catalog:'
         version: 3.0.1
-      local-pkg:
-        specifier: 'catalog:'
-        version: 2.0.0
       magic-string-ast:
         specifier: 'catalog:'
         version: 2.1.1
@@ -1058,9 +1052,6 @@ importers:
       '@vue-macros/chain-call':
         specifier: workspace:*
         version: link:../chain-call
-      '@vue-macros/common':
-        specifier: workspace:*
-        version: link:../common
       '@vue-macros/config':
         specifier: workspace:*
         version: link:../config

@@ -9,12 +9,12 @@ import {
   isCallOf,
   MagicStringAST,
   parseSFC,
-  REPO_ISSUE_URL,
   resolveObjectKey,
   WITH_DEFAULTS,
   type CodeTransform,
 } from '@vue-macros/common'
 import { extractIdentifiers, walkAST } from 'ast-walker-scope'
+import { githubLink } from '#macros' with { type: 'macro' }
 import { emitHelperId, useVmodelHelperId } from './helper/index.ts'
 import type {
   Identifier,
@@ -29,6 +29,8 @@ import type {
   VariableDeclaration,
   VoidPattern,
 } from '@babel/types'
+
+const REPO_ISSUE_URL = `${githubLink}/issues`
 
 export function transformDefineModels(
   code: string,

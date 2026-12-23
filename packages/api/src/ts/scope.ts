@@ -1,8 +1,10 @@
 import { readFile } from 'node:fs/promises'
 import {
   babelParse,
-  getFileCodeAndLang,
+  getLang,
+  parseSFC,
   REGEX_SUPPORTED_EXT,
+  REGEX_VUE_SFC,
 } from '@vue-macros/common'
 import type { TSNamespace } from './namespace.ts'
 import type { Statement, TSModuleBlock } from '@babel/types'
@@ -27,6 +29,27 @@ export interface TSModule extends TSScopeBase {
 }
 
 export type TSScope = TSFile | TSModule
+
+export function getFileCodeAndLang(
+  code: string,
+  id: string,
+): { code: string; lang: string } {
+  if (!REGEX_VUE_SFC.test(id)) {
+    return {
+      code,
+      lang: getLang(id),
+    }
+  }
+
+  const sfc = parseSFC(code, id)
+  const scriptCode = sfc.script?.content ?? ''
+  return {
+    code: sfc.scriptSetup
+      ? `${scriptCode}\n;\n${sfc.scriptSetup.content}`
+      : scriptCode,
+    lang: sfc.lang ?? 'js',
+  }
+}
 
 export const tsFileCache: Record<string, TSFile> = Object.create(null)
 export async function getTSFile(filePath: string): Promise<TSFile> {

@@ -1,5 +1,5 @@
 import { walkIdentifiers } from '@vue/compiler-sfc'
-import { isFunctionType, isLiteralType, resolveObjectKey } from 'ast-kit'
+import { isFunctionType, isLiteralType } from 'ast-kit'
 import type * as t from '@babel/types'
 import type { MagicString } from 'magic-string-ast'
 
@@ -110,41 +110,6 @@ export function isStaticExpression(
 
   if (isLiteralType(node)) return true
   return false
-}
-
-export function isStaticObjectKey(node: t.ObjectExpression): boolean {
-  return node.properties.every((prop) => {
-    if (prop.type === 'SpreadElement') {
-      return (
-        prop.argument.type === 'ObjectExpression' &&
-        isStaticObjectKey(prop.argument)
-      )
-    }
-    return !prop.computed || isLiteralType(prop.key)
-  })
-}
-
-/**
- * @param node must be a static expression, SpreadElement is not supported
- */
-export function resolveObjectExpression(
-  node: t.ObjectExpression,
-): Record<string | number, t.ObjectMethod | t.ObjectProperty> | undefined {
-  const maps: Record<string | number, t.ObjectMethod | t.ObjectProperty> =
-    Object.create(null)
-  for (const property of node.properties) {
-    if (property.type === 'SpreadElement') {
-      if (property.argument.type !== 'ObjectExpression')
-        // not supported
-        return undefined
-      Object.assign(maps, resolveObjectExpression(property.argument)!)
-    } else {
-      const key = resolveObjectKey(property)
-      maps[key] = property
-    }
-  }
-
-  return maps
 }
 
 const importedMap = new WeakMap<MagicString, Set<string>>()

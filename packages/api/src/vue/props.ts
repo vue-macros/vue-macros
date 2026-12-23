@@ -1,15 +1,17 @@
 import {
   babelParse,
-  isStaticObjectKey,
   isTypeOf,
   resolveIdentifier,
-  resolveObjectExpression,
   resolveString,
-  TransformError,
   type MagicStringAST,
   type SFC,
 } from '@vue-macros/common'
 import { err, ok, safeTry, type ResultAsync } from 'neverthrow'
+import {
+  TransformError,
+  type ErrorResolveTS,
+  type ErrorUnknownNode,
+} from '../error.ts'
 import {
   isTSNamespace,
   resolveTSProperties,
@@ -22,8 +24,12 @@ import {
   type TSScope,
 } from '../ts/index.ts'
 import { DefinitionKind, type ASTDefinition } from './types.ts'
-import { attachNodeLoc, inferRuntimeType } from './utils.ts'
-import type { ErrorResolveTS, ErrorUnknownNode } from '../error.ts'
+import {
+  attachNodeLoc,
+  inferRuntimeType,
+  isStaticObjectKey,
+  resolveObjectExpression,
+} from './utils.ts'
 import type {
   CallExpression,
   Expression,

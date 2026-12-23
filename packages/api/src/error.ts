@@ -1,4 +1,9 @@
-import type { TransformError } from '@vue-macros/common'
+export class TransformError<T extends string> extends SyntaxError {
+  constructor(public message: T) {
+    super(message)
+    this.name = 'TransformError'
+  }
+}
 
 export type ErrorVueSFC = '<script> is not supported, only <script setup>.'
 export type ErrorResolveTS =

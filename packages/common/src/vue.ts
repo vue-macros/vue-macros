@@ -4,8 +4,7 @@ import {
   type SFCParseResult,
   type SFCScriptBlock as SFCScriptBlockMixed,
 } from '@vue/compiler-sfc'
-import { babelParse, getLang, resolveString } from 'ast-kit'
-import { REGEX_VUE_SFC } from './constants.ts'
+import { babelParse, resolveString } from 'ast-kit'
 import type { Node, Program } from '@babel/types'
 import type { MagicString, MagicStringAST } from 'magic-string-ast'
 
@@ -63,27 +62,6 @@ export function parseSFC(code: string, id: string): SFC {
       })
     },
   } satisfies Partial<SFC>)
-}
-
-export function getFileCodeAndLang(
-  code: string,
-  id: string,
-): { code: string; lang: string } {
-  if (!REGEX_VUE_SFC.test(id)) {
-    return {
-      code,
-      lang: getLang(id),
-    }
-  }
-
-  const sfc = parseSFC(code, id)
-  const scriptCode = sfc.script?.content ?? ''
-  return {
-    code: sfc.scriptSetup
-      ? `${scriptCode}\n;\n${sfc.scriptSetup.content}`
-      : scriptCode,
-    lang: sfc.lang ?? 'js',
-  }
 }
 
 export function addNormalScript({ script, lang }: SFC, s: MagicString) {

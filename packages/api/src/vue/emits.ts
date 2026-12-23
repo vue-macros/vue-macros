@@ -4,11 +4,15 @@ import {
   isStaticExpression,
   resolveLiteral,
   resolveString,
-  TransformError,
   type MagicStringAST,
   type SFC,
 } from '@vue-macros/common'
 import { err, ok, safeTry, type ResultAsync } from 'neverthrow'
+import {
+  TransformError,
+  type ErrorResolveTS,
+  type ErrorUnknownNode,
+} from '../error.ts'
 import {
   isTSNamespace,
   resolveTSProperties,
@@ -20,7 +24,6 @@ import {
 import { isTSLiteral } from '../ts/literal.ts'
 import { DefinitionKind, type ASTDefinition } from './types.ts'
 import { attachNodeLoc } from './utils.ts'
-import type { ErrorResolveTS, ErrorUnknownNode } from '../error.ts'
 import type {
   CallExpression,
   ExpressionStatement,

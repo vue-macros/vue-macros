@@ -8,11 +8,13 @@ import {
   REGEX_SRC_FILE,
   REGEX_VUE_SFC,
   REGEX_VUE_SUB,
-  REGEX_VUE_SUB_SETUP,
 } from './constants.ts'
 import type { ResolvedOptions } from '@vitejs/plugin-vue'
 import type { CodeTransform } from 'magic-string-ast'
 import type { HmrContext } from 'vite'
+
+/** webpack only */
+const REGEX_VUE_SUB_SETUP = /\.vue(\.[tj]sx?)?\?vue&type=script\b.+\bsetup=true/
 
 const REGEX_VIRTUAL_MODULE = /\0/
 
