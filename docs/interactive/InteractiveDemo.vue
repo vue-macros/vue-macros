@@ -109,20 +109,21 @@ onServerPrefetch(() => formatCode())
 </script>
 
 <template>
-  <div p8 class="interactive-example">
-    <h1 mb8 text-7 font-bold>{{ t('Interactive Example') }}</h1>
+  <div class="interactive-example p8">
+    <h1 class="mb8 text-7 font-bold">{{ t('Interactive Example') }}</h1>
 
-    <div flex="~ col gap6">
-      <div v-for="(option, key) of options" :key="key" flex="~ col gap2">
+    <div class="flex flex-col gap6">
+      <div
+        v-for="(option, key) of options"
+        :key="key"
+        class="flex flex-col gap2"
+      >
         <label>{{ option.label }}</label>
-        <div flex="~ wrap gap4">
+        <div class="flex flex-wrap gap4">
           <template v-for="value of option.values" :key="value">
             <label
               v-if="!isConflicted(value)"
-              flex="~ gap1"
-              items-center
-              text-sm
-              font-mono
+              class="flex items-center gap1 text-sm font-mono"
             >
               <button
                 :class="['custom-button', { active: state[key] === value }]"

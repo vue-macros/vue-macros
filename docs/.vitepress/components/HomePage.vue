@@ -46,15 +46,15 @@ const members = computed(() => [
 </script>
 
 <template>
-  <div flex="~ col wrap" mt8 items-center px-4>
-    <VPTeamMembers size="small" :members="members" w-full px-2 />
+  <div class="mt8 flex flex-col flex-wrap items-center px-4">
+    <VPTeamMembers size="small" :members="members" class="w-full px-2" />
 
-    <h2 text="center xl gray" mt-11 pb-2>
+    <h2 class="mt-11 pb-2 text-center text-xl text-gray">
       {{ t('Sponsored by') }}
     </h2>
     <img src="https://cdn.jsdelivr.net/gh/sxzz/sponsors/sponsors.wide.svg" />
 
-    <h2 text="center lg" my-5 font-bold>
+    <h2 class="my-5 text-center text-lg font-bold">
       💕
       {{ t('Thanks to all the contributors!') }}
     </h2>

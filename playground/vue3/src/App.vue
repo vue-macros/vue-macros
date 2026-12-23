@@ -29,7 +29,7 @@ import ShortVmodel from './examples/short-vmodel/parent.vue'
 </script>
 
 <template>
-  <div grid="~ cols-3 gap2">
+  <div class="grid grid-cols-3 gap2">
     <fieldset>
       <legend>defineOptions</legend>
       <DefineOptions />

@@ -6,8 +6,7 @@ defineProps<{
 
 <template>
   <a
-    ml2
-    inline-block
+    class="ml2 inline-block"
     :href="`https://www.npmjs.com/package/${name}`"
     target="_blank"
   >

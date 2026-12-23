@@ -1,4 +1,4 @@
-# <div i-logos:eslint inline-block /> ESLint Integration <PackageVersion name="@vue-macros/eslint-config" />
+# <div class="i-logos:eslint inline-block" /> ESLint Integration <PackageVersion name="@vue-macros/eslint-config" />
 
 ## Installation
 
