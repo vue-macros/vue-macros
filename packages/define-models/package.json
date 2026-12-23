@@ -25,6 +25,7 @@
     "define-models",
     "unplugin"
   ],
+  "sideEffects": false,
   "exports": {
     ".": {
       "dev": "./src/index.ts",

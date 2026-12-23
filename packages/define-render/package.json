@@ -25,6 +25,7 @@
     "define-render",
     "unplugin"
   ],
+  "sideEffects": false,
   "exports": {
     ".": {
       "dev": "./src/index.ts",

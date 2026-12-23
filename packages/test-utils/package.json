@@ -24,6 +24,7 @@
     "script-setup",
     "test-utils"
   ],
+  "sideEffects": false,
   "exports": {
     ".": {
       "dev": "./src/index.ts",

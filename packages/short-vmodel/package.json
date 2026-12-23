@@ -24,6 +24,7 @@
     "script-setup",
     "short-vmodel"
   ],
+  "sideEffects": false,
   "exports": {
     ".": {
       "dev": "./src/index.ts",

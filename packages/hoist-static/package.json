@@ -25,6 +25,7 @@
     "hoist-static",
     "unplugin"
   ],
+  "sideEffects": false,
   "exports": {
     ".": {
       "dev": "./src/index.ts",

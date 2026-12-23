@@ -25,6 +25,7 @@
     "define-prop",
     "unplugin"
   ],
+  "sideEffects": false,
   "exports": {
     ".": {
       "dev": "./src/index.ts",

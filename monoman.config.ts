@@ -67,6 +67,8 @@ export default defineConfig([
       data.funding = 'https://github.com/sponsors/vue-macros'
       data.engines = { node: '^22.18.0 || ^24.11.0 || >=26.0.0' }
 
+      data.sideEffects = false
+
       data.files = ['dist']
       if (hasRootDts) data.files.push('*.d.ts')
       data.files.sort()

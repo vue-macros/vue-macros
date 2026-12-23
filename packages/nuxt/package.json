@@ -24,6 +24,7 @@
     "script-setup",
     "nuxt"
   ],
+  "sideEffects": false,
   "exports": {
     ".": {
       "dev": "./src/index.ts",

@@ -24,6 +24,7 @@
     "script-setup",
     "common"
   ],
+  "sideEffects": false,
   "exports": {
     ".": {
       "dev": "./src/index.ts",

@@ -27,6 +27,7 @@
     "script-setup",
     "astro"
   ],
+  "sideEffects": false,
   "exports": {
     ".": {
       "dev": "./src/index.ts",

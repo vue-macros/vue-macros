@@ -24,6 +24,7 @@
     "script-setup",
     "boolean-prop"
   ],
+  "sideEffects": false,
   "exports": {
     ".": {
       "dev": "./src/index.ts",
