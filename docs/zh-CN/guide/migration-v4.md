@@ -1,0 +1,29 @@
+# 从 v3 迁移到 v4
+
+## Node.js 兼容性调整
+
+在 v4 中，我们移除了对 Node.js 20 的支持。
+支持的版本为 `^22.18.0 || ^24.11.0 || >=26.0.0`。
+
+## 移除旧的入口字段
+
+所有包都移除了 `main`、`module`、`types` 和 `typesVersions` 字段，现在仅通过 `exports` 解析入口。
+
+如果 TypeScript 找不到类型，请将 `moduleResolution` 设置为 `bundler`、`node16` 或 `nodenext`：
+
+```jsonc {3} [tsconfig.json]
+{
+  "compilerOptions": {
+    "moduleResolution": "bundler",
+  },
+}
+```
+
+## Babel 8
+
+所有包现已使用 Babel 8。如果您使用了 `@vue-macros/api` 或 `@vue-macros/common` 等包中与 AST 相关的 API，
+请查看 [Babel 8 迁移指南](https://babeljs.io/docs/v8-migration-api)，了解 AST 节点的变化。
+
+## 从 peerDependencies 中移除 Vue 2
+
+v3 已移除对 Vue 2 的支持，但部分包的 `peerDependencies` 仍允许 Vue 2.7。现在仅允许 Vue 3。

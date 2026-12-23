@@ -91,6 +91,10 @@ export function getLocaleConfig(lang: string) {
           link: `/guide/migration-v3`,
         },
         {
+          text: t('Migration to v4'),
+          link: `/guide/migration-v4`,
+        },
+        {
           text: t('Interactive Example'),
           link: `/interactive`,
         },

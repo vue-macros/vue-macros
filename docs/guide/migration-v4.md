@@ -1,0 +1,32 @@
+# Migration from v3 to v4
+
+## Node.js Compatibility Changes
+
+In v4, we have dropped support for Node.js 20.
+The supported versions are `^22.18.0 || ^24.11.0 || >=26.0.0`.
+
+## Entry Fields Removed
+
+The `main`, `module`, `types` and `typesVersions` fields have been removed from all packages.
+Entries are now resolved through `exports` only.
+
+If TypeScript cannot find the types, set `moduleResolution` to `bundler`, `node16` or `nodenext`:
+
+```jsonc {3} [tsconfig.json]
+{
+  "compilerOptions": {
+    "moduleResolution": "bundler",
+  },
+}
+```
+
+## Babel 8
+
+The packages now use Babel 8. If you use the AST-related APIs,
+such as those from `@vue-macros/api` or `@vue-macros/common`,
+please check the [Babel 8 migration guide](https://babeljs.io/docs/v8-migration-api) for changes to the AST nodes.
+
+## Vue 2 Removed from Peer Dependencies
+
+Support for Vue 2 was dropped in v3, but some packages still accepted Vue 2.7 in `peerDependencies`.
+They now only accept Vue 3.

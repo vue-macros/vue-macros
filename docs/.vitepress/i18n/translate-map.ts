@@ -41,6 +41,7 @@ export const zhCN = {
   'Interactive Example': '交互式示例',
 
   'Migration to v3': '迁移至 v3',
+  'Migration to v4': '迁移至 v4',
 }
 
 export const translateMap: Record<string, Record<string, string>> = {
