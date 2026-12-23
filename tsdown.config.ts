@@ -54,7 +54,6 @@ export default defineConfig({
       },
     }),
     Macros({
-      exclude: [/node_modules/, /\.d\.ts$/],
       runner: macroRunner(),
     }),
   ],

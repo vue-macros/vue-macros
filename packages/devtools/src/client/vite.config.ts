@@ -13,5 +13,12 @@ export default defineConfig({
     outDir: '../../dist/client',
     emptyOutDir: true,
   },
-  plugins: [Vue(), UnoCSS(), Macros({ runner: macroRunner() }), Inspect()],
+  plugins: [
+    Vue(),
+    UnoCSS(),
+    Macros({
+      runner: macroRunner(),
+    }),
+    Inspect(),
+  ],
 })
