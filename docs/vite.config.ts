@@ -11,7 +11,7 @@ import {
   localIconLoader,
 } from 'vitepress-plugin-group-icons'
 import llmstxt from 'vitepress-plugin-llms'
-import { githubLink } from '../macros/repo'
+import { githubLink } from '../macros/repo.ts'
 
 export default defineConfig({
   plugins: [

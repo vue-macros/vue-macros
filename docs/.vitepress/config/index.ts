@@ -3,8 +3,8 @@ import { transformerTwoslash } from '@shikijs/vitepress-twoslash'
 import ts from 'typescript'
 import { defineConfig } from 'vitepress'
 import { groupIconMdPlugin } from 'vitepress-plugin-group-icons'
-import { docsLink } from '../../../macros'
-import { getLocaleConfig } from './theme'
+import { docsLink } from '../../../macros/index.ts'
+import { getLocaleConfig } from './theme.ts'
 
 const enableTwoslash = !!process.env.TWOSLASH
 
