@@ -1,6 +1,10 @@
 import { resolveString } from '@vue-macros/common'
-import { err, ok, safeTry, type ResultAsync } from 'neverthrow'
-import { TransformError, type ErrorUnknownNode } from '../error.ts'
+import { Result } from 'better-result'
+import {
+  TransformError,
+  type ErrorUnknownNode,
+  type ResultAsync,
+} from '../error.ts'
 import { isTSDeclaration } from './is.ts'
 import { resolveDts } from './resolve-file.ts'
 import {
@@ -26,8 +30,8 @@ export function isTSNamespace(val: unknown): val is TSNamespace {
 export function resolveTSNamespace(
   scope: TSScope,
 ): ResultAsync<void, TransformError<ErrorUnknownNode>> {
-  return safeTry(async function* () {
-    if (scope.exports) return ok()
+  return Result.gen(async function* () {
+    if (scope.exports) return Result.ok()
 
     const exports: TSNamespace = {
       [namespaceSymbol]: true,
@@ -46,16 +50,18 @@ export function resolveTSNamespace(
         stmt.type === 'ExportDefaultDeclaration' &&
         isTSDeclaration(stmt.declaration)
       ) {
-        exports.default = yield* resolveTSReferencedType({
-          scope,
-          type: stmt.declaration,
-        })
+        exports.default = yield* Result.await(
+          resolveTSReferencedType({
+            scope,
+            type: stmt.declaration,
+          }),
+        )
       } else if (stmt.type === 'ExportAllDeclaration') {
         const resolved = await resolveDts(stmt.source.value, file.filePath)
         if (!resolved) continue
 
         const sourceScope = await getTSFile(resolved)
-        yield* resolveTSNamespace(sourceScope)
+        yield* Result.await(resolveTSNamespace(sourceScope))
 
         Object.assign(exports, sourceScope.exports!)
       } else if (stmt.type === 'ExportNamedDeclaration') {
@@ -66,7 +72,7 @@ export function resolveTSNamespace(
           if (!resolved) continue
 
           const scope = await getTSFile(resolved)
-          yield* resolveTSNamespace(scope)
+          yield* Result.await(resolveTSNamespace(scope))
           sourceExports = scope.exports!
         } else {
           sourceExports = declarations
@@ -94,7 +100,7 @@ export function resolveTSNamespace(
               break
             }
             default: {
-              return err(
+              return Result.err(
                 new TransformError(
                   `Unknown export type: ${
                     // @ts-expect-error unknown type
@@ -119,10 +125,12 @@ export function resolveTSNamespace(
           if (decl.id?.type === 'Identifier') {
             const exportedName = decl.id.name
             declarations[exportedName] = exports[exportedName] =
-              yield* resolveTSReferencedType({
-                scope,
-                type: decl,
-              })
+              yield* Result.await(
+                resolveTSReferencedType({
+                  scope,
+                  type: decl,
+                }),
+              )
           }
         }
       }
@@ -131,16 +139,18 @@ export function resolveTSNamespace(
       else if (isTSDeclaration(stmt)) {
         if (stmt.id?.type !== 'Identifier') continue
 
-        declarations[stmt.id.name] = yield* resolveTSReferencedType({
-          scope,
-          type: stmt,
-        })
+        declarations[stmt.id.name] = yield* Result.await(
+          resolveTSReferencedType({
+            scope,
+            type: stmt,
+          }),
+        )
       } else if (stmt.type === 'ImportDeclaration') {
         const resolved = await resolveDts(stmt.source.value, file.filePath)
         if (!resolved) continue
 
         const importScope = await getTSFile(resolved)
-        yield* resolveTSNamespace(importScope)
+        yield* Result.await(resolveTSNamespace(importScope))
         const exports = importScope.exports!
 
         for (const specifier of stmt.specifiers) {
@@ -168,7 +178,7 @@ export function resolveTSNamespace(
               break
             }
             default: {
-              return err(
+              return Result.err(
                 new TransformError(
                   `Unknown import type: ${
                     // @ts-expect-error unknown type
@@ -182,6 +192,6 @@ export function resolveTSNamespace(
         }
       }
     }
-    return ok()
+    return Result.ok()
   })
 }

@@ -1,5 +1,5 @@
 import { isLiteralType, resolveObjectKey } from '@vue-macros/common'
-import { ok, safeTry, type ResultAsync } from 'neverthrow'
+import { Result } from 'better-result'
 import {
   isTSNamespace,
   resolveTSProperties,
@@ -7,7 +7,7 @@ import {
   type TSNamespace,
   type TSResolvedType,
 } from '../ts/index.ts'
-import type { ErrorUnknownNode, TransformError } from '../error.ts'
+import type { ErrorUnknownNode, ResultAsync, TransformError } from '../error.ts'
 import type {
   Node,
   ObjectExpression,
@@ -20,26 +20,28 @@ export const UNKNOWN_TYPE = 'Unknown'
 export function inferRuntimeType(
   node: TSResolvedType | TSNamespace,
 ): ResultAsync<string[], TransformError<ErrorUnknownNode>> {
-  return safeTry(async function* () {
-    if (isTSNamespace(node)) return ok(['Object'])
+  return Result.gen(async function* () {
+    if (isTSNamespace(node)) return Result.ok(['Object'])
 
     switch (node.type.type) {
       case 'TSStringKeyword':
-        return ok(['String'])
+        return Result.ok(['String'])
       case 'TSNumberKeyword':
-        return ok(['Number'])
+        return Result.ok(['Number'])
       case 'TSBooleanKeyword':
-        return ok(['Boolean'])
+        return Result.ok(['Boolean'])
       case 'TSObjectKeyword':
-        return ok(['Object'])
+        return Result.ok(['Object'])
       case 'TSInterfaceDeclaration':
       case 'TSTypeLiteral': {
         // TODO (nice to have) generate runtime property validation
 
-        const resolved = yield* resolveTSProperties({
-          type: node.type,
-          scope: node.scope,
-        })
+        const resolved = yield* Result.await(
+          resolveTSProperties({
+            type: node.type,
+            scope: node.scope,
+          }),
+        )
 
         const types = new Set<string>()
 
@@ -56,24 +58,24 @@ export function inferRuntimeType(
           types.add('Object')
         }
 
-        return ok(Array.from(types))
+        return Result.ok(Array.from(types))
       }
       case 'TSFunctionType':
-        return ok(['Function'])
+        return Result.ok(['Function'])
       case 'TSArrayType':
       case 'TSTupleType':
         // TODO (nice to have) generate runtime element type/length checks
-        return ok(['Array'])
+        return Result.ok(['Array'])
 
       case 'TSLiteralType':
         switch (node.type.literal.type) {
           case 'StringLiteral':
-            return ok(['String'])
+            return Result.ok(['String'])
           case 'BooleanLiteral':
-            return ok(['Boolean'])
+            return Result.ok(['Boolean'])
           case 'NumericLiteral':
           case 'BigIntLiteral':
-            return ok(['Number'])
+            return Result.ok(['Number'])
         }
         break
 
@@ -89,7 +91,7 @@ export function inferRuntimeType(
             case 'WeakMap':
             case 'Date':
             case 'Promise':
-              return ok([node.type.typeName.name])
+              return Result.ok([node.type.typeName.name])
             case 'Record':
             case 'Partial':
             case 'Readonly':
@@ -97,17 +99,19 @@ export function inferRuntimeType(
             case 'Omit':
             case 'Required':
             case 'InstanceType':
-              return ok(['Object'])
+              return Result.ok(['Object'])
 
             case 'Extract':
               if (
                 node.type.typeArguments &&
                 node.type.typeArguments.params[1]
               ) {
-                const t = yield* resolveTSReferencedType({
-                  scope: node.scope,
-                  type: node.type.typeArguments.params[1],
-                })
+                const t = yield* Result.await(
+                  resolveTSReferencedType({
+                    scope: node.scope,
+                    type: node.type.typeArguments.params[1],
+                  }),
+                )
                 if (t) return inferRuntimeType(t)
               }
               break
@@ -116,10 +120,12 @@ export function inferRuntimeType(
                 node.type.typeArguments &&
                 node.type.typeArguments.params[0]
               ) {
-                const t = yield* resolveTSReferencedType({
-                  scope: node.scope,
-                  type: node.type.typeArguments.params[0],
-                })
+                const t = yield* Result.await(
+                  resolveTSReferencedType({
+                    scope: node.scope,
+                    type: node.type.typeArguments.params[0],
+                  }),
+                )
                 if (t) return inferRuntimeType(t)
               }
               break
@@ -130,27 +136,29 @@ export function inferRuntimeType(
       case 'TSUnionType': {
         const types: string[] = []
         for (const subType of node.type.types) {
-          const resolved = yield* resolveTSReferencedType({
-            scope: node.scope,
-            type: subType,
-          })
+          const resolved = yield* Result.await(
+            resolveTSReferencedType({
+              scope: node.scope,
+              type: subType,
+            }),
+          )
           types.push(
             ...(resolved && !isTSNamespace(resolved)
-              ? yield* inferRuntimeType(resolved)
+              ? yield* Result.await(inferRuntimeType(resolved))
               : ['null']),
           )
         }
-        return ok([...new Set(types)])
+        return Result.ok([...new Set(types)])
       }
       case 'TSIntersectionType':
-        return ok(['Object'])
+        return Result.ok(['Object'])
 
       case 'TSSymbolKeyword':
-        return ok(['Symbol'])
+        return Result.ok(['Symbol'])
     }
 
     // no runtime check
-    return ok([UNKNOWN_TYPE])
+    return Result.ok([UNKNOWN_TYPE])
   })
 }
 

@@ -6,11 +6,12 @@ import {
   type MagicStringAST,
   type SFC,
 } from '@vue-macros/common'
-import { err, ok, safeTry, type ResultAsync } from 'neverthrow'
+import { Result } from 'better-result'
 import {
   TransformError,
   type ErrorResolveTS,
   type ErrorUnknownNode,
+  type ResultAsync,
 } from '../error.ts'
 import {
   isTSNamespace,
@@ -118,11 +119,13 @@ export function handleTSPropsDefinition({
   statement: DefinePropsStatement
   declId?: VoidPattern | LVal
 }): ResultAsync<TSProps, TransformError<ErrorResolveTS | ErrorUnknownNode>> {
-  return safeTry(async function* () {
-    const { definitions, definitionsAst } = yield* resolveDefinitions({
-      type: typeDeclRaw,
-      scope: file,
-    })
+  return Result.gen(async function* () {
+    const { definitions, definitionsAst } = yield* Result.await(
+      resolveDefinitions({
+        type: typeDeclRaw,
+        scope: file,
+      }),
+    )
     const { defaults, defaultsAst } = resolveDefaults(defaultsDeclRaw)
 
     const addProp: TSProps['addProp'] = (name, value, optional) => {
@@ -236,7 +239,7 @@ export function handleTSPropsDefinition({
     }
 
     const getRuntimeDefinitions: TSProps['getRuntimeDefinitions'] = () => {
-      return safeTry(async function* () {
+      return Result.gen(async function* () {
         const props: Record<string, RuntimePropDefinition> = Object.create(null)
 
         for (const [propName, def] of Object.entries(definitions)) {
@@ -252,10 +255,12 @@ export function handleTSPropsDefinition({
               const optional = def.optional
 
               prop = {
-                type: yield* inferRuntimeType({
-                  scope: resolvedType.scope || file,
-                  type: resolvedType.ast,
-                }),
+                type: yield* Result.await(
+                  inferRuntimeType({
+                    scope: resolvedType.scope || file,
+                    type: resolvedType.ast,
+                  }),
+                ),
                 required: !optional,
               }
             } else {
@@ -282,11 +287,11 @@ export function handleTSPropsDefinition({
           }
           props[propName] = prop
         }
-        return ok(props)
+        return Result.ok(props)
       })
     }
 
-    return ok<TSProps>({
+    return Result.ok<TSProps>({
       kind: DefinitionKind.TS,
       definitions,
       defaults,
@@ -315,12 +320,12 @@ export function handleTSPropsDefinition({
     },
     TransformError<ErrorResolveTS | ErrorUnknownNode>
   > {
-    return safeTry(async function* () {
+    return Result.gen(async function* () {
       const unionDefs: TSProps['definitions'][] = []
       const keys = new Set<string>()
       for (const type of definitionsAst.types) {
-        const defs = yield* resolveDefinitions({ type, scope }).map(
-          ({ definitions }) => definitions,
+        const { definitions: defs } = yield* Result.await(
+          resolveDefinitions({ type, scope }),
         )
         Object.keys(defs).forEach((key) => keys.add(key))
         unionDefs.push(defs)
@@ -389,7 +394,7 @@ export function handleTSPropsDefinition({
               }
             }
           } else {
-            return err(
+            return Result.err(
               new TransformError(
                 `Cannot resolve TS definition. Union type contains different types of results.`,
               ),
@@ -402,7 +407,7 @@ export function handleTSPropsDefinition({
         }
       }
 
-      return ok({
+      return Result.ok({
         definitions: results,
         definitionsAst: buildDefinition({ scope, type: definitionsAst }),
       })
@@ -413,11 +418,11 @@ export function handleTSPropsDefinition({
     definitionsAst: TSIntersectionType,
     scope: TSScope,
   ) {
-    return safeTry(async function* () {
+    return Result.gen(async function* () {
       const results: TSProps['definitions'] = Object.create(null)
       for (const type of definitionsAst.types) {
-        const defMap = yield* resolveDefinitions({ type, scope }).map(
-          ({ definitions }) => definitions,
+        const { definitions: defMap } = yield* Result.await(
+          resolveDefinitions({ type, scope }),
         )
         for (const [key, def] of Object.entries(defMap)) {
           const result = results[key]
@@ -434,7 +439,7 @@ export function handleTSPropsDefinition({
         }
       }
 
-      return ok({
+      return Result.ok({
         definitions: results,
         definitionsAst: buildDefinition({ scope, type: definitionsAst }),
       })
@@ -442,7 +447,7 @@ export function handleTSPropsDefinition({
   }
 
   function resolveNormal(properties: TSProperties) {
-    return safeTry(async function* () {
+    return Result.gen(async function* () {
       const definitions: TSProps['definitions'] = Object.create(null)
       for (const [key, sign] of Object.entries(properties.methods)) {
         const methods = sign.map((sign) => buildDefinition(sign))
@@ -455,7 +460,7 @@ export function handleTSPropsDefinition({
 
       for (const [key, value] of Object.entries(properties.properties)) {
         const referenced = value.value
-          ? yield* resolveTSReferencedType(value.value)
+          ? yield* Result.await(resolveTSReferencedType(value.value))
           : undefined
         definitions[key] = {
           type: 'property',
@@ -469,7 +474,7 @@ export function handleTSPropsDefinition({
         }
       }
 
-      return ok(definitions)
+      return Result.ok(definitions)
     })
   }
 
@@ -480,13 +485,14 @@ export function handleTSPropsDefinition({
     },
     TransformError<ErrorResolveTS | ErrorUnknownNode>
   > {
-    return safeTry(async function* () {
+    return Result.gen(async function* () {
       let resolved:
         | TSResolvedType
         | TSResolvedType<TSType>
         | TSNamespace
         | undefined =
-        (yield* resolveTSReferencedType(typeDeclRaw)) || typeDeclRaw
+        (yield* Result.await(resolveTSReferencedType(typeDeclRaw))) ||
+        typeDeclRaw
 
       let builtInTypesHandler: BuiltInTypesHandler[string] | undefined
 
@@ -505,14 +511,16 @@ export function handleTSPropsDefinition({
         }
 
         if (type)
-          resolved = yield* resolveTSReferencedType({
-            type,
-            scope: resolved.scope,
-          })
+          resolved = yield* Result.await(
+            resolveTSReferencedType({
+              type,
+              scope: resolved.scope,
+            }),
+          )
       }
 
       if (!resolved || isTSNamespace(resolved)) {
-        return err(new TransformError('Cannot resolve TS definition.'))
+        return Result.err(new TransformError('Cannot resolve TS definition.'))
       }
 
       const { type: definitionsAst, scope } = resolved
@@ -525,7 +533,7 @@ export function handleTSPropsDefinition({
         definitionsAst.type !== 'TSTypeLiteral' &&
         definitionsAst.type !== 'TSMappedType'
       ) {
-        return err(
+        return Result.err(
           new TransformError(
             definitionsAst.type === 'TSTypeReference'
               ? `Cannot resolve TS type: ${resolveIdentifier(
@@ -536,16 +544,18 @@ export function handleTSPropsDefinition({
         )
       }
 
-      let properties = yield* resolveTSProperties({
-        scope,
-        type: definitionsAst,
-      })
+      let properties = yield* Result.await(
+        resolveTSProperties({
+          scope,
+          type: definitionsAst,
+        }),
+      )
 
       if (builtInTypesHandler?.handleTSProperties)
         properties = builtInTypesHandler.handleTSProperties(properties)
 
-      return ok({
-        definitions: yield* resolveNormal(properties),
+      return Result.ok({
+        definitions: yield* Result.await(resolveNormal(properties)),
         definitionsAst: buildDefinition({ scope, type: definitionsAst }),
       })
     })

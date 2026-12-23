@@ -7,11 +7,12 @@ import {
   type MagicStringAST,
   type SFC,
 } from '@vue-macros/common'
-import { err, ok, safeTry, type ResultAsync } from 'neverthrow'
+import { Result } from 'better-result'
 import {
   TransformError,
   type ErrorResolveTS,
   type ErrorUnknownNode,
+  type ResultAsync,
 } from '../error.ts'
 import {
   isTSNamespace,
@@ -65,11 +66,13 @@ export function handleTSEmitsDefinition({
   statement: DefineEmitsStatement
   declId?: VoidPattern | LVal
 }): ResultAsync<TSEmits, TransformError<ErrorResolveTS | ErrorUnknownNode>> {
-  return safeTry(async function* () {
-    const { definitions, definitionsAst } = yield* resolveDefinitions({
-      type: typeDeclRaw,
-      scope: file,
-    })
+  return Result.gen(async function* () {
+    const { definitions, definitionsAst } = yield* Result.await(
+      resolveDefinitions({
+        type: typeDeclRaw,
+        scope: file,
+      }),
+    )
 
     const addEmit: TSEmits['addEmit'] = (name, signature) => {
       const key = resolveString(name)
@@ -118,7 +121,7 @@ export function handleTSEmitsDefinition({
       return true
     }
 
-    return ok<TSEmits>({
+    return Result.ok<TSEmits>({
       kind: DefinitionKind.TS,
       definitions,
       definitionsAst,
@@ -133,10 +136,10 @@ export function handleTSEmitsDefinition({
   })
 
   function resolveDefinitions(typeDeclRaw: TSResolvedType<TSType>) {
-    return safeTry(async function* () {
-      const resolved = yield* resolveTSReferencedType(typeDeclRaw)
+    return Result.gen(async function* () {
+      const resolved = yield* Result.await(resolveTSReferencedType(typeDeclRaw))
       if (!resolved || isTSNamespace(resolved))
-        return err(new TransformError('Cannot resolve TS definition.'))
+        return Result.err(new TransformError('Cannot resolve TS definition.'))
 
       const { type: definitionsAst, scope } = resolved
       if (
@@ -145,16 +148,18 @@ export function handleTSEmitsDefinition({
         definitionsAst.type !== 'TSIntersectionType' &&
         definitionsAst.type !== 'TSFunctionType'
       )
-        return err(
+        return Result.err(
           new TransformError(
             `Cannot resolve TS definition: ${definitionsAst.type}` as const,
           ),
         )
 
-      const properties = yield* resolveTSProperties({
-        scope,
-        type: definitionsAst,
-      })
+      const properties = yield* Result.await(
+        resolveTSProperties({
+          scope,
+          type: definitionsAst,
+        }),
+      )
 
       const definitions: TSEmits['definitions'] = Object.create(null)
       for (const signature of properties.callSignatures) {
@@ -166,10 +171,12 @@ export function handleTSEmitsDefinition({
         )
           continue
 
-        const evtType = yield* resolveTSReferencedType({
-          type: evtArg.typeAnnotation.typeAnnotation,
-          scope: signature.scope,
-        })
+        const evtType = yield* Result.await(
+          resolveTSReferencedType({
+            type: evtArg.typeAnnotation.typeAnnotation,
+            scope: signature.scope,
+          }),
+        )
 
         if (isTSNamespace(evtType) || !evtType?.type) continue
 
@@ -202,7 +209,7 @@ export function handleTSEmitsDefinition({
         )
       }
 
-      return ok({
+      return Result.ok({
         definitions,
         definitionsAst: buildDefinition({ scope, type: definitionsAst }),
       })

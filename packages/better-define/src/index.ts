@@ -51,14 +51,16 @@ const plugin: UnpluginInstance<Options | undefined, false> = createUnplugin(
 
       transform: {
         filter: createHookFilter(options),
-        handler(code, id) {
-          return transformBetterDefine(code, id, options.isProduction).match(
-            (res) => res,
-            (error) => {
-              this.warn(`${name} ${error}`)
-              console.warn(error)
-            },
+        async handler(code, id) {
+          const result = await transformBetterDefine(
+            code,
+            id,
+            options.isProduction,
           )
+          if (result.isOk()) return result.value
+
+          this.warn(`${name} ${result.error}`)
+          console.warn(result.error)
         },
       },
       vite: {

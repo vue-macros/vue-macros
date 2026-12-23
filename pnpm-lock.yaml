@@ -294,6 +294,9 @@ catalogs:
     astro:
       specifier: ^7.5.3
       version: 7.5.3
+    better-result:
+      specifier: ^3.0.1
+      version: 3.0.1
     bumpp:
       specifier: ^12.3.0
       version: 12.3.0
@@ -327,9 +330,6 @@ catalogs:
     muggle-string:
       specifier: ^0.4.1
       version: 0.4.1
-    neverthrow:
-      specifier: ^8.2.0
-      version: 8.2.0
     nuxt:
       specifier: ^4.7.1
       version: 4.7.1
@@ -648,9 +648,9 @@ importers:
       '@vue-macros/common':
         specifier: workspace:*
         version: link:../common
-      neverthrow:
+      better-result:
         specifier: 'catalog:'
-        version: 8.2.0
+        version: 3.0.1
       oxc-resolver:
         specifier: 'catalog:'
         version: 11.25.0
@@ -673,9 +673,9 @@ importers:
       '@vue-macros/common':
         specifier: workspace:*
         version: link:../common
-      neverthrow:
+      better-result:
         specifier: 'catalog:'
-        version: 8.2.0
+        version: 3.0.1
       unplugin:
         specifier: 'catalog:'
         version: 3.8.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(rolldown@1.5.1)(rollup@5.2.1)(vite@8.4.5)(webpack@5.114.2(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0))
@@ -5468,6 +5468,9 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
+  better-result@3.0.1:
+    resolution: {integrity: sha512-rnCeqEXkKPHmz5MO5ZroPRDyHe4YvlNPyy7qj8cVcWs/GnvSvC3086G74/220W+wWcIWlXgzvcjskFV0A4blUQ==}
+
   bindings@1.5.0:
     resolution: {integrity: sha512-p2q/t/mhvuOj/UeLlV6566GD/guowlr0hHxClI0W9m7MWYkL1F0hLo+0Aexs9HSPCtR1SXQ0TD3MMKrXZajbiQ==}
 
@@ -7406,10 +7409,6 @@ packages:
   neotraverse@1.0.2:
     resolution: {integrity: sha512-DLMUFnyCrRAncRJhDC2yNbSTcpEukp+nczID/na3XdIHQFokPveK69xel642cQHgUGszctsOSeCePqPpY25W6Q==}
     engines: {node: '>= 10'}
-
-  neverthrow@8.2.0:
-    resolution: {integrity: sha512-kOCT/1MCPAxY5iUV3wytNFUMUolzuwd/VF/1KCx7kf6CutrOsTie+84zTGTpgQycjvfLdBBdvBvFLqFD2c0wkQ==}
-    engines: {node: '>=18'}
 
   nitropack@2.14.0:
     resolution: {integrity: sha512-QfKn/WcQ+aJoSv9TCvh2TAknAzlcSCF0SNiLyqTlOVelLxod/u6AdQM+Z5MLgE8UrOU1SbwhbG1/q8us2yp8Pg==}
@@ -13445,6 +13444,8 @@ snapshots:
 
   baseline-browser-mapping@2.11.46: {}
 
+  better-result@3.0.1: {}
+
   bindings@1.5.0:
     dependencies:
       file-uri-to-path: 1.0.0
@@ -15537,10 +15538,6 @@ snapshots:
     optional: true
 
   neotraverse@1.0.2: {}
-
-  neverthrow@8.2.0:
-    optionalDependencies:
-      '@rollup/rollup-linux-x64-gnu': 4.71.1
 
   nitropack@2.14.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(acorn@8.19.2)(bare-buffer@3.7.4)(oxc-parser@0.164.0)(rolldown@1.5.1)(srvx@1.0.11)(supports-color@10.2.2)(vite@8.4.5)(webpack@5.114.2(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)):
     dependencies:

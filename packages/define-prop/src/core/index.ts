@@ -1,4 +1,8 @@
-import { inferRuntimeType, resolveTSReferencedType } from '@vue-macros/api'
+import {
+  inferRuntimeType,
+  resolveTSReferencedType,
+  throwPanicCause,
+} from '@vue-macros/api'
 import {
   DEFINE_PROP,
   DEFINE_PROP_DOLLAR,
@@ -114,8 +118,8 @@ export async function transformDefineProp(
 
   return generateTransform(s, id)
 
-  function resolveTSType(type: t.TSType): Promise<string[] | undefined> {
-    return resolveTSReferencedType({
+  async function resolveTSType(type: t.TSType): Promise<string[] | undefined> {
+    const resolved = await resolveTSReferencedType({
       scope: {
         kind: 'file',
         filePath: id,
@@ -123,11 +127,10 @@ export async function transformDefineProp(
         ast: setupAst.body,
       },
       type,
-    })
-      .map(
-        (resolved) =>
-          resolved && inferRuntimeType(resolved).unwrapOr(undefined),
-      )
-      .unwrapOr(undefined)
+    }).catch(throwPanicCause)
+    if (resolved.isErr() || !resolved.value) return
+
+    const types = await inferRuntimeType(resolved.value).catch(throwPanicCause)
+    return types.unwrapOr(undefined)
   }
 }

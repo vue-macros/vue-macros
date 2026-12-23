@@ -4,7 +4,7 @@ import {
   resolveLiteral,
   resolveObjectKey,
 } from '@vue-macros/common'
-import { ok, okAsync, safeTry, type ResultAsync } from 'neverthrow'
+import { Result } from 'better-result'
 import { isTSLiteral } from './literal.ts'
 import { isTSNamespace } from './namespace.ts'
 import {
@@ -18,7 +18,7 @@ import {
   resolveTSReferencedType,
   type TSResolvedType,
 } from './resolve-reference.ts'
-import type { ErrorUnknownNode, TransformError } from '../error.ts'
+import type { ErrorUnknownNode, ResultAsync, TransformError } from '../error.ts'
 import type { TSScope } from './scope.ts'
 import type {
   BigIntLiteral,
@@ -41,7 +41,7 @@ import type {
   TSUnionType,
 } from '@babel/types'
 
-export function resolveTSTemplateLiteral({
+export async function resolveTSTemplateLiteral({
   type,
   scope,
 }: TSResolvedType<TemplateLiteral | TSTemplateLiteralType>): ResultAsync<
@@ -50,18 +50,17 @@ export function resolveTSTemplateLiteral({
 > {
   const expressions =
     type.type === 'TSTemplateLiteralType' ? type.types : type.expressions
-  return resolveKeys('', type.quasis, expressions).map((keys) =>
-    keys.map((k) => createStringLiteral(k)),
-  )
+  const result = await resolveKeys('', type.quasis, expressions)
+  return result.map((keys) => keys.map((k) => createStringLiteral(k)))
 
   function resolveKeys(
     prefix: string,
     quasis: TemplateElement[],
     expressions: Array<Expression | TSType>,
   ): ResultAsync<string[], TransformError<ErrorUnknownNode>> {
-    return safeTry(async function* () {
+    return Result.gen(async function* () {
       if (expressions.length === 0) {
-        return ok([prefix + (quasis[0]?.value.cooked ?? '')])
+        return Result.ok([prefix + (quasis[0]?.value.cooked ?? '')])
       }
 
       const [expr, ...restExpr] = expressions
@@ -72,17 +71,21 @@ export function resolveTSTemplateLiteral({
       for (const type of subTypes) {
         if (!isSupportedForTSReferencedType(type)) continue
 
-        const resolved = yield* resolveTSReferencedType({
-          type,
-          scope,
-        })
+        const resolved = yield* Result.await(
+          resolveTSReferencedType({
+            type,
+            scope,
+          }),
+        )
         if (!resolved || isTSNamespace(resolved)) continue
 
         const types = resolveMaybeTSUnion(resolved.type)
         for (const type of types) {
           if (!isTSLiteral(type)) continue
 
-          const literal = yield* resolveTSLiteralType({ type, scope })
+          const literal = yield* Result.await(
+            resolveTSLiteralType({ type, scope }),
+          )
           if (!literal) continue
 
           const subKeys = resolveMaybeTSUnion(literal).map((literal) =>
@@ -90,16 +93,20 @@ export function resolveTSTemplateLiteral({
           )
           for (const key of subKeys) {
             const newPrefix = prefix + quasi.value.cooked + String(key)
-            keys.push(...(yield* resolveKeys(newPrefix, restQuasis, restExpr)))
+            keys.push(
+              ...(yield* Result.await(
+                resolveKeys(newPrefix, restQuasis, restExpr),
+              )),
+            )
           }
         }
       }
-      return ok(keys)
+      return Result.ok(keys)
     })
   }
 }
 
-export function resolveTSLiteralType({
+export async function resolveTSLiteralType({
   type,
   scope,
 }: TSResolvedType<TSLiteralType | TSTemplateLiteralType>): ResultAsync<
@@ -112,13 +119,13 @@ export function resolveTSLiteralType({
   TransformError<ErrorUnknownNode>
 > {
   if (type.type === 'TSTemplateLiteralType') {
-    return resolveTSTemplateLiteral({ type, scope })
+    return await resolveTSTemplateLiteral({ type, scope })
   }
-  if (type.literal.type === 'UnaryExpression') return okAsync(undefined)
+  if (type.literal.type === 'UnaryExpression') return Result.ok(undefined)
   if (type.literal.type === 'TemplateLiteral') {
-    return resolveTSTemplateLiteral({ type: type.literal, scope })
+    return await resolveTSTemplateLiteral({ type: type.literal, scope })
   }
-  return okAsync(type.literal)
+  return Result.ok(type.literal)
 }
 
 /**
@@ -193,12 +200,11 @@ export function resolveTSIndexedAccessType(
   { type: TSUnionType; scope: TSScope } | void,
   TransformError<ErrorUnknownNode>
 > {
-  return safeTry(async function* () {
-    const object = yield* resolveTSReferencedType(
-      { type: type.objectType, scope },
-      stacks,
+  return Result.gen(async function* () {
+    const object = yield* Result.await(
+      resolveTSReferencedType({ type: type.objectType, scope }, stacks),
     )
-    if (!object || isTSNamespace(object)) return ok()
+    if (!object || isTSNamespace(object)) return Result.ok()
 
     const objectType = object.type
     if (type.indexType.type === 'TSNumberKeyword') {
@@ -218,10 +224,10 @@ export function resolveTSIndexedAccessType(
       ) {
         types = objectType.typeArguments.params
       } else {
-        return ok()
+        return Result.ok()
       }
 
-      return ok({ type: createTSUnionType(types), scope })
+      return Result.ok({ type: createTSUnionType(types), scope })
     } else if (
       objectType.type !== 'TSInterfaceDeclaration' &&
       objectType.type !== 'TSTypeLiteral' &&
@@ -229,12 +235,14 @@ export function resolveTSIndexedAccessType(
       objectType.type !== 'TSMappedType' &&
       objectType.type !== 'TSFunctionType'
     )
-      return ok()
+      return Result.ok()
 
-    const properties = yield* resolveTSProperties({
-      type: objectType,
-      scope: object.scope,
-    })
+    const properties = yield* Result.await(
+      resolveTSProperties({
+        type: objectType,
+        scope: object.scope,
+      }),
+    )
 
     const indexTypes = resolveMaybeTSUnion(type.indexType)
     const indexes: TSType[] = []
@@ -244,19 +252,23 @@ export function resolveTSIndexedAccessType(
       let keys: string[]
 
       if (isTSLiteral(index)) {
-        const literal = yield* resolveTSLiteralType({
-          type: index,
-          scope: object.scope,
-        })
+        const literal = yield* Result.await(
+          resolveTSLiteralType({
+            type: index,
+            scope: object.scope,
+          }),
+        )
         if (!literal) continue
         keys = resolveMaybeTSUnion(literal).map((literal) =>
           String(resolveLiteral(literal)),
         )
       } else if (index.type === 'TSTypeOperator') {
-        const keysStrings = yield* resolveTSTypeOperator({
-          type: index,
-          scope: object.scope,
-        })
+        const keysStrings = yield* Result.await(
+          resolveTSTypeOperator({
+            type: index,
+            scope: object.scope,
+          }),
+        )
         if (!keysStrings) continue
         keys = resolveMaybeTSUnion(keysStrings).map((literal) =>
           String(resolveLiteral(literal)),
@@ -284,10 +296,10 @@ export function resolveTSIndexedAccessType(
       }
     }
 
-    if (indexes.length === 0) return ok()
+    if (indexes.length === 0) return Result.ok()
     if (optional) indexes.push({ type: 'TSUndefinedKeyword' })
 
-    return ok({ type: createTSUnionType(indexes), scope })
+    return Result.ok({ type: createTSUnionType(indexes), scope })
   })
 }
 
@@ -295,26 +307,30 @@ export function resolveTSTypeOperator(
   { scope, type }: TSResolvedType<TSTypeOperator>,
   stacks: TSResolvedType<any>[] = [],
 ): ResultAsync<StringLiteral[] | void, TransformError<ErrorUnknownNode>> {
-  return safeTry(async function* () {
-    if (type.operator !== 'keyof') return ok()
+  return Result.gen(async function* () {
+    if (type.operator !== 'keyof') return Result.ok()
 
-    const resolved = yield* resolveTSReferencedType(
-      {
-        type: type.typeAnnotation,
-        scope,
-      },
-      stacks,
+    const resolved = yield* Result.await(
+      resolveTSReferencedType(
+        {
+          type: type.typeAnnotation,
+          scope,
+        },
+        stacks,
+      ),
     )
-    if (!resolved || isTSNamespace(resolved)) return ok()
+    if (!resolved || isTSNamespace(resolved)) return Result.ok()
     const { type: resolvedType, scope: resolvedScope } = resolved
-    if (!checkForTSProperties(resolvedType)) return ok()
+    if (!checkForTSProperties(resolvedType)) return Result.ok()
 
-    const properties = yield* resolveTSProperties({
-      type: resolvedType,
-      scope: resolvedScope,
-    })
+    const properties = yield* Result.await(
+      resolveTSProperties({
+        type: resolvedType,
+        scope: resolvedScope,
+      }),
+    )
 
-    return ok(
+    return Result.ok(
       getTSPropertiesKeys(properties).map((k) => createStringLiteral(k)),
     )
   })

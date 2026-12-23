@@ -1,6 +1,10 @@
 import { resolveLiteral } from '@vue-macros/common'
-import { err, ok, Result, safeTry, type ResultAsync } from 'neverthrow'
-import { TransformError, type ErrorUnknownNode } from '../error.ts'
+import { Result } from 'better-result'
+import {
+  TransformError,
+  type ErrorUnknownNode,
+  type ResultAsync,
+} from '../error.ts'
 import { isTSLiteral } from './literal.ts'
 import { isTSNamespace, type TSNamespace } from './namespace.ts'
 import {
@@ -93,28 +97,28 @@ export function resolveTSProperties({
   | TSMappedType
   | TSFunctionType
 >): ResultAsync<TSProperties, TransformError<ErrorUnknownNode>> {
-  return safeTry(async function* () {
+  return Result.gen(async function* () {
     switch (type.type) {
       case 'TSInterfaceBody':
-        return ok(resolveTypeElements(scope, type.body))
+        return Result.ok(resolveTypeElements(scope, type.body))
       case 'TSTypeLiteral':
-        return ok(resolveTypeElements(scope, type.members))
+        return Result.ok(resolveTypeElements(scope, type.members))
       case 'TSInterfaceDeclaration': {
         let properties = resolveTypeElements(scope, type.body.body)
         if (type.extends) {
-          const resolvedExtends = yield* Result.combine(
-            await Promise.all(
+          const resolvedExtends = (yield* Result.await(
+            Result.allAsync(
               type.extends.map((node) =>
                 node.expression.type === 'Identifier'
                   ? resolveTSReferencedType({ scope, type: node.expression })
-                  : ok(),
+                  : Promise.resolve(Result.ok(undefined)),
               ),
             ),
-          ).map((res) => res.filter(filterValidExtends))
+          )).filter(filterValidExtends)
 
           if (resolvedExtends.length > 0) {
-            const ext = (yield* Result.combine(
-              await Promise.all(
+            const ext = (yield* Result.await(
+              Result.allAsync(
                 resolvedExtends.map((resolved) =>
                   resolveTSProperties(resolved),
                 ),
@@ -123,7 +127,7 @@ export function resolveTSProperties({
             properties = mergeTSProperties(ext, properties)
           }
         }
-        return ok(properties)
+        return Result.ok(properties)
       }
       case 'TSIntersectionType': {
         let properties: TSProperties = {
@@ -133,17 +137,19 @@ export function resolveTSProperties({
           properties: Object.create(null),
         }
         for (const subType of type.types) {
-          const resolved = yield* resolveTSReferencedType({
-            scope,
-            type: subType,
-          })
+          const resolved = yield* Result.await(
+            resolveTSReferencedType({
+              scope,
+              type: subType,
+            }),
+          )
           if (!filterValidExtends(resolved)) continue
           properties = mergeTSProperties(
             properties,
-            yield* resolveTSProperties(resolved),
+            yield* Result.await(resolveTSProperties(resolved)),
           )
         }
-        return ok(properties)
+        return Result.ok(properties)
       }
       case 'TSMappedType': {
         const properties: TSProperties = {
@@ -152,22 +158,27 @@ export function resolveTSProperties({
           methods: Object.create(null),
           properties: Object.create(null),
         }
-        if (!type.constraint) return ok(properties)
+        if (!type.constraint) return Result.ok(properties)
 
-        const constraint = yield* resolveTSReferencedType({
-          type: type.constraint,
-          scope,
-        })
-        if (!constraint || isTSNamespace(constraint)) return ok(properties)
+        const constraint = yield* Result.await(
+          resolveTSReferencedType({
+            type: type.constraint,
+            scope,
+          }),
+        )
+        if (!constraint || isTSNamespace(constraint))
+          return Result.ok(properties)
 
         const types = resolveMaybeTSUnion(constraint.type)
         for (const subType of types) {
           if (!isTSLiteral(subType)) continue
 
-          const literal = yield* resolveTSLiteralType({
-            type: subType,
-            scope: constraint.scope,
-          })
+          const literal = yield* Result.await(
+            resolveTSLiteralType({
+              type: subType,
+              scope: constraint.scope,
+            }),
+          )
           if (!literal) continue
 
           const keys = resolveMaybeTSUnion(literal).map((literal) =>
@@ -184,7 +195,7 @@ export function resolveTSProperties({
           }
         }
 
-        return ok(properties)
+        return Result.ok(properties)
       }
       case 'TSFunctionType': {
         const properties: TSProperties = {
@@ -193,10 +204,10 @@ export function resolveTSProperties({
           methods: Object.create(null),
           properties: Object.create(null),
         }
-        return ok(properties)
+        return Result.ok(properties)
       }
       default:
-        return err(
+        return Result.err(
           // @ts-expect-error type is never
           new TransformError(`Unknown node: ${type?.type as string}`),
         )

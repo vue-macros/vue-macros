@@ -1,5 +1,5 @@
 import { resolveIdentifier } from '@vue-macros/common'
-import { ok, safeTry, type ResultAsync } from 'neverthrow'
+import { Result } from 'better-result'
 import { isTSDeclaration, type TSDeclaration } from './is.ts'
 import {
   isTSNamespace,
@@ -8,7 +8,7 @@ import {
 } from './namespace.ts'
 import { resolveTSIndexedAccessType } from './resolve.ts'
 import { resolveTSScope, type TSScope } from './scope.ts'
-import type { ErrorUnknownNode, TransformError } from '../error.ts'
+import type { ErrorUnknownNode, ResultAsync, TransformError } from '../error.ts'
 import type {
   Identifier,
   Node,
@@ -52,10 +52,10 @@ export function resolveTSReferencedType(
   TSResolvedType | TSNamespace | undefined,
   TransformError<ErrorUnknownNode>
 > {
-  return safeTry(async function* () {
+  return Result.gen(async function* () {
     const { scope, type } = ref
     if (stacks.some((stack) => stack.scope === scope && stack.type === type)) {
-      return ok(ref as any)
+      return Result.ok(ref as any)
     }
     stacks.push(ref)
 
@@ -76,17 +76,17 @@ export function resolveTSReferencedType(
             ast: type.body,
             scope,
           }
-          yield* resolveTSNamespace(newScope)
-          return ok(newScope.exports)
+          yield* Result.await(resolveTSNamespace(newScope))
+          return Result.ok(newScope.exports)
         }
-        return ok()
+        return Result.ok()
       }
     }
 
     if (type.type !== 'Identifier' && type.type !== 'TSTypeReference')
-      return ok({ scope, type })
+      return Result.ok({ scope, type })
 
-    yield* resolveTSNamespace(scope)
+    yield* Result.await(resolveTSNamespace(scope))
     const refNames = resolveIdentifier(
       type.type === 'TSTypeReference' ? type.typeName : type,
     )
@@ -98,10 +98,10 @@ export function resolveTSReferencedType(
       if (isTSNamespace(resolved) && resolved[name]) {
         resolved = resolved[name]
       } else if (type.type === 'TSTypeReference') {
-        return ok({ type, scope })
+        return Result.ok({ type, scope })
       }
     }
 
-    return ok(resolved)
+    return Result.ok(resolved)
   })
 }

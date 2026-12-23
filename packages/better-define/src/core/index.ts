@@ -1,6 +1,7 @@
 import {
   analyzeSFC,
   genRuntimePropDefinition,
+  throwPanicCause,
   type ResultAsync,
   type TSEmits,
   type TSProps,
@@ -14,32 +15,32 @@ import {
   parseSFC,
   type CodeTransform,
 } from '@vue-macros/common'
-import { ok, safeTry } from 'neverthrow'
+import { Result } from 'better-result'
 
 export function transformBetterDefine(
   code: string,
   id: string,
   isProduction = false,
 ): ResultAsync<CodeTransform | void> {
-  return safeTry(async function* () {
+  return Result.gen(async function* () {
     const s = new MagicStringAST(code)
     const sfc = parseSFC(code, id)
-    if (!sfc.scriptSetup) return ok()
+    if (!sfc.scriptSetup) return Result.ok()
 
     const offset = sfc.scriptSetup.loc.start.offset
-    const result = yield* analyzeSFC(s, sfc)
+    const result = yield* Result.await(analyzeSFC(s, sfc))
     if (result.props) {
-      yield* processProps(result.props)
+      yield* Result.await(processProps(result.props))
     }
     if (result.emits) {
       processEmits(result.emits)
     }
 
-    return ok(generateTransform(s, id))
+    return Result.ok(generateTransform(s, id))
 
     function processProps(props: TSProps) {
-      return safeTry(async function* () {
-        const runtimeDefs = yield* props.getRuntimeDefinitions()
+      return Result.gen(async function* () {
+        const runtimeDefs = yield* Result.await(props.getRuntimeDefinitions())
 
         const runtimeDecls = `{\n  ${Object.entries(runtimeDefs)
           .map(([key, { type, required, default: defaultDecl }]) => {
@@ -76,7 +77,7 @@ export function transformBetterDefine(
           offset,
         })
 
-        return ok()
+        return Result.ok()
       })
     }
 
@@ -90,5 +91,5 @@ export function transformBetterDefine(
         { offset },
       )
     }
-  })
+  }).catch(throwPanicCause)
 }

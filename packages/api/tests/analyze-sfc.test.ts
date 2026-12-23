@@ -8,7 +8,7 @@ async function compile(code: string) {
   const s = new MagicStringAST(str)
   const sfc = parseSFC(str, 'test.vue')
   return {
-    ...(await analyzeSFC(s, sfc))._unsafeUnwrap({ withStackTrace: true }),
+    ...(await analyzeSFC(s, sfc)).unwrap(),
     s,
   }
 }
@@ -307,7 +307,7 @@ describe('analyzeSFC', () => {
         onClick(param: string): any
       }>()`)
 
-      expect((await props!.getRuntimeDefinitions())._unsafeUnwrap()).toEqual({
+      expect((await props!.getRuntimeDefinitions()).unwrap()).toEqual({
         bar: {
           type: ['String'],
           required: true,
@@ -360,7 +360,7 @@ describe('analyzeSFC', () => {
       'fred',
       'unknown',
     ])
-    const defaults = (await props!.getRuntimeDefinitions())._unsafeUnwrap()
+    const defaults = (await props!.getRuntimeDefinitions()).unwrap()
     for (const k of Object.keys(defaults)) {
       if (defaults[k].default) {
         defaults[k].default = defaults[k].default!() as any
@@ -407,7 +407,7 @@ describe('analyzeSFC', () => {
     }>(), {
       ['b' + 'ar']: 'bar'
     })`)
-    const defaults = (await props!.getRuntimeDefinitions())._unsafeUnwrap()
+    const defaults = (await props!.getRuntimeDefinitions()).unwrap()
     expect(defaults.bar.default).toBeUndefined()
     expect(props!.defaults).toBeUndefined()
   })

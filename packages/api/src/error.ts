@@ -1,3 +1,5 @@
+import { isPanic, type Result } from 'better-result'
+
 export class TransformError<T extends string> extends SyntaxError {
   constructor(public message: T) {
     super(message)
@@ -20,4 +22,13 @@ export type Error = TransformError<
   ErrorVueSFC | ErrorResolveTS | ErrorWithDefaults | ErrorUnknownNode
 >
 
-export type ResultAsync<T> = import('neverthrow').ResultAsync<T, Error>
+export type ResultAsync<T, E = Error> = Promise<Result<T, E>>
+
+/**
+ * `Result.gen` wraps unexpected exceptions (e.g. syntax errors of the parser) in
+ * `Panic`. Rethrow the original one, so bundlers can report its location.
+ */
+export function throwPanicCause(error: unknown): never {
+  while (isPanic(error) && error.cause) error = error.cause
+  throw error
+}

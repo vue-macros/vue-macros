@@ -71,7 +71,7 @@ type Base2 = {
         scope: file,
         type: file.ast![0] as TSInterfaceDeclaration,
       })
-    )._unsafeUnwrap()
+    ).unwrap()
 
     expect(hideAstLocation(interfaceProperties)).toMatchInlineSnapshot(`
       {
@@ -152,7 +152,7 @@ type Base2 = {
           await resolveTSReferencedType(
             interfaceProperties.properties.bar.value!,
           )
-        )._unsafeUnwrap()?.type,
+        ).unwrap()?.type,
       ),
     ).toMatchInlineSnapshot('"TSStringKeyword..."')
 
@@ -162,7 +162,7 @@ type Base2 = {
         type: (file.ast![1] as TSTypeAliasDeclaration)
           .typeAnnotation as TSIntersectionType,
       })
-    )._unsafeUnwrap()
+    ).unwrap()
     expect(hideAstLocation(intersectionProperties)).toMatchInlineSnapshot(`
       {
         "callSignatures": [
@@ -211,14 +211,14 @@ type Foo = AliasString`,
         scope: file,
         type: node.typeAnnotation,
       })
-    )._unsafeUnwrap()!
+    ).unwrap()!
     expect(result.type!.type).toBe('TSStringKeyword')
   })
 
   describe('resolveTSFileExports', () => {
     test('basic', async () => {
       const file = await getTSFile(path.resolve(fixtures, 'basic/index.ts'))
-      ;(await resolveTSNamespace(file))._unsafeUnwrap()
+      ;(await resolveTSNamespace(file)).unwrap()
       const exports = file.exports!
       expect(hideAstLocation(exports)).toMatchInlineSnapshot(`
         {
@@ -262,7 +262,7 @@ type Foo = AliasString`,
               scope: file,
               type: exports.Interface?.type as any,
             })
-          )._unsafeUnwrap(),
+          ).unwrap(),
         ),
       ).toMatchInlineSnapshot(`
         {
@@ -306,7 +306,7 @@ type Foo = AliasString`,
       const file = await getTSFile(
         path.resolve(fixtures, 'circular-referencing/foo.ts'),
       )
-      ;(await resolveTSNamespace(file))._unsafeUnwrap()
+      ;(await resolveTSNamespace(file)).unwrap()
       const exports = file.exports!
       expect(hideAstLocation(exports)).toMatchInlineSnapshot(`
         {
@@ -328,7 +328,7 @@ type Foo = AliasString`,
 
     test('namespace', async () => {
       const file = await getTSFile(path.resolve(fixtures, 'namespace/index.ts'))
-      ;(await resolveTSNamespace(file))._unsafeUnwrap()
+      ;(await resolveTSNamespace(file)).unwrap()
       const exports = file.exports!
       expect(hideAstLocation(exports)).toMatchInlineSnapshot(`
         {

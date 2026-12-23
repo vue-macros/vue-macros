@@ -7,20 +7,14 @@ import {
   type MagicStringAST,
   type SFC,
 } from '@vue-macros/common'
-import {
-  err,
-  errAsync,
-  ok,
-  okAsync,
-  safeTry,
-  type ResultAsync,
-} from 'neverthrow'
+import { Result } from 'better-result'
 import {
   TransformError,
   type Error,
   type ErrorResolveTS,
   type ErrorUnknownNode,
   type ErrorWithDefaults,
+  type ResultAsync,
 } from '../error.ts'
 import { handleTSEmitsDefinition, type Emits } from './emits.ts'
 import {
@@ -50,9 +44,9 @@ export function analyzeSFC(
   s: MagicStringAST,
   sfc: SFC,
 ): ResultAsync<AnalyzeResult, Error> {
-  return safeTry(async function* () {
+  return Result.gen(async function* () {
     if (!sfc.scriptSetup)
-      return err(
+      return Result.err(
         new TransformError('<script> is not supported, only <script setup>.'),
       )
 
@@ -76,41 +70,53 @@ export function analyzeSFC(
 
     for (const node of body) {
       if (node.type === 'ExpressionStatement') {
-        yield* processDefineProps({
-          statement: node,
-          defineProps: node.expression,
-        })
-        yield* processWithDefaults({
-          statement: node,
-          withDefaults: node.expression,
-        })
-        yield* processDefineEmits({
-          statement: node,
-          defineEmits: node.expression,
-        })
+        yield* Result.await(
+          processDefineProps({
+            statement: node,
+            defineProps: node.expression,
+          }),
+        )
+        yield* Result.await(
+          processWithDefaults({
+            statement: node,
+            withDefaults: node.expression,
+          }),
+        )
+        yield* Result.await(
+          processDefineEmits({
+            statement: node,
+            defineEmits: node.expression,
+          }),
+        )
       } else if (node.type === 'VariableDeclaration' && !node.declare) {
         for (const decl of node.declarations) {
           if (!decl.init) continue
-          yield* processDefineProps({
-            statement: node,
-            defineProps: decl.init,
-            declId: decl.id,
-          })
-          yield* processWithDefaults({
-            statement: node,
-            withDefaults: decl.init,
-            declId: decl.id,
-          })
-          yield* processDefineEmits({
-            statement: node,
-            defineEmits: decl.init,
-            declId: decl.id,
-          })
+          yield* Result.await(
+            processDefineProps({
+              statement: node,
+              defineProps: decl.init,
+              declId: decl.id,
+            }),
+          )
+          yield* Result.await(
+            processWithDefaults({
+              statement: node,
+              withDefaults: decl.init,
+              declId: decl.id,
+            }),
+          )
+          yield* Result.await(
+            processDefineEmits({
+              statement: node,
+              defineEmits: decl.init,
+              declId: decl.id,
+            }),
+          )
         }
       }
     }
 
-    return ok({
+    return Result.ok({
       props,
       emits,
     })
@@ -133,38 +139,41 @@ export function analyzeSFC(
       boolean,
       TransformError<ErrorResolveTS | ErrorUnknownNode>
     > {
-      return safeTry(async function* () {
-        if (!isCallOf(defineProps, DEFINE_PROPS) || props) return ok(false)
+      return Result.gen(async function* () {
+        if (!isCallOf(defineProps, DEFINE_PROPS) || props)
+          return Result.ok(false)
 
         const typeDeclRaw = defineProps.typeArguments?.params[0] as
           | TSType
           | undefined
         if (typeDeclRaw) {
-          props = yield* handleTSPropsDefinition({
-            s,
-            file,
-            sfc,
-            offset,
+          props = yield* Result.await(
+            handleTSPropsDefinition({
+              s,
+              file,
+              sfc,
+              offset,
 
-            definePropsAst: defineProps,
-            typeDeclRaw,
+              definePropsAst: defineProps,
+              typeDeclRaw,
 
-            withDefaultsAst,
-            defaultsDeclRaw,
+              withDefaultsAst,
+              defaultsDeclRaw,
 
-            statement,
-            declId,
-          })
+              statement,
+              declId,
+            }),
+          )
         } else {
           // TODO: runtime
-          return ok(false)
+          return Result.ok(false)
         }
 
-        return ok(true)
+        return Result.ok(true)
       })
     }
 
-    function processWithDefaults({
+    async function processWithDefaults({
       withDefaults,
       declId,
       statement: stmt,
@@ -176,17 +185,17 @@ export function analyzeSFC(
       boolean,
       TransformError<ErrorWithDefaults | ErrorResolveTS | ErrorUnknownNode>
     > {
-      if (!isCallOf(withDefaults, WITH_DEFAULTS)) return okAsync(false)
+      if (!isCallOf(withDefaults, WITH_DEFAULTS)) return Result.ok(false)
 
       if (!isCallOf(withDefaults.arguments[0], DEFINE_PROPS)) {
-        return errAsync(
+        return Result.err(
           new TransformError(
             `${WITH_DEFAULTS}: first argument must be a ${DEFINE_PROPS} call.`,
           ),
         )
       }
 
-      return processDefineProps({
+      return await processDefineProps({
         defineProps: withDefaults.arguments[0],
         declId,
         statement: stmt,
@@ -204,31 +213,34 @@ export function analyzeSFC(
       declId?: VoidPattern | LVal
       statement: DefinePropsStatement
     }) {
-      return safeTry(async function* () {
-        if (!isCallOf(defineEmits, DEFINE_EMITS) || emits) return ok(false)
+      return Result.gen(async function* () {
+        if (!isCallOf(defineEmits, DEFINE_EMITS) || emits)
+          return Result.ok(false)
 
         const typeDeclRaw = defineEmits.typeArguments?.params[0] as
           | TSType
           | undefined
         if (typeDeclRaw) {
-          emits = yield* handleTSEmitsDefinition({
-            s,
-            file,
-            sfc,
-            offset,
+          emits = yield* Result.await(
+            handleTSEmitsDefinition({
+              s,
+              file,
+              sfc,
+              offset,
 
-            defineEmitsAst: defineEmits,
-            typeDeclRaw,
+              defineEmitsAst: defineEmits,
+              typeDeclRaw,
 
-            statement,
-            declId,
-          })
+              statement,
+              declId,
+            }),
+          )
         } else {
           // TODO: runtime
-          return ok(false)
+          return Result.ok(false)
         }
 
-        return ok(true)
+        return Result.ok(true)
       })
     }
   })
