@@ -1,5 +1,5 @@
 import { transformShortVmodel } from '@vue-macros/short-vmodel'
-import type { VueMacrosPlugin } from './common'
+import type { VueMacrosPlugin } from './common.ts'
 
 const plugin: VueMacrosPlugin<'shortVmodel'> = (_, volarOptions = {}) => {
   if (!volarOptions) return []

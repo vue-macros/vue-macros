@@ -1,7 +1,6 @@
 import { createFilter } from '@vue-macros/common'
 import { replaceSourceRange } from 'muggle-string'
-import { getStart } from 'ts-macro'
-import { addProps, type VueMacrosPlugin } from './common'
+import { addProps, getStart, type VueMacrosPlugin } from './common.ts'
 import type { Code, IR } from '@vue/language-core'
 
 function transform(options: {

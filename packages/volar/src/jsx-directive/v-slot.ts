@@ -1,6 +1,10 @@
-import { getDirectiveArgs } from './common'
-import { resolveVFor } from './v-for'
-import { getTagName, type JsxDirective, type TransformOptions } from './index'
+import { getDirectiveArgs } from './common.ts'
+import { resolveVFor } from './v-for.ts'
+import {
+  getTagName,
+  type JsxDirective,
+  type TransformOptions,
+} from './index.ts'
 import type { Code } from 'ts-macro'
 
 export type VSlotMap = Map<

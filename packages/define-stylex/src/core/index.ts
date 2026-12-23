@@ -16,7 +16,7 @@ import {
   type NodeTransform,
   type NodeTypes,
 } from '@vue/compiler-dom'
-import { styleXAttrsId } from './helper'
+import { styleXAttrsId } from './helper/index.ts'
 import type { CallExpression, Node } from '@babel/types'
 
 const STYLEX_CREATE = '_stylex_create'

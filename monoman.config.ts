@@ -3,7 +3,7 @@ import path from 'node:path'
 import { camelCase } from 'change-case'
 import { defineConfig } from 'monoman'
 import { noDuplicatedDeps } from 'monoman/presets'
-import { docsLink, githubLink } from './macros/repo'
+import { docsLink, githubLink } from './macros/repo.ts'
 import type { PackageJson } from 'pkg-types'
 
 /// keep-sorted
@@ -92,7 +92,7 @@ export default defineConfig([
           entries.map((entry) =>
             writeFile(
               path.resolve(pkgSrc, `${entry}.ts`),
-              `import unplugin from '.'\n
+              `import unplugin from './index.ts'\n
 export default unplugin.${entry} as typeof unplugin.${entry}\n`,
               'utf8',
             ),

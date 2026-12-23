@@ -14,7 +14,7 @@
 
 import process from 'node:process'
 import { quansync, type QuansyncFn } from 'quansync/macro'
-import { loadConfig } from './config'
+import { loadConfig } from './config.ts'
 
 import type { Options as OptionsBetterDefine } from '@vue-macros/better-define'
 import type { Options as OptionsBooleanProp } from '@vue-macros/boolean-prop'

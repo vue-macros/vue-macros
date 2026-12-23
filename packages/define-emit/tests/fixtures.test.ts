@@ -6,7 +6,7 @@ import {
   UnpluginOxc,
 } from '@vue-macros/test-utils'
 import { describe } from 'vitest'
-import VueDefineEmit from '../src/rollup'
+import VueDefineEmit from '../src/rollup.ts'
 
 describe('fixtures', async () => {
   await testFixtures(

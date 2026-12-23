@@ -6,7 +6,7 @@ import {
   UnpluginOxc,
 } from '@vue-macros/test-utils'
 import { describe } from 'vitest'
-import BooleanProp from '../src/vite'
+import BooleanProp from '../src/vite.ts'
 
 describe('fixtures', async () => {
   await testFixtures(

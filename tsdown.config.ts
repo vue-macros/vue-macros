@@ -5,6 +5,7 @@ import { defineConfig } from 'tsdown/config'
 import Macros from 'unplugin-macros/rolldown'
 import Quansync from 'unplugin-quansync/rolldown'
 import Raw from 'unplugin-raw/rolldown'
+import { macroRunner } from './macros/runner.ts'
 
 export default defineConfig({
   workspace: 'packages/*',
@@ -51,6 +52,7 @@ export default defineConfig({
     }),
     Macros({
       exclude: [/node_modules/, /\.d\.ts$/],
+      runner: macroRunner(),
     }),
   ],
 })

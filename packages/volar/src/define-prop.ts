@@ -3,8 +3,7 @@ import {
   DEFINE_PROP,
   DEFINE_PROP_DOLLAR,
 } from '@vue-macros/common'
-import { getText } from 'ts-macro'
-import { addProps, type VueMacrosPlugin } from './common'
+import { addProps, getText, type VueMacrosPlugin } from './common.ts'
 import type { Code, IR } from '@vue/language-core'
 
 interface DefineProp {

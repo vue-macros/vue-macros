@@ -1,7 +1,7 @@
 import { MagicStringAST, parseSFC } from '@vue-macros/common'
 import { describe, expect, test } from 'vitest'
-import { analyzeSFC, DefinitionKind } from '../src/vue'
-import { hideAstLocation, snapshot } from './_util'
+import { analyzeSFC, DefinitionKind } from '../src/vue/index.ts'
+import { hideAstLocation, snapshot } from './_util.ts'
 
 async function compile(code: string) {
   const str = `<script setup lang="ts">\n${code}</script>`

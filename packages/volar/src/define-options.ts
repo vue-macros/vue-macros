@@ -5,7 +5,7 @@ import {
   addTemplateContext,
   REGEX_DEFINE_COMPONENT,
   type VueMacrosPlugin,
-} from './common'
+} from './common.ts'
 
 function transformDefineOptions({
   codes,

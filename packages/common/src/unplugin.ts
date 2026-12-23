@@ -8,7 +8,7 @@ import {
   REGEX_VUE_SFC,
   REGEX_VUE_SUB,
   REGEX_VUE_SUB_SETUP,
-} from './constants'
+} from './constants.ts'
 import type { ResolvedOptions } from '@vitejs/plugin-vue'
 import type { CodeTransform } from 'magic-string-ast'
 import type { HmrContext } from 'vite'

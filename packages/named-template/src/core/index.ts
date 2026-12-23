@@ -23,13 +23,13 @@ import {
   MAIN_TEMPLATE,
   QUERY_NAMED_TEMPLATE,
   QUERY_TEMPLATE_MAIN,
-} from './constants'
-import { getChildrenLocation, parseVueRequest } from './utils'
-import type { CustomBlocks, TemplateContent } from '..'
+} from './constants.ts'
+import { getChildrenLocation, parseVueRequest } from './utils.ts'
+import type { CustomBlocks, TemplateContent } from '../index.ts'
 import type { CallExpression, Identifier, Node, Program } from '@babel/types'
 
-export * from './constants'
-export * from './utils'
+export * from './constants.ts'
+export * from './utils.ts'
 
 export function transformTemplateIs(s: MagicStringAST): NodeTransform {
   return (node) => {

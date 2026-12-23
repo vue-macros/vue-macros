@@ -12,13 +12,17 @@ import {
   type UnpluginContextMeta,
   type UnpluginInstance,
 } from 'unplugin'
-import { generatePluginName } from '../../../macros/index.ts' with { type: 'macro' }
-import { transformDefineStyleX } from './core'
-import { helperPrefix, styleXAttrsCode, styleXAttrsId } from './core/helper'
+import { generatePluginName } from '#macros' with { type: 'macro' }
+import {
+  helperPrefix,
+  styleXAttrsCode,
+  styleXAttrsId,
+} from './core/helper/index.ts'
+import { transformDefineStyleX } from './core/index.ts'
 
 export type Options = BaseOptions
 export type OptionsResolved = MarkRequired<Options, 'include' | 'version'>
-export * from './api'
+export * from './api.ts'
 
 function resolveOptions(
   options: Options,

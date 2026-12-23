@@ -16,20 +16,20 @@ import {
   safeTry,
   type ResultAsync,
 } from 'neverthrow'
-import { handleTSEmitsDefinition, type Emits } from './emits'
+import { handleTSEmitsDefinition, type Emits } from './emits.ts'
 import {
   handleTSPropsDefinition,
   type DefaultsASTRaw,
   type DefinePropsStatement,
   type Props,
-} from './props'
+} from './props.ts'
 import type {
   Error,
   ErrorResolveTS,
   ErrorUnknownNode,
   ErrorWithDefaults,
-} from '../error'
-import type { TSFile } from '../ts'
+} from '../error.ts'
+import type { TSFile } from '../ts/index.ts'
 import type {
   CallExpression,
   LVal,

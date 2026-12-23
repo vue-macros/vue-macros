@@ -1,6 +1,6 @@
 import { createFilter, DEFINE_SLOTS } from '@vue-macros/common'
 import { replaceSourceRange } from 'muggle-string'
-import type { VueMacrosPlugin } from './common'
+import type { VueMacrosPlugin } from './common.ts'
 import type { Code, IR } from '@vue/language-core'
 
 function transform({

@@ -12,15 +12,15 @@ import {
   type UnpluginContextMeta,
   type UnpluginInstance,
 } from 'unplugin'
-import { generatePluginName } from '../../../macros/index.ts' with { type: 'macro' }
-import { transformDefineModels } from './core'
+import { generatePluginName } from '#macros' with { type: 'macro' }
 import {
   emitHelperCode,
   emitHelperId,
   helperPrefix,
   useVmodelHelperCode,
   useVmodelHelperId,
-} from './core/helper'
+} from './core/helper/index.ts'
+import { transformDefineModels } from './core/index.ts'
 
 export interface Options extends BaseOptions {}
 

@@ -1,6 +1,6 @@
 import { allCodeFeatures, type Code } from 'ts-macro'
-import { getDirectiveArgs } from './common'
-import type { TransformOptions } from '.'
+import { getDirectiveArgs } from './common.ts'
+import type { TransformOptions } from './index.ts'
 
 export function transformCustomDirective(
   attributes: import('typescript').JsxAttribute[],

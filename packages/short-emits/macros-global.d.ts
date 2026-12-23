@@ -1,4 +1,4 @@
 declare type ShortEmits<T extends Record<string, any>> =
-  import('./macros').ShortEmits<T>
+  import('./macros.d.ts').ShortEmits<T>
 declare type SE<T extends Record<string, any>> =
-  import('./macros').ShortEmits<T>
+  import('./macros.d.ts').ShortEmits<T>

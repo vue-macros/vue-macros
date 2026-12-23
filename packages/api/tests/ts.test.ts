@@ -7,8 +7,8 @@ import {
   resolveTSProperties,
   resolveTSReferencedType,
   type TSFile,
-} from '../src'
-import { hideAstLocation } from './_util'
+} from '../src/index.ts'
+import { hideAstLocation } from './_util.ts'
 import type {
   TSInterfaceDeclaration,
   TSIntersectionType,

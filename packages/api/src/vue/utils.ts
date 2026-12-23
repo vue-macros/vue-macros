@@ -5,8 +5,8 @@ import {
   resolveTSReferencedType,
   type TSNamespace,
   type TSResolvedType,
-} from '../ts'
-import type { ErrorUnknownNode } from '../error'
+} from '../ts/index.ts'
+import type { ErrorUnknownNode } from '../error.ts'
 import type { Node } from '@babel/types'
 import type { TransformError } from '@vue-macros/common'
 

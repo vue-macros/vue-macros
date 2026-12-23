@@ -6,7 +6,7 @@ import {
   UnpluginOxc,
 } from '@vue-macros/test-utils'
 import { describe } from 'vitest'
-import ShortBind from '../src/rollup'
+import ShortBind from '../src/rollup.ts'
 
 describe('fixtures', async () => {
   await testFixtures(

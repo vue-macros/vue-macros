@@ -2,6 +2,7 @@ import process from 'node:process'
 import Macros from 'unplugin-macros/vite'
 import Quansync from 'unplugin-quansync/vite'
 import { defineConfig } from 'vitest/config'
+import { macroRunner } from './macros/runner.ts'
 
 export default defineConfig({
   resolve: {
@@ -15,5 +16,5 @@ export default defineConfig({
   test: {
     reporters: process.env.GITHUB_ACTIONS ? ['dot', 'github-actions'] : ['dot'],
   },
-  plugins: [Macros(), Quansync()],
+  plugins: [Macros({ runner: macroRunner() }), Quansync()],
 })

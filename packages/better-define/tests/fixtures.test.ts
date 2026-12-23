@@ -9,7 +9,7 @@ import {
   UnpluginOxc,
 } from '@vue-macros/test-utils'
 import { describe } from 'vitest'
-import VueBetterDefine from '../src/rollup'
+import VueBetterDefine from '../src/rollup.ts'
 
 describe('fixtures', async () => {
   await testFixtures(

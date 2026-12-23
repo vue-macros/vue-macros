@@ -1,3 +1,4 @@
+import _RollupJson from '@rollup/plugin-json'
 import {
   rollupBuild as _rollupBuild,
   RollupEscapeNullCharacterPlugin,
@@ -7,7 +8,6 @@ import ViteVueJsx, {
 } from '@vitejs/plugin-vue-jsx'
 import type { InputPluginOption, Plugin } from 'rollup'
 
-export { default as RollupJson } from '@rollup/plugin-json'
 export { nodeResolve as RollupNodeResolve } from '@rollup/plugin-node-resolve'
 export const RollupVueJsx = ViteVueJsx as (options?: VueJsxOptions) => Plugin
 
@@ -43,3 +43,6 @@ export async function rollupBuild(
   })
   return snapshot
 }
+
+// typed as CommonJS, but it's ESM at runtime
+export const RollupJson: typeof _RollupJson.default = _RollupJson as any

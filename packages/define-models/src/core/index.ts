@@ -15,7 +15,7 @@ import {
   type CodeTransform,
 } from '@vue-macros/common'
 import { extractIdentifiers, walkAST } from 'ast-walker-scope'
-import { emitHelperId, useVmodelHelperId } from './helper'
+import { emitHelperId, useVmodelHelperId } from './helper/index.ts'
 import type {
   Identifier,
   LVal,

@@ -1,4 +1,4 @@
-import { SETUP_COMPONENT_SUB_MODULE } from './constants'
+import { SETUP_COMPONENT_SUB_MODULE } from './constants.ts'
 
 export function isSubModule(id: string): boolean {
   return SETUP_COMPONENT_SUB_MODULE.test(id)

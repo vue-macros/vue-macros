@@ -6,21 +6,21 @@ import {
   type TransformError,
 } from '@vue-macros/common'
 import { ok, okAsync, safeTry, type ResultAsync } from 'neverthrow'
-import { isTSLiteral } from './literal'
-import { isTSNamespace } from './namespace'
+import { isTSLiteral } from './literal.ts'
+import { isTSNamespace } from './namespace.ts'
 import {
   checkForTSProperties,
   getTSPropertiesKeys,
   resolveTSProperties,
   type TSProperties,
-} from './property'
+} from './property.ts'
 import {
   isSupportedForTSReferencedType,
   resolveTSReferencedType,
   type TSResolvedType,
-} from './resolve-reference'
-import type { ErrorUnknownNode } from '../error'
-import type { TSScope } from './scope'
+} from './resolve-reference.ts'
+import type { ErrorUnknownNode } from '../error.ts'
+import type { TSScope } from './scope.ts'
 import type {
   BigIntLiteral,
   BooleanLiteral,

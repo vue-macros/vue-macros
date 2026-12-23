@@ -1,6 +1,6 @@
 import { testFixtures } from '@vue-macros/test-utils'
 import { describe } from 'vitest'
-import { transformJsxDirective } from '../src/api'
+import { transformJsxDirective } from '../src/api.ts'
 
 describe('v-for', () => {
   describe('vue', async () => {

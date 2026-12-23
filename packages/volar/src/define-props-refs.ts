@@ -1,5 +1,5 @@
 import { replaceAll } from 'muggle-string'
-import { removeMacroAlias, type VueMacrosPlugin } from './common'
+import { removeMacroAlias, type VueMacrosPlugin } from './common.ts'
 
 const plugin: VueMacrosPlugin<'definePropsRefs'> = (ctx, options = {}) => {
   if (!options) return []

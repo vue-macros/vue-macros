@@ -1,2 +1,2 @@
-export * from './sfc'
-export * from './transform'
+export * from './sfc.ts'
+export * from './transform.ts'

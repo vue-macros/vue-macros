@@ -3,6 +3,7 @@
 import Macros from 'unplugin-macros/vite'
 import Raw from 'unplugin-raw/vite'
 import { startVite } from 'vite-hyper-config'
+import { macroRunner } from '../../macros/runner.ts'
 
 startVite(undefined, {
   resolve: {
@@ -12,5 +13,5 @@ startVite(undefined, {
   define: {
     'import.meta.DEV': 'true',
   },
-  plugins: [Macros(), Raw()],
+  plugins: [Macros({ runner: macroRunner() }), Raw()],
 })

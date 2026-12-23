@@ -5,7 +5,7 @@ import {
   type SFCScriptBlock as SFCScriptBlockMixed,
 } from '@vue/compiler-sfc'
 import { babelParse, getLang, resolveString } from 'ast-kit'
-import { REGEX_VUE_SFC } from './constants'
+import { REGEX_VUE_SFC } from './constants.ts'
 import type { Node, Program } from '@babel/types'
 import type { MagicString, MagicStringAST } from 'magic-string-ast'
 

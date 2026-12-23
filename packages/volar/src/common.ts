@@ -6,8 +6,26 @@ import {
   type OptionsResolved,
 } from '@vue-macros/config'
 import { replace, replaceRange, toString } from 'muggle-string'
+import { getStart as _getStart, getText as _getText } from 'ts-macro'
 import type { SFCScriptBlock } from '@vue-macros/common'
 import type { Code, VueLanguagePlugin } from '@vue/language-core'
+
+type TS = typeof import('typescript')
+
+// `ts-macro` types its `ts` parameter as an ESM namespace with a `default`
+// export, which the instance given by Volar doesn't have.
+export const getStart = _getStart as (
+  node:
+    | import('typescript').Node
+    | import('typescript').NodeArray<import('typescript').Node>,
+  ast?: import('typescript').SourceFileLike,
+  ts?: TS,
+) => number
+export const getText = _getText as (
+  node: import('typescript').Node,
+  ast?: import('typescript').SourceFileLike,
+  ts?: TS,
+) => string
 
 export const REGEX_DEFINE_COMPONENT: RegExp =
   /(?<=\(await import\(\S+\)\)\.define(?:Vapor)?Component\(\{\n)/g

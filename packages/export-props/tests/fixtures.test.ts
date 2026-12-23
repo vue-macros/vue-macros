@@ -1,6 +1,6 @@
 import { testFixtures } from '@vue-macros/test-utils'
 import { describe } from 'vitest'
-import { transformExportProps } from '../src/core'
+import { transformExportProps } from '../src/core/index.ts'
 
 describe('fixtures', async () => {
   await testFixtures(

@@ -1,4 +1,4 @@
-import { removeMacroAlias, type VueMacrosPlugin } from './common'
+import { removeMacroAlias, type VueMacrosPlugin } from './common.ts'
 
 const plugin: VueMacrosPlugin<'defineProp'> = (ctx, options = {}) => {
   if (!options) return []

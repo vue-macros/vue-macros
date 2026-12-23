@@ -1,7 +1,5 @@
 {
   "compilerOptions": {
-    "incremental": true,
-    "tsBuildInfoFile": "dist/.tsbuildinfo",
     "target": "esnext",
     "jsx": "preserve",
     "lib": ["DOM", "ESNext"],
@@ -9,6 +7,7 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "paths": {
+      "#macros": ["../macros/index.ts"],
       "~/*": ["./src/*"]
     },
     "resolveJsonModule": true,

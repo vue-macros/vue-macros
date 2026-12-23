@@ -4,7 +4,7 @@ import {
   getFileCodeAndLang,
   REGEX_SUPPORTED_EXT,
 } from '@vue-macros/common'
-import type { TSNamespace } from './namespace'
+import type { TSNamespace } from './namespace.ts'
 import type { Statement, TSModuleBlock } from '@babel/types'
 
 export interface TSScopeBase {

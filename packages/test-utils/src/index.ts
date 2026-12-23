@@ -1,4 +1,4 @@
-export * from './rollup'
+export * from './rollup.ts'
 
 export {
   removeSpaces,

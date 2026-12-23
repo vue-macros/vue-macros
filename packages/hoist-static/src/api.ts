@@ -1,1 +1,1 @@
-export { transformHoistStatic } from './core'
+export { transformHoistStatic } from './core/index.ts'

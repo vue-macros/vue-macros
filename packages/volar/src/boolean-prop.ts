@@ -1,5 +1,5 @@
 import { transformBooleanProp } from '@vue-macros/boolean-prop/api'
-import type { VueMacrosPlugin } from './common'
+import type { VueMacrosPlugin } from './common.ts'
 import type { ConstantTypes } from '@vue/compiler-dom'
 
 const plugin: VueMacrosPlugin<'booleanProp'> = (_, options = {}) => {

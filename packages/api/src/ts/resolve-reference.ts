@@ -1,14 +1,14 @@
 import { resolveIdentifier, type TransformError } from '@vue-macros/common'
 import { ok, safeTry, type ResultAsync } from 'neverthrow'
-import { isTSDeclaration, type TSDeclaration } from './is'
+import { isTSDeclaration, type TSDeclaration } from './is.ts'
 import {
   isTSNamespace,
   resolveTSNamespace,
   type TSNamespace,
-} from './namespace'
-import { resolveTSIndexedAccessType } from './resolve'
-import { resolveTSScope, type TSScope } from './scope'
-import type { ErrorUnknownNode } from '../error'
+} from './namespace.ts'
+import { resolveTSIndexedAccessType } from './resolve.ts'
+import { resolveTSScope, type TSScope } from './scope.ts'
+import type { ErrorUnknownNode } from '../error.ts'
 import type {
   Identifier,
   Node,

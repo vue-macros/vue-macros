@@ -20,10 +20,10 @@ import {
   type TSProperties,
   type TSResolvedType,
   type TSScope,
-} from '../ts'
-import { DefinitionKind, type ASTDefinition } from './types'
-import { attachNodeLoc, inferRuntimeType } from './utils'
-import type { ErrorResolveTS, ErrorUnknownNode } from '../error'
+} from '../ts/index.ts'
+import { DefinitionKind, type ASTDefinition } from './types.ts'
+import { attachNodeLoc, inferRuntimeType } from './utils.ts'
+import type { ErrorResolveTS, ErrorUnknownNode } from '../error.ts'
 import type {
   CallExpression,
   Expression,

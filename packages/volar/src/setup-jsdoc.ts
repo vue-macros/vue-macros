@@ -1,6 +1,6 @@
 import { createFilter } from '@vue-macros/common'
 import { replace } from 'muggle-string'
-import type { VueMacrosPlugin } from './common'
+import type { VueMacrosPlugin } from './common.ts'
 import type { Code, IR } from '@vue/language-core'
 import type ts from 'typescript'
 

@@ -11,8 +11,8 @@ import {
   unwrapTSNode,
   type CodeTransform,
 } from '@vue-macros/common'
-import { helperId } from './helper'
-import { shouldTransform, transformAST } from './transform'
+import { helperId } from './helper/index.ts'
+import { shouldTransform, transformAST } from './transform.ts'
 import type { CallExpression, Identifier, Node } from '@babel/types'
 
 export function transformVueSFC(

@@ -12,14 +12,14 @@ import {
   walkAST,
   type CodeTransform,
 } from '@vue-macros/common'
-import { helperId } from './helper'
-import { johnsonEdition } from './johnson-edition'
-import { kevinEdition } from './kevin-edition'
+import { helperId } from './helper/index.ts'
+import { johnsonEdition } from './johnson-edition.ts'
+import { kevinEdition } from './kevin-edition.ts'
 import type * as t from '@babel/types'
 
-export * from './johnson-edition'
-export * from './kevin-edition'
-export * from './utils'
+export * from './johnson-edition.ts'
+export * from './kevin-edition.ts'
+export * from './utils.ts'
 
 export const PROPS_VARIABLE_NAME: '__MACROS_props' = `${HELPER_PREFIX}props`
 export type Edition = 'kevinEdition' | 'johnsonEdition'

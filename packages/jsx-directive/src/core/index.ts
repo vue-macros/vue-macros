@@ -8,14 +8,14 @@ import {
   walkAST,
   type CodeTransform,
 } from '@vue-macros/common'
-import { transformVFor } from './v-for'
-import { transformVHtml } from './v-html'
-import { transformVIf } from './v-if'
-import { transformVMemo } from './v-memo'
-import { transformVModel } from './v-model'
-import { transformOnWithModifiers, transformVOn } from './v-on'
-import { isSlotTemplate, transformVSlot, type VSlotMap } from './v-slot'
-import type { OptionsResolved } from '..'
+import { transformVFor } from './v-for.ts'
+import { transformVHtml } from './v-html.ts'
+import { transformVIf } from './v-if.ts'
+import { transformVMemo } from './v-memo.ts'
+import { transformVModel } from './v-model.ts'
+import { transformOnWithModifiers, transformVOn } from './v-on.ts'
+import { isSlotTemplate, transformVSlot, type VSlotMap } from './v-slot.ts'
+import type { OptionsResolved } from '../index.ts'
 import type { JSXAttribute, JSXElement, Node, Program } from '@babel/types'
 
 export type JsxDirective = {

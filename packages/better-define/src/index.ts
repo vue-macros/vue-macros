@@ -13,8 +13,8 @@ import {
   type UnpluginContextMeta,
   type UnpluginInstance,
 } from 'unplugin'
-import { generatePluginName } from '../../../macros/index.ts' with { type: 'macro' }
-import { transformBetterDefine } from './core'
+import { generatePluginName } from '#macros' with { type: 'macro' }
+import { transformBetterDefine } from './core/index.ts'
 
 export type Options = BaseOptions
 export type OptionsResolved = MarkRequired<

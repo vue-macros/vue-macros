@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { tsFileCache } from './scope'
+import { tsFileCache } from './scope.ts'
 import type { ResolverFactory } from 'oxc-resolver'
 import type { ModuleNode, Plugin } from 'vite'
 

@@ -15,9 +15,9 @@ import {
   type OptionsPlugin,
   type UnpluginCombineInstance,
 } from 'unplugin-combine'
-import { generatePluginName } from '../../../macros/index.ts' with { type: 'macro' }
-import { excludeDepOptimize } from './core/exclude-macros'
-import { resolvePlugin } from './core/plugin'
+import { generatePluginName } from '#macros' with { type: 'macro' }
+import { excludeDepOptimize } from './core/exclude-macros.ts'
+import { resolvePlugin } from './core/plugin.ts'
 
 import VueBetterDefine from '@vue-macros/better-define'
 import VueBooleanProp from '@vue-macros/boolean-prop'

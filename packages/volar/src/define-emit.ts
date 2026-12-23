@@ -1,6 +1,5 @@
 import { createFilter, DEFINE_EMIT } from '@vue-macros/common'
-import { getText } from 'ts-macro'
-import { addEmits, type VueMacrosPlugin } from './common'
+import { addEmits, getText, type VueMacrosPlugin } from './common.ts'
 import type { IR } from '@vue/language-core'
 
 function getEmitStrings(options: { ts: typeof import('typescript'); sfc: IR }) {

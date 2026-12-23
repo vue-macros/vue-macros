@@ -14,9 +14,9 @@ import {
   type UnpluginContextMeta,
   type UnpluginInstance,
 } from 'unplugin'
-import { generatePluginName } from '../../../macros/index.ts' with { type: 'macro' }
-import { transformDefineProp, type Edition } from './core'
-import { helperCode, helperId } from './core/helper'
+import { generatePluginName } from '#macros' with { type: 'macro' }
+import { helperCode, helperId } from './core/helper/index.ts'
+import { transformDefineProp, type Edition } from './core/index.ts'
 
 export interface Options extends BaseOptions {
   edition?: Edition

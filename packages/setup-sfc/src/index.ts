@@ -6,8 +6,8 @@ import {
   type MarkRequired,
 } from '@vue-macros/common'
 import { createUnplugin, type UnpluginInstance } from 'unplugin'
-import { generatePluginName } from '../../../macros/index.ts' with { type: 'macro' }
-import { hotUpdateSetupSFC, transformSetupSFC } from './core'
+import { generatePluginName } from '#macros' with { type: 'macro' }
+import { hotUpdateSetupSFC, transformSetupSFC } from './core/index.ts'
 
 export type Options = BaseOptions
 export type OptionsResolved = MarkRequired<Options, 'include' | 'version'>

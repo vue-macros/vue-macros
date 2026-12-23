@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { docsLink } from './macros'
+import { docsLink } from './macros.ts'
 </script>
 
 <template>

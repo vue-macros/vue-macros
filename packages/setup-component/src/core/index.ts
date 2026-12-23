@@ -16,13 +16,13 @@ import {
   SETUP_COMPONENT_ID_REGEX,
   SETUP_COMPONENT_ID_SUFFIX,
   SETUP_COMPONENT_TYPE,
-} from './constants'
-import { isSubModule } from './sub-module'
+} from './constants.ts'
+import { isSubModule } from './sub-module.ts'
 import type { Function, Node, Program } from '@babel/types'
 import type { HmrContext, ModuleNode } from 'vite'
 
-export * from './constants'
-export * from './sub-module'
+export * from './constants.ts'
+export * from './sub-module.ts'
 
 interface FileContextComponent {
   code: string

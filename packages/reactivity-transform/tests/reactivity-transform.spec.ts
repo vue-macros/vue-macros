@@ -1,6 +1,6 @@
 import { parse } from '@babel/parser'
 import { describe, expect, test } from 'vitest'
-import { transform } from '../src/core/transform'
+import { transform } from '../src/core/transform.ts'
 
 function assertCode(code: string) {
   // parse the generated code to make sure it is valid

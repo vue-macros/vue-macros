@@ -11,10 +11,10 @@ import {
   type UnpluginContextMeta,
   type UnpluginInstance,
 } from 'unplugin'
-import { generatePluginName } from '../../../macros/index.ts' with { type: 'macro' }
-import { transformDefinePropsRefs } from './core/index'
+import { generatePluginName } from '#macros' with { type: 'macro' }
+import { transformDefinePropsRefs } from './core/index.ts'
 
-export { transformDefinePropsRefs } from './core'
+export { transformDefinePropsRefs } from './core/index.ts'
 
 export type Options = BaseOptions
 export type OptionsResolved = MarkRequired<Options, 'include' | 'version'>

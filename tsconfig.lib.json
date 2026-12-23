@@ -1,9 +1,9 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "incremental": true,
-    "tsBuildInfoFile": "dist/lib.tsbuildinfo",
     "customConditions": ["dev"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "types": ["node"],
     "allowImportingTsExtensions": true,
     "allowJs": false,

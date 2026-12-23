@@ -1,6 +1,6 @@
 import { genRuntimePropDefinition } from '@vue-macros/api'
 import { DEFINE_PROP, escapeKey } from '@vue-macros/common'
-import { stringifyArray, type Impl } from './utils'
+import { stringifyArray, type Impl } from './utils.ts'
 import type { TSType } from '@babel/types'
 
 export const johnsonEdition: Impl = ({ s, offset, resolveTSType }) => {

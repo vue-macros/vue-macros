@@ -3,8 +3,7 @@ import {
   DEFINE_MODELS,
   DEFINE_MODELS_DOLLAR,
 } from '@vue-macros/common'
-import { getText } from 'ts-macro'
-import { addEmits, addProps, type VueMacrosPlugin } from './common'
+import { addEmits, addProps, getText, type VueMacrosPlugin } from './common.ts'
 import type { Code, IR } from '@vue/language-core'
 
 function transformDefineModels(options: {

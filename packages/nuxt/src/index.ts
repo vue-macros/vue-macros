@@ -2,6 +2,7 @@ import { defineNuxtModule, useNuxt } from '@nuxt/kit'
 import { REGEX_SETUP_SFC } from '@vue-macros/common'
 import { resolveOptions, type Options } from 'vue-macros'
 import VueMacros from 'vue-macros/vite'
+// Nuxt loads the source directly in the playground, where `#macros` can't be resolved.
 import { githubRepo } from '../../../macros/index.ts' with { type: 'macro' }
 import type {} from '@nuxt/devtools'
 import type { NuxtModule, ViteConfig } from '@nuxt/schema'

@@ -1,8 +1,13 @@
 import { createFilter } from '@vue-macros/common'
 import { allCodeFeatures, type Code, type IR } from '@vue/language-core'
 import { replace, replaceSourceRange } from 'muggle-string'
-import { getStart, getText } from 'ts-macro'
-import { addCode, REGEX_DEFINE_COMPONENT, type VueMacrosPlugin } from './common'
+import {
+  addCode,
+  getStart,
+  getText,
+  REGEX_DEFINE_COMPONENT,
+  type VueMacrosPlugin,
+} from './common.ts'
 
 function transform(options: {
   codes: Code[]

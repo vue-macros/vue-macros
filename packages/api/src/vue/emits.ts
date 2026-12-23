@@ -16,11 +16,11 @@ import {
   resolveTSScope,
   type TSFile,
   type TSResolvedType,
-} from '../ts'
-import { isTSLiteral } from '../ts/literal'
-import { DefinitionKind, type ASTDefinition } from './types'
-import { attachNodeLoc } from './utils'
-import type { ErrorResolveTS, ErrorUnknownNode } from '../error'
+} from '../ts/index.ts'
+import { isTSLiteral } from '../ts/literal.ts'
+import { DefinitionKind, type ASTDefinition } from './types.ts'
+import { attachNodeLoc } from './utils.ts'
+import type { ErrorResolveTS, ErrorUnknownNode } from '../error.ts'
 import type {
   CallExpression,
   ExpressionStatement,

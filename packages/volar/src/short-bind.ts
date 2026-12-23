@@ -1,5 +1,5 @@
 import { transformShortBind } from '@vue-macros/short-bind/api'
-import type { VueMacrosPlugin } from './common'
+import type { VueMacrosPlugin } from './common.ts'
 
 const plugin: VueMacrosPlugin<'shortBind'> = (ctx, options = {}) => {
   if (!options) return []

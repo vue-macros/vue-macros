@@ -1,6 +1,6 @@
 import { createFilter } from '@vue-macros/common'
 import { createPlugin, type PluginReturn } from 'ts-macro'
-import { transformJsxDirective } from './jsx-directive/index'
+import { transformJsxDirective } from './jsx-directive/index.ts'
 import type { OptionsResolved } from '@vue-macros/config'
 
 const plugin: PluginReturn<OptionsResolved['jsxDirective'] | undefined> =

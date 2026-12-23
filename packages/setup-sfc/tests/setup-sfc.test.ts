@@ -8,7 +8,7 @@ import {
   UnpluginOxc,
 } from '@vue-macros/test-utils'
 import { describe, expect, test } from 'vitest'
-import VueSetupSFC from '../src/rollup'
+import VueSetupSFC from '../src/rollup.ts'
 
 describe('setup-component', () => {
   test('isSetupSFC', () => {

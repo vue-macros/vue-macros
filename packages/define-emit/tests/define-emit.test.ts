@@ -1,6 +1,6 @@
 import { removeSpaces } from '@vue-macros/test-utils'
 import { describe, expect, it } from 'vitest'
-import { EMIT_VARIABLE_NAME, transformDefineEmit } from '../src/core'
+import { EMIT_VARIABLE_NAME, transformDefineEmit } from '../src/core/index.ts'
 
 describe('defineEmit', () => {
   it('should transform simple emit', async () => {

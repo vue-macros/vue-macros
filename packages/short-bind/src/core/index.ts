@@ -1,1 +1,1 @@
-export * from './transformer'
+export * from './transformer.ts'

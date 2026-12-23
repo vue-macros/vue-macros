@@ -7,7 +7,7 @@ import {
   UnpluginOxc,
 } from '@vue-macros/test-utils'
 import { describe } from 'vitest'
-import VueDefineRender from '../src/rollup'
+import VueDefineRender from '../src/rollup.ts'
 
 describe('fixtures', async () => {
   await testFixtures(
