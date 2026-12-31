@@ -1,8 +1,12 @@
 import path from 'node:path'
-import { describe, expect, test } from 'vitest'
-import { resolveDts } from '../src/index.ts'
+import { afterEach, describe, expect, test } from 'vitest'
+import { resolveDts, setResolveAliases } from '../src/index.ts'
 
 const root = path.resolve(__dirname, 'fixtures/resolve-dts/src')
+
+afterEach(() => {
+  setResolveAliases([])
+})
 
 describe('resolveDts', () => {
   test.each([
@@ -37,4 +41,45 @@ describe('resolveDts', () => {
       ).toBeUndefined()
     },
   )
+
+  test('vite resolve.alias formats without tsconfig paths', async () => {
+    setResolveAliases({ '@': root })
+    expect(await resolveDts('@/foo', path.resolve(root, 'App.vue'))).toBe(
+      path.resolve(root, 'foo.ts'),
+    )
+    expect(await resolveDts('@/typed.js', path.resolve(root, 'App.vue'))).toBe(
+      path.resolve(root, 'typed.d.ts'),
+    )
+    expect(await resolveDts('@/sfc.vue', path.resolve(root, 'App.vue'))).toBe(
+      path.resolve(root, 'sfc.vue'),
+    )
+    expect(
+      await resolveDts('@/untyped.js', path.resolve(root, 'App.vue')),
+    ).toBeUndefined()
+    // `@` alias must not shadow scoped package names like `@vue/shared`
+    expect(
+      await resolveDts('@missing-scope/pkg', path.resolve(root, 'App.vue')),
+    ).toBeUndefined()
+
+    setResolveAliases([
+      { find: '@trailing/', replacement: `${root}/` },
+      { find: /^#regex\//, replacement: `${root}/` },
+      {
+        find: '@custom',
+        replacement: root,
+        customResolver(updatedId) {
+          return updatedId.replace('/virtual-foo', '/foo.ts')
+        },
+      },
+    ])
+    expect(
+      await resolveDts('@trailing/component', path.resolve(root, 'App.vue')),
+    ).toBe(path.resolve(root, 'component.tsx'))
+    expect(await resolveDts('#regex/foo', path.resolve(root, 'index.ts'))).toBe(
+      path.resolve(root, 'foo.ts'),
+    )
+    expect(
+      await resolveDts('@custom/virtual-foo', path.resolve(root, 'App.vue')),
+    ).toBe(path.resolve(root, 'foo.ts'))
+  })
 })

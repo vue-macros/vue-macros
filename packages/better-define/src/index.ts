@@ -1,5 +1,5 @@
 import process from 'node:process'
-import { resolveDtsHMR } from '@vue-macros/api'
+import { resolveDtsHMR, setResolveAliases } from '@vue-macros/api'
 import {
   createHookFilter,
   detectVueVersion,
@@ -66,6 +66,7 @@ const plugin: UnpluginInstance<Options | undefined, false> = createUnplugin(
       vite: {
         configResolved(config) {
           options.isProduction ??= config.isProduction
+          setResolveAliases(config.resolve.alias)
         },
 
         handleHotUpdate: resolveDtsHMR,

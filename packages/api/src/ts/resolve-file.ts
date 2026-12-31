@@ -2,11 +2,12 @@ import path from 'node:path'
 import { REGEX_VUE_SFC } from '@vue-macros/common'
 import { tsFileCache } from './scope.ts'
 import type { ResolverFactory } from 'oxc-resolver'
-import type { ModuleNode, Plugin } from 'vite'
+import type { Alias, AliasOptions, ModuleNode, Plugin } from 'vite'
 
 const REGEX_TS_FILE = /\.[cm]?tsx?$/
 
 let typesResolver: ResolverFactory
+let resolveAliases: Alias[] = []
 
 const referencedFiles = new Map<string /* file */, Set<string /* importer */>>()
 
@@ -23,6 +24,78 @@ const resolveCache = new Map<
   string /* importer */,
   Map<string /* id */, string /* result */>
 >()
+
+export function setResolveAliases(aliases?: AliasOptions): void {
+  resolveCache.clear()
+  if (!aliases) {
+    resolveAliases = []
+    return
+  }
+  if (Array.isArray(aliases)) {
+    resolveAliases = [...aliases]
+    return
+  }
+  resolveAliases = Object.entries(aliases as Record<string, string>).map(
+    ([find, replacement]) => ({ find, replacement }),
+  )
+}
+
+function matchesAlias(pattern: string | RegExp, source: string): boolean {
+  if (pattern instanceof RegExp) {
+    return pattern.test(source)
+  }
+  if (source.length < pattern.length) {
+    return false
+  }
+  if (source === pattern) {
+    return true
+  }
+  return (
+    source.startsWith(pattern) &&
+    (pattern.endsWith('/') || source[pattern.length] === '/')
+  )
+}
+
+async function applyResolveAliases(
+  id: string,
+  importer: string,
+): Promise<string> {
+  const matched = resolveAliases.find((entry) => matchesAlias(entry.find, id))
+  if (!matched) return id
+
+  let updatedId: string
+  if (matched.find instanceof RegExp) {
+    updatedId = id.replace(matched.find, matched.replacement)
+  } else {
+    const suffix = id.slice(matched.find.length)
+    const base =
+      suffix.startsWith('/') && /[\\/]$/.test(matched.replacement)
+        ? matched.replacement.slice(0, -1)
+        : matched.replacement
+    updatedId = base + suffix
+  }
+  updatedId = updatedId.replaceAll('\\', '/')
+
+  const customResolver =
+    typeof matched.customResolver === 'function'
+      ? matched.customResolver
+      : matched.customResolver?.resolveId
+  if (customResolver) {
+    const customResolved = await Reflect.apply(customResolver, undefined, [
+      updatedId,
+      importer,
+      { isEntry: false, custom: {} },
+    ])
+    if (typeof customResolved === 'string') {
+      return customResolved.replaceAll('\\', '/')
+    }
+    if (customResolved && typeof customResolved === 'object') {
+      return customResolved.id.replaceAll('\\', '/')
+    }
+  }
+
+  return updatedId
+}
 
 export async function resolveDts(
   id: string,
@@ -43,7 +116,7 @@ export async function resolveDts(
   return resolved
 }
 
-async function resolveDtsPath(
+async function resolveWithTypesResolver(
   id: string,
   importer: string,
 ): Promise<string | undefined> {
@@ -65,6 +138,19 @@ async function resolveDtsPath(
     const { path: sfcPath } = await typesResolver.resolveFileAsync(importer, id)
     if (sfcPath) return path.normalize(sfcPath)
   }
+}
+
+async function resolveDtsPath(
+  id: string,
+  importer: string,
+): Promise<string | undefined> {
+  const aliasedId = await applyResolveAliases(id, importer)
+  if (aliasedId !== id) {
+    const aliasedResolved = await resolveWithTypesResolver(aliasedId, importer)
+    if (aliasedResolved) return aliasedResolved
+  }
+
+  return resolveWithTypesResolver(id, importer)
 }
 
 export const resolveDtsHMR: NonNullable<Plugin['handleHotUpdate']> = ({
