@@ -140,13 +140,22 @@ async function resolveWithTypesResolver(
   }
 }
 
+function toResolverSpecifier(target: string, importer: string): string {
+  if (!path.isAbsolute(target)) return target
+  const rel = path.relative(path.dirname(importer), target).replaceAll('\\', '/')
+  if (!rel) return './'
+  if (path.isAbsolute(rel)) return target
+  return rel.startsWith('.') ? rel : `./${rel}`
+}
+
 async function resolveDtsPath(
   id: string,
   importer: string,
 ): Promise<string | undefined> {
   const aliasedId = await applyResolveAliases(id, importer)
   if (aliasedId !== id) {
-    const aliasedResolved = await resolveWithTypesResolver(aliasedId, importer)
+    const specifier = toResolverSpecifier(aliasedId, importer)
+    const aliasedResolved = await resolveWithTypesResolver(specifier, importer)
     if (aliasedResolved) return aliasedResolved
   }
 
