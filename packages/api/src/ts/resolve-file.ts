@@ -142,7 +142,9 @@ async function resolveWithTypesResolver(
 
 function toResolverSpecifier(target: string, importer: string): string {
   if (!path.isAbsolute(target)) return target
-  const rel = path.relative(path.dirname(importer), target).replaceAll('\\', '/')
+  const rel = path
+    .relative(path.dirname(importer), target)
+    .replaceAll('\\', '/')
   if (!rel) return './'
   if (path.isAbsolute(rel)) return target
   return rel.startsWith('.') ? rel : `./${rel}`
